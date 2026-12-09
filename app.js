@@ -1656,6 +1656,8 @@
       state.products = demoProducts();
       state.selectedId = state.products[0].id;
       state.savedAt = null;
+      var log = document.getElementById('importLog');
+      if (log) { log.hidden = true; log.innerHTML = ''; }
       renderAll();
       toast('데모 데이터로 초기화했습니다', 'ok');
     });
