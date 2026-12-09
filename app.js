@@ -672,7 +672,7 @@
     if (!p) {
       empty.hidden = false;
       body.hidden = true;
-      inbox.classList.remove('detail-open');
+      setDetailOpen(false);
       return;
     }
     empty.hidden = true;
@@ -895,7 +895,7 @@
 
     var back = document.getElementById('btnBack');
     if (back) back.addEventListener('click', function () {
-      document.getElementById('inbox').classList.remove('detail-open');
+      setDetailOpen(false);
     });
 
     var sel = document.getElementById('statusSelect');
@@ -1074,6 +1074,14 @@
     return String(s).replace(/["\\]/g, '\\$&');
   }
 
+  function setDetailOpen(open) {
+    var inbox = document.getElementById('inbox');
+    var view = document.getElementById('view-inbox');
+    if (inbox) inbox.classList.toggle('detail-open', open);
+    if (view) view.classList.toggle('detail-open', open);
+    if (open) window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
   function moveSelection(delta) {
     var arr = filtered();
     if (!arr.length) return;
@@ -1088,7 +1096,7 @@
     state.selectedId = id;
     renderList();
     renderDetail();
-    document.getElementById('inbox').classList.add('detail-open');
+    setDetailOpen(true);
     if (window.innerWidth > 899) {
       var el = document.querySelector('.pitem[data-id="' + cssEsc(id) + '"]');
       if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
