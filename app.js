@@ -327,18 +327,46 @@
       status: normalizeStatus(p.status)
     };
 
-    var opts = p.options || ko.options || null;
     var cnList = toList(p.optionsCn || p.options_cn);
     var koList = toList(p.optionsKo || p.options_ko);
+    var srcOpts = Array.isArray(src.options) ? src.options : null;
+    var koOpts = Array.isArray(ko.options) ? ko.options : null;
+    var flat = Array.isArray(p.options) ? p.options : null;
 
-    if (Array.isArray(opts) && opts.length) {
-      out.options = opts.map(function (o) {
+    if (flat && flat.length) {
+      out.options = flat.map(function (o) {
         if (typeof o === 'string') return { cn: o, ko: '', priceCny: null };
         return {
           cn: o.cn || o.name_cn || o.nameCn || '',
           ko: o.ko || o.name_ko || o.nameKo || '',
           priceCny: o.priceCny != null ? toNum(o.priceCny, null) : null
         };
+      });
+    } else if ((srcOpts && srcOpts.length) || (koOpts && koOpts.length)) {
+      // 내보낸 형식: source.options(원문·가격) + ko.options(번역) 를 cn 기준으로 맞춘다
+      var usedIdx = [];
+      out.options = (srcOpts || []).map(function (s) {
+        var match = null, matchIdx = -1;
+        (koOpts || []).forEach(function (k, idx) {
+          if (usedIdx.indexOf(idx) !== -1) return;
+          if (s && s.cn && k && k.cn === s.cn) { match = k; matchIdx = idx; }
+        });
+        if (!match) {
+          (koOpts || []).forEach(function (k, idx) {
+            if (matchIdx === -1 && usedIdx.indexOf(idx) === -1) { match = k; matchIdx = idx; }
+          });
+        }
+        if (matchIdx !== -1) usedIdx.push(matchIdx);
+        return {
+          cn: (s && s.cn) || '',
+          ko: (match && match.ko) || '',
+          priceCny: s && s.priceCny != null ? toNum(s.priceCny, null) : null
+        };
+      });
+      (koOpts || []).forEach(function (k, idx) {
+        if (usedIdx.indexOf(idx) === -1) {
+          out.options.push({ cn: (k && k.cn) || '', ko: (k && k.ko) || '', priceCny: null });
+        }
       });
     } else {
       var n = Math.max(cnList.length, koList.length);
