@@ -31,6 +31,7 @@
 }
 
 *,*::before,*::after{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
 
 html,body{ height:100%; }
 body{
@@ -42,6 +43,8 @@ body{
   text-rendering:optimizeLegibility;
   font-size:15px;
   line-height:1.5;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
 }
 h1,h2,h3,p{ margin:0; }
 button{ font:inherit; color:inherit; }
@@ -514,7 +517,7 @@ svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7;
 }
 .fee-presets button:hover{ background:var(--accent-soft); border-color:#c7d2fe; color:var(--accent-ink); }
 
-.calc-side{ display:flex; flex-direction:column; gap:16px; min-width:0; }
+.calc-side{ display:flex; flex-direction:column; gap:16px; min-width:0; max-width:980px; }
 .result-card{ background:linear-gradient(160deg,#111827 0%,#1e293b 60%,#312e81 100%); color:#e8ecf7; border:0; }
 .result-top{ display:flex; flex-direction:column; gap:2px; }
 .result-label{ font-size:12px; color:#a9b6d4; }
@@ -548,6 +551,7 @@ svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7;
 .table td.num, .table th.num{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .table tr.is-current td{ background:#f5f4ff; font-weight:600; }
 .table-scroll{ overflow-x:auto; }
+#marketTable th:not(:first-child), #tierTable th:not(:first-child){ text-align:right; }
 
 /* ---------- market view ---------- */
 .notice{

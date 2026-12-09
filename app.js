@@ -145,7 +145,7 @@
         priceCny: 12.9, weightKg: 0.3,
         koTitle: 'USB 충전 무드등 LED 무선 스탠드 (터치 3단 밝기)',
         category: '가전/디지털 > 조명 > 무드등',
-        tags: ['무드등', 'LED', '충전식', '터치조명'],
+        tags: ['무드등', 'LED'],
         options: [
           { cn: '白色 充电款', ko: '화이트 / 충전식', priceCny: 12.9 },
           { cn: '黑色 电池款', ko: '블랙 / 건전지식', priceCny: 11.5 }
@@ -172,7 +172,7 @@
         cnTitle: '宠物粘毛器 可撕式滚筒 猫狗毛清理神器',
         priceCny: 9.9, weightKg: 0.2,
         koTitle: '반려동물 털 제거 롤러 점착식 (교체 테이프 포함)',
-        category: '생활/건강 > 청소용품 > 롤클리너',
+        category: '',
         tags: ['반려동물', '털제거', '롤클리너', '점착'],
         options: [
           { cn: '1个滚筒+3卷纸', ko: '롤러 1개 + 테이프 3롤', priceCny: 9.9 }
