@@ -1,0 +1,1473 @@
+{
+ "updated_at": "2026-12-30",
+ "title": "데이지마켓 완성 상품 보관함",
+ "base_url": "https://hellsis2-hash.github.io/sourcing-studio/",
+ "store_url": "https://smartstore.naver.com/daisylgtc5",
+ "note": "새 상품을 완성하면 products 배열에 항목 1개를 추가하고 push → 사용자는 F5 한 번으로 자동 반영됩니다. 경로는 sourcing-studio 저장소 기준 상대경로.",
+ "batches": [
+  {
+   "key": "all",
+   "label": "전체"
+  },
+  {
+   "key": "12-30",
+   "label": "12-30"
+  },
+  {
+   "key": "12-28",
+   "label": "12-28"
+  },
+  {
+   "key": "초기",
+   "label": "초기"
+  }
+ ],
+ "statuses": {
+  "on_sale": "판매중",
+  "stopped": "판매중지",
+  "ready": "제작완료"
+ },
+ "products": [
+  {
+   "id": "1230-155",
+   "batch": "12-30",
+   "label": "12-30 · 1-55",
+   "no": "1-55",
+   "name": "동계 오리털 침낭 캠핑 방한 미라형 800g~2500g 경량 침낭",
+   "taobao_id": "1004854551047",
+   "path": "daisy-1230/155_1004854551047",
+   "thumbs": [
+    "daisy-1230/155_1004854551047/00_thumbnail.png",
+    "daisy-1230/155_1004854551047/00_thumbnail_2.png",
+    "daisy-1230/155_1004854551047/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1230/155_1004854551047/02_detail_01.png",
+    "daisy-1230/155_1004854551047/02_detail_02.png",
+    "daisy-1230/155_1004854551047/02_detail_03.png",
+    "daisy-1230/155_1004854551047/02_detail_04.png",
+    "daisy-1230/155_1004854551047/02_detail_05.png",
+    "daisy-1230/155_1004854551047/02_detail_06.png",
+    "daisy-1230/155_1004854551047/02_detail_07.png",
+    "daisy-1230/155_1004854551047/02_detail_08.png",
+    "daisy-1230/155_1004854551047/02_options_table.png"
+   ],
+   "options": 10,
+   "price_ss": [
+    69000,
+    90800
+   ],
+   "price_coupang": [
+    75400,
+    99200
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13984912074",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13984912074",
+   "tags_done": true,
+   "tags": [
+    "동계침낭",
+    "오리털침낭",
+    "캠핑침낭",
+    "미라형침낭",
+    "방한침낭",
+    "겨울침낭",
+    "경량침낭",
+    "차박침낭",
+    "백패킹침낭",
+    "캠핑장비"
+   ],
+   "completed": "2026-12-30",
+   "note": null
+  },
+  {
+   "id": "1230-401",
+   "batch": "12-30",
+   "label": "12-30 · 4-1",
+   "no": "4-1",
+   "name": "천체 망원경 아이피스 UWA 광각 68도 1.25인치 6mm 9mm 15mm 20mm",
+   "taobao_id": "979258531149",
+   "path": "daisy-1230/401_979258531149",
+   "thumbs": [
+    "daisy-1230/401_979258531149/00_thumbnail.png",
+    "daisy-1230/401_979258531149/00_thumbnail_2.png",
+    "daisy-1230/401_979258531149/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1230/401_979258531149/02_detail_01.png",
+    "daisy-1230/401_979258531149/02_detail_02.png",
+    "daisy-1230/401_979258531149/02_detail_03.png",
+    "daisy-1230/401_979258531149/02_detail_04.png",
+    "daisy-1230/401_979258531149/02_detail_05.png",
+    "daisy-1230/401_979258531149/02_detail_06.png",
+    "daisy-1230/401_979258531149/02_detail_07.png",
+    "daisy-1230/401_979258531149/02_detail_08.png",
+    "daisy-1230/401_979258531149/02_detail_09.png",
+    "daisy-1230/401_979258531149/02_options_table.png"
+   ],
+   "options": 4,
+   "price_ss": [
+    54400,
+    56300
+   ],
+   "price_coupang": [
+    59500,
+    61600
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13984912075",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13984912075",
+   "tags_done": true,
+   "tags": [
+    "천체망원경아이피스",
+    "접안렌즈",
+    "광각아이피스",
+    "천체관측",
+    "망원경부품",
+    "아이피스렌즈",
+    "천체망원경용품",
+    "별관측",
+    "망원경접안렌즈",
+    "UWA아이피스"
+   ],
+   "completed": "2026-12-30",
+   "note": null
+  },
+  {
+   "id": "1230-245",
+   "batch": "12-30",
+   "label": "12-30 · 2-45",
+   "no": "2-45",
+   "name": "여성 겨울 떡볶이코트 울 혼방 후드 뿔버튼 미디 코트",
+   "taobao_id": "866211273870",
+   "path": "daisy-1230/245_866211273870",
+   "thumbs": [
+    "daisy-1230/245_866211273870/00_thumbnail.png",
+    "daisy-1230/245_866211273870/00_thumbnail_2.png",
+    "daisy-1230/245_866211273870/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1230/245_866211273870/02_detail_01.png",
+    "daisy-1230/245_866211273870/02_detail_02.png",
+    "daisy-1230/245_866211273870/02_detail_03.png",
+    "daisy-1230/245_866211273870/02_detail_04.png",
+    "daisy-1230/245_866211273870/02_detail_05.png",
+    "daisy-1230/245_866211273870/02_detail_06.png",
+    "daisy-1230/245_866211273870/02_detail_07.png",
+    "daisy-1230/245_866211273870/02_detail_08.png",
+    "daisy-1230/245_866211273870/02_detail_09.png",
+    "daisy-1230/245_866211273870/02_detail_10.png",
+    "daisy-1230/245_866211273870/02_detail_11.png",
+    "daisy-1230/245_866211273870/02_detail_12.png",
+    "daisy-1230/245_866211273870/02_detail_13.png",
+    "daisy-1230/245_866211273870/02_detail_14.png",
+    "daisy-1230/245_866211273870/02_detail_15.png",
+    "daisy-1230/245_866211273870/02_options_table.png"
+   ],
+   "options": 5,
+   "price_ss": [
+    70700,
+    70700
+   ],
+   "price_coupang": [
+    77300,
+    77300
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13984912076",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13984912076",
+   "tags_done": true,
+   "tags": [
+    "떡볶이코트",
+    "여성울코트",
+    "겨울코트",
+    "후드코트",
+    "더플코트",
+    "미디코트",
+    "양모코트",
+    "뿔버튼코트",
+    "여성아우터",
+    "데일리코트"
+   ],
+   "completed": "2026-12-30",
+   "note": null
+  },
+  {
+   "id": "1230-18",
+   "batch": "12-30",
+   "label": "12-30 · #18",
+   "no": "#18",
+   "name": "이동식 강연대 강의대 연설대 교탁 발표대 수납형",
+   "taobao_id": "812278177537",
+   "path": "daisy-1230b/18_812278177537",
+   "thumbs": [
+    "daisy-1230b/18_812278177537/00_thumbnail.png",
+    "daisy-1230b/18_812278177537/00_thumbnail_2.png",
+    "daisy-1230b/18_812278177537/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1230b/18_812278177537/02_detail_01.png",
+    "daisy-1230b/18_812278177537/02_detail_02.png",
+    "daisy-1230b/18_812278177537/02_detail_03.png",
+    "daisy-1230b/18_812278177537/02_detail_04.png",
+    "daisy-1230b/18_812278177537/02_detail_05.png",
+    "daisy-1230b/18_812278177537/02_detail_06.png",
+    "daisy-1230b/18_812278177537/02_detail_07.png",
+    "daisy-1230b/18_812278177537/02_detail_08.png",
+    "daisy-1230b/18_812278177537/02_detail_09.png",
+    "daisy-1230b/18_812278177537/02_detail_10.png",
+    "daisy-1230b/18_812278177537/02_detail_11.png",
+    "daisy-1230b/18_812278177537/02_detail_12.png",
+    "daisy-1230b/18_812278177537/02_detail_13.png",
+    "daisy-1230b/18_812278177537/02_detail_14.png",
+    "daisy-1230b/18_812278177537/02_detail_15.png",
+    "daisy-1230b/18_812278177537/02_detail_16.png",
+    "daisy-1230b/18_812278177537/02_detail_17.png",
+    "daisy-1230b/18_812278177537/02_detail_18.png",
+    "daisy-1230b/18_812278177537/02_options_table.png"
+   ],
+   "options": 8,
+   "price_ss": [
+    165200,
+    173700
+   ],
+   "price_coupang": [
+    180500,
+    189800
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13984912077",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13984912077",
+   "tags_done": true,
+   "tags": [
+    "강의대",
+    "연설대",
+    "발표대",
+    "사회대",
+    "이동식강연대",
+    "행사용연단",
+    "수납강연대",
+    "강의용교탁",
+    "강연단",
+    "교탁상"
+   ],
+   "completed": "2026-12-30",
+   "note": null
+  },
+  {
+   "id": "1230-31",
+   "batch": "12-30",
+   "label": "12-30 · #31",
+   "no": "#31",
+   "name": "오토바이 비가림막 투명 캐노피 방수 우천 방풍",
+   "taobao_id": "632479526331",
+   "path": "daisy-1230b/31_632479526331",
+   "thumbs": [
+    "daisy-1230b/31_632479526331/00_thumbnail.png",
+    "daisy-1230b/31_632479526331/00_thumbnail_2.png",
+    "daisy-1230b/31_632479526331/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1230b/31_632479526331/02_detail_01.png",
+    "daisy-1230b/31_632479526331/02_detail_02.png",
+    "daisy-1230b/31_632479526331/02_detail_03.png",
+    "daisy-1230b/31_632479526331/02_detail_04.png",
+    "daisy-1230b/31_632479526331/02_detail_05.png",
+    "daisy-1230b/31_632479526331/02_detail_06.png",
+    "daisy-1230b/31_632479526331/02_detail_07.png",
+    "daisy-1230b/31_632479526331/02_detail_08.png",
+    "daisy-1230b/31_632479526331/02_detail_09.png",
+    "daisy-1230b/31_632479526331/02_detail_10.png",
+    "daisy-1230b/31_632479526331/02_detail_11.png",
+    "daisy-1230b/31_632479526331/02_detail_12.png",
+    "daisy-1230b/31_632479526331/02_detail_13.png",
+    "daisy-1230b/31_632479526331/02_detail_14.png",
+    "daisy-1230b/31_632479526331/02_detail_15.png",
+    "daisy-1230b/31_632479526331/02_detail_16.png",
+    "daisy-1230b/31_632479526331/02_detail_17.png",
+    "daisy-1230b/31_632479526331/02_detail_18.png",
+    "daisy-1230b/31_632479526331/02_options_table.png"
+   ],
+   "options": 11,
+   "price_ss": [
+    55300,
+    57600
+   ],
+   "price_coupang": [
+    60400,
+    63000
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13984912078",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13984912078",
+   "tags_done": true,
+   "tags": [
+    "오토바이비가림막",
+    "오토바이캐노피",
+    "비가림막",
+    "스쿠터캐노피",
+    "우천용",
+    "방풍천막",
+    "전동오토바이",
+    "오토바이우산",
+    "비막이",
+    "캐노피가림막"
+   ],
+   "completed": "2026-12-30",
+   "note": null
+  },
+  {
+   "id": "1230-199",
+   "batch": "12-30",
+   "label": "12-30 · #199",
+   "no": "#199",
+   "name": "캠핑 투명 사이드월 타프 바람막이 방풍 가림막 3m~10m",
+   "taobao_id": "754826127470",
+   "path": "daisy-1230c/199_754826127470",
+   "thumbs": [
+    "daisy-1230c/199_754826127470/00_thumbnail.png",
+    "daisy-1230c/199_754826127470/00_thumbnail_2.png",
+    "daisy-1230c/199_754826127470/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1230c/199_754826127470/02_detail_01.png",
+    "daisy-1230c/199_754826127470/02_detail_02.png",
+    "daisy-1230c/199_754826127470/02_detail_03.png",
+    "daisy-1230c/199_754826127470/02_detail_04.png",
+    "daisy-1230c/199_754826127470/02_detail_05.png",
+    "daisy-1230c/199_754826127470/02_detail_06.png",
+    "daisy-1230c/199_754826127470/02_detail_07.png",
+    "daisy-1230c/199_754826127470/02_detail_08.png",
+    "daisy-1230c/199_754826127470/02_detail_09.png",
+    "daisy-1230c/199_754826127470/02_detail_10.png",
+    "daisy-1230c/199_754826127470/02_detail_11.png",
+    "daisy-1230c/199_754826127470/02_detail_12.png",
+    "daisy-1230c/199_754826127470/02_detail_13.png",
+    "daisy-1230c/199_754826127470/02_options_table.png"
+   ],
+   "options": 16,
+   "price_ss": [
+    39400,
+    74200
+   ],
+   "price_coupang": [
+    43100,
+    81100
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13984836304",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13984836304",
+   "tags_done": true,
+   "tags": [
+    "타프사이드월",
+    "투명사이드월",
+    "캠핑바람막이",
+    "가림막천막",
+    "방풍천막",
+    "타프가림막",
+    "캠핑윈드스크린",
+    "투명천막",
+    "파라솔가림막",
+    "방수타프"
+   ],
+   "completed": "2026-12-30",
+   "note": null
+  },
+  {
+   "id": "1230-229",
+   "batch": "12-30",
+   "label": "12-30 · #229",
+   "no": "#229",
+   "name": "차량 탈출 보드 오프로드 트랙보드 2개 세트 눈길 진흙 탈출판",
+   "taobao_id": "801473284755",
+   "path": "daisy-1230c/229_801473284755",
+   "thumbs": [
+    "daisy-1230c/229_801473284755/00_thumbnail.png",
+    "daisy-1230c/229_801473284755/00_thumbnail_2.png",
+    "daisy-1230c/229_801473284755/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1230c/229_801473284755/02_detail_01.png",
+    "daisy-1230c/229_801473284755/02_detail_02.png",
+    "daisy-1230c/229_801473284755/02_detail_03.png",
+    "daisy-1230c/229_801473284755/02_detail_04.png",
+    "daisy-1230c/229_801473284755/02_detail_05.png",
+    "daisy-1230c/229_801473284755/02_detail_06.png",
+    "daisy-1230c/229_801473284755/02_detail_07.png",
+    "daisy-1230c/229_801473284755/02_detail_08.png",
+    "daisy-1230c/229_801473284755/02_detail_09.png",
+    "daisy-1230c/229_801473284755/02_detail_10.png",
+    "daisy-1230c/229_801473284755/02_detail_11.png",
+    "daisy-1230c/229_801473284755/02_detail_12.png",
+    "daisy-1230c/229_801473284755/02_detail_13.png",
+    "daisy-1230c/229_801473284755/02_options_table.png"
+   ],
+   "options": 3,
+   "price_ss": [
+    82400,
+    82400
+   ],
+   "price_coupang": [
+    90000,
+    90000
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13984836305",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13984836305",
+   "tags_done": true,
+   "tags": [
+    "차량탈출보드",
+    "트랙보드",
+    "오프로드탈출판",
+    "눈길탈출보드",
+    "진흙탈출판",
+    "미끄럼방지보드",
+    "트랙션보드",
+    "차량비상용품",
+    "구난보드",
+    "스노우탈출"
+   ],
+   "completed": "2026-12-30",
+   "note": "국내 시세 경계선"
+  },
+  {
+   "id": "1230-187",
+   "batch": "12-30",
+   "label": "12-30 · #187",
+   "no": "#187",
+   "name": "수동 리프트 실험실 승강대 알루미늄 리프팅 잭 250 300 400",
+   "taobao_id": "598647505183",
+   "path": "daisy-1230c/187_598647505183",
+   "thumbs": [
+    "daisy-1230c/187_598647505183/00_thumbnail.png",
+    "daisy-1230c/187_598647505183/00_thumbnail_2.png",
+    "daisy-1230c/187_598647505183/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1230c/187_598647505183/02_detail_01.png",
+    "daisy-1230c/187_598647505183/02_detail_02.png",
+    "daisy-1230c/187_598647505183/02_detail_03.png",
+    "daisy-1230c/187_598647505183/02_detail_04.png",
+    "daisy-1230c/187_598647505183/02_detail_05.png",
+    "daisy-1230c/187_598647505183/02_detail_06.png",
+    "daisy-1230c/187_598647505183/02_options_table.png"
+   ],
+   "options": 14,
+   "price_ss": [
+    125400,
+    182300
+   ],
+   "price_coupang": [
+    137000,
+    199200
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13984836306",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13984836306",
+   "tags_done": true,
+   "tags": [
+    "수동리프트",
+    "실험실리프트",
+    "알루미늄승강대",
+    "리프팅잭",
+    "랩잭",
+    "수동승강대",
+    "실험실잭",
+    "리프트테이블",
+    "정밀승강대",
+    "작업승강대"
+   ],
+   "completed": "2026-12-30",
+   "note": "KC 안전관리대상 아님 확인 후 판매중 · 국내 시세 경계선"
+  },
+  {
+   "id": "1230-241",
+   "batch": "12-30",
+   "label": "12-30 · #241",
+   "no": "#241",
+   "name": "남성 오리털 다운팬츠 경량 방한 패딩바지 빅사이즈 M~5XL",
+   "taobao_id": "1102332289115",
+   "path": "daisy-1230c/241_1102332289115",
+   "thumbs": [
+    "daisy-1230c/241_1102332289115/00_thumbnail.png",
+    "daisy-1230c/241_1102332289115/00_thumbnail_2.png",
+    "daisy-1230c/241_1102332289115/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1230c/241_1102332289115/02_detail_01.png",
+    "daisy-1230c/241_1102332289115/02_detail_02.png",
+    "daisy-1230c/241_1102332289115/02_detail_03.png",
+    "daisy-1230c/241_1102332289115/02_detail_04.png",
+    "daisy-1230c/241_1102332289115/02_detail_05.png",
+    "daisy-1230c/241_1102332289115/02_detail_06.png",
+    "daisy-1230c/241_1102332289115/02_detail_07.png",
+    "daisy-1230c/241_1102332289115/02_options_table_01.png",
+    "daisy-1230c/241_1102332289115/02_options_table_02.png"
+   ],
+   "options": 35,
+   "price_ss": [
+    63100,
+    67000
+   ],
+   "price_coupang": [
+    69000,
+    73200
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13984836307",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13984836307",
+   "tags_done": true,
+   "tags": [
+    "오리털패딩바지",
+    "다운팬츠",
+    "남성패딩바지",
+    "방한바지",
+    "경량패딩바지",
+    "빅사이즈패딩바지",
+    "겨울작업바지",
+    "덕다운팬츠",
+    "기모패딩바지",
+    "방풍바지"
+   ],
+   "completed": "2026-12-30",
+   "note": "국내 시세 경계선 · 6XL 5옵션 제외"
+  },
+  {
+   "id": "1230-276",
+   "batch": "12-30",
+   "label": "12-30 · #276",
+   "no": "#276",
+   "name": "접이식 리클라이닝 메쉬 체어 9단계 각도조절 캠핑 사무실 의자",
+   "taobao_id": "614689107955",
+   "path": "daisy-1230c/276_614689107955",
+   "thumbs": [
+    "daisy-1230c/276_614689107955/00_thumbnail.png",
+    "daisy-1230c/276_614689107955/00_thumbnail_2.png",
+    "daisy-1230c/276_614689107955/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1230c/276_614689107955/02_detail_01.png",
+    "daisy-1230c/276_614689107955/02_detail_02.png",
+    "daisy-1230c/276_614689107955/02_detail_03.png",
+    "daisy-1230c/276_614689107955/02_detail_04.png",
+    "daisy-1230c/276_614689107955/02_detail_05.png",
+    "daisy-1230c/276_614689107955/02_detail_06.png",
+    "daisy-1230c/276_614689107955/02_detail_07.png",
+    "daisy-1230c/276_614689107955/02_detail_08.png",
+    "daisy-1230c/276_614689107955/02_detail_09.png",
+    "daisy-1230c/276_614689107955/02_detail_10.png",
+    "daisy-1230c/276_614689107955/02_detail_11.png",
+    "daisy-1230c/276_614689107955/02_detail_12.png",
+    "daisy-1230c/276_614689107955/02_detail_13.png",
+    "daisy-1230c/276_614689107955/02_detail_14.png",
+    "daisy-1230c/276_614689107955/02_options_table_01.png",
+    "daisy-1230c/276_614689107955/02_options_table_02.png"
+   ],
+   "options": 34,
+   "price_ss": [
+    114800,
+    159900
+   ],
+   "price_coupang": [
+    125500,
+    174800
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13984913812",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13984913812",
+   "tags_done": true,
+   "tags": [
+    "리클라이닝체어",
+    "메쉬체어",
+    "사무실의자",
+    "각도조절의자",
+    "휴식의자",
+    "리클라이너",
+    "경량접이식의자",
+    "접이식좌석",
+    "캠핑좌석",
+    "야외좌석"
+   ],
+   "completed": "2026-12-30",
+   "note": "국내 시세 경계선 · 옵션값 25자 제한 교정 후 재업로드"
+  },
+  {
+   "id": "1230-tb",
+   "batch": "12-30",
+   "label": "12-30 · LED 귀",
+   "no": "LED 귀",
+   "name": "LED 발광 고양이 귀 헬멧 장식 오토바이 스키 털 귀 액세서리",
+   "taobao_id": "1060504377997",
+   "path": "daisy-tb1060504377997/1060504377997",
+   "thumbs": [
+    "daisy-tb1060504377997/1060504377997/00_thumbnail.png",
+    "daisy-tb1060504377997/1060504377997/00_thumbnail_2.png",
+    "daisy-tb1060504377997/1060504377997/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-tb1060504377997/1060504377997/02_detail_01.png",
+    "daisy-tb1060504377997/1060504377997/02_detail_02.png",
+    "daisy-tb1060504377997/1060504377997/02_detail_03.png",
+    "daisy-tb1060504377997/1060504377997/02_detail_04.png",
+    "daisy-tb1060504377997/1060504377997/02_detail_05.png",
+    "daisy-tb1060504377997/1060504377997/02_detail_06.png",
+    "daisy-tb1060504377997/1060504377997/02_detail_07.png",
+    "daisy-tb1060504377997/1060504377997/02_options_table.png"
+   ],
+   "options": 3,
+   "price_ss": [
+    30300,
+    30300
+   ],
+   "price_coupang": [
+    33100,
+    33100
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13984845882",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13984845882",
+   "tags_done": true,
+   "tags": [
+    "발광고양이귀",
+    "LED헬멧장식",
+    "오토바이헬멧장식",
+    "헬멧귀장식",
+    "스키헬멧장식",
+    "털귀장식",
+    "헬멧액세서리",
+    "오토바이액세서리",
+    "발광귀",
+    "바이크장식"
+   ],
+   "completed": "2026-12-30",
+   "note": "사용자 예외 승인(LED·배터리 하드컷 예외) · 국내 시세 역전 주의(SS 30,300원 vs 동일 유형 17,100원) · 헬멧 미포함"
+  },
+  {
+   "id": "1228-21",
+   "batch": "12-28",
+   "label": "12-28 · #21",
+   "no": "#21",
+   "name": "지게차 시트 쿠션 등받이 일체형 운전석 의자 교체용",
+   "taobao_id": "620276575859",
+   "path": "daisy-1228/21_620276575859",
+   "thumbs": [
+    "daisy-1228/21_620276575859/00_thumbnail.png",
+    "daisy-1228/21_620276575859/00_thumbnail_2.png",
+    "daisy-1228/21_620276575859/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1228/21_620276575859/02_detail_01.png",
+    "daisy-1228/21_620276575859/02_detail_02.png",
+    "daisy-1228/21_620276575859/02_detail_03.png",
+    "daisy-1228/21_620276575859/02_detail_04.png",
+    "daisy-1228/21_620276575859/02_detail_05.png",
+    "daisy-1228/21_620276575859/02_detail_06.png",
+    "daisy-1228/21_620276575859/02_detail_07.png",
+    "daisy-1228/21_620276575859/02_detail_08.png",
+    "daisy-1228/21_620276575859/02_detail_09.png",
+    "daisy-1228/21_620276575859/02_detail_10.png",
+    "daisy-1228/21_620276575859/02_detail_11.png",
+    "daisy-1228/21_620276575859/02_detail_12.png",
+    "daisy-1228/21_620276575859/02_options_table_01.png",
+    "daisy-1228/21_620276575859/02_options_table_02.png"
+   ],
+   "options": 15,
+   "price_ss": [
+    73700,
+    108500
+   ],
+   "price_coupang": [
+    80500,
+    118500
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13982957269",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13982957269",
+   "tags_done": true,
+   "tags": [
+    "지게차운전석",
+    "중장비시트쿠션",
+    "지게차시트교체",
+    "포크레인부품",
+    "굴착기시트",
+    "트랙터의자교체",
+    "산업용시트",
+    "작업차량의자",
+    "농기계의자",
+    "지게차정비부품"
+   ],
+   "completed": "2026-12-28",
+   "note": null
+  },
+  {
+   "id": "1228-105",
+   "batch": "12-28",
+   "label": "12-28 · #105",
+   "no": "#105",
+   "name": "지붕 제설 넉가래 신축식 장대 세트 비닐하우스 눈치우기",
+   "taobao_id": "1105651287723",
+   "path": "daisy-1228/105_1105651287723",
+   "thumbs": [
+    "daisy-1228/105_1105651287723/00_thumbnail.png",
+    "daisy-1228/105_1105651287723/00_thumbnail_2.png",
+    "daisy-1228/105_1105651287723/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1228/105_1105651287723/02_detail_01.png",
+    "daisy-1228/105_1105651287723/02_detail_02.png",
+    "daisy-1228/105_1105651287723/02_detail_03.png",
+    "daisy-1228/105_1105651287723/02_detail_04.png",
+    "daisy-1228/105_1105651287723/02_detail_05.png",
+    "daisy-1228/105_1105651287723/02_detail_06.png",
+    "daisy-1228/105_1105651287723/02_detail_07.png",
+    "daisy-1228/105_1105651287723/02_detail_08.png",
+    "daisy-1228/105_1105651287723/02_detail_09.png",
+    "daisy-1228/105_1105651287723/02_detail_10.png",
+    "daisy-1228/105_1105651287723/02_options_table.png"
+   ],
+   "options": 8,
+   "price_ss": [
+    38500,
+    77400
+   ],
+   "price_coupang": [
+    42000,
+    84600
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13982957270",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13982957270",
+   "tags_done": true,
+   "tags": [
+    "제설장비",
+    "겨울용품",
+    "지붕제설용품",
+    "옥상눈치우기",
+    "하우스제설",
+    "창고눈치우기",
+    "농막눈치우기",
+    "제설삽",
+    "마당눈청소",
+    "겨울준비"
+   ],
+   "completed": "2026-12-28",
+   "note": null
+  },
+  {
+   "id": "1228-106",
+   "batch": "12-28",
+   "label": "12-28 · #106",
+   "no": "#106",
+   "name": "지게차 방한 덮개 투명 PVC 5면 방우 커튼 114x124cm",
+   "taobao_id": "1096357981703",
+   "path": "daisy-1228/106_1096357981703",
+   "thumbs": [
+    "daisy-1228/106_1096357981703/00_thumbnail.png",
+    "daisy-1228/106_1096357981703/00_thumbnail_2.png",
+    "daisy-1228/106_1096357981703/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1228/106_1096357981703/02_detail_01.png",
+    "daisy-1228/106_1096357981703/02_detail_02.png",
+    "daisy-1228/106_1096357981703/02_detail_03.png",
+    "daisy-1228/106_1096357981703/02_detail_04.png",
+    "daisy-1228/106_1096357981703/02_detail_05.png",
+    "daisy-1228/106_1096357981703/02_detail_06.png",
+    "daisy-1228/106_1096357981703/02_detail_07.png",
+    "daisy-1228/106_1096357981703/02_detail_08.png",
+    "daisy-1228/106_1096357981703/02_detail_09.png",
+    "daisy-1228/106_1096357981703/02_detail_10.png",
+    "daisy-1228/106_1096357981703/02_detail_11.png",
+    "daisy-1228/106_1096357981703/02_detail_12.png",
+    "daisy-1228/106_1096357981703/02_detail_13.png",
+    "daisy-1228/106_1096357981703/02_detail_14.png",
+    "daisy-1228/106_1096357981703/02_options_table.png"
+   ],
+   "options": 1,
+   "price_ss": [
+    89500,
+    89500
+   ],
+   "price_coupang": [
+    97800,
+    97800
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13982957271",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13982957271",
+   "tags_done": true,
+   "tags": [
+    "겨울작업용품",
+    "비닐커튼",
+    "성에방지",
+    "방수천막",
+    "작업장방한",
+    "동절기용품",
+    "야외방풍",
+    "중장비용품",
+    "투명커버",
+    "방풍커튼"
+   ],
+   "completed": "2026-12-28",
+   "note": "단일 옵션 — 스마트스토어 단독형 등록"
+  },
+  {
+   "id": "1228-311",
+   "batch": "12-28",
+   "label": "12-28 · #311",
+   "no": "#311",
+   "name": "음향 장비 랙케이스 12U 16U 이동식 항공 케이스 작업대",
+   "taobao_id": "689849371925",
+   "path": "daisy-1228/311_689849371925",
+   "thumbs": [
+    "daisy-1228/311_689849371925/00_thumbnail.png",
+    "daisy-1228/311_689849371925/00_thumbnail_2.png",
+    "daisy-1228/311_689849371925/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1228/311_689849371925/02_detail_01.png",
+    "daisy-1228/311_689849371925/02_detail_02.png",
+    "daisy-1228/311_689849371925/02_detail_03.png",
+    "daisy-1228/311_689849371925/02_detail_04.png",
+    "daisy-1228/311_689849371925/02_detail_05.png",
+    "daisy-1228/311_689849371925/02_detail_06.png",
+    "daisy-1228/311_689849371925/02_detail_07.png",
+    "daisy-1228/311_689849371925/02_detail_08.png",
+    "daisy-1228/311_689849371925/02_detail_09.png",
+    "daisy-1228/311_689849371925/02_detail_10.png",
+    "daisy-1228/311_689849371925/02_detail_11.png",
+    "daisy-1228/311_689849371925/02_detail_12.png",
+    "daisy-1228/311_689849371925/02_detail_13.png",
+    "daisy-1228/311_689849371925/02_options_table.png"
+   ],
+   "options": 10,
+   "price_ss": [
+    237700,
+    326400
+   ],
+   "price_coupang": [
+    259800,
+    356800
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13982957272",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13982957272",
+   "tags_done": true,
+   "tags": [
+    "공연준비물",
+    "방송장비",
+    "음향설비",
+    "장비보관함",
+    "이동식케이스",
+    "레코딩용품",
+    "오디오장비",
+    "무대용품",
+    "이펙터랙",
+    "공연음향"
+   ],
+   "completed": "2026-12-28",
+   "note": "2026-12-29 배대지 LCL 재계산 반영"
+  },
+  {
+   "id": "1228-71",
+   "batch": "12-28",
+   "label": "12-28 · #71",
+   "no": "#71",
+   "name": "원터치 투명 돔 텐트 방충 캠핑 쉘터 야외 별빛 버블 텐트 360도 전망창",
+   "taobao_id": "855459353854",
+   "path": "daisy-1228/71_855459353854",
+   "thumbs": [
+    "daisy-1228/71_855459353854/00_thumbnail.png",
+    "daisy-1228/71_855459353854/00_thumbnail_2.png",
+    "daisy-1228/71_855459353854/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1228/71_855459353854/02_detail_01.png",
+    "daisy-1228/71_855459353854/02_detail_02.png",
+    "daisy-1228/71_855459353854/02_detail_03.png",
+    "daisy-1228/71_855459353854/02_detail_04.png",
+    "daisy-1228/71_855459353854/02_detail_05.png",
+    "daisy-1228/71_855459353854/02_detail_06.png",
+    "daisy-1228/71_855459353854/02_options_table_01.png",
+    "daisy-1228/71_855459353854/02_options_table_02.png"
+   ],
+   "options": 13,
+   "price_ss": [
+    149400,
+    315000
+   ],
+   "price_coupang": [
+    163300,
+    344400
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13982957273",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13982957273",
+   "tags_done": true,
+   "tags": [
+    "감성텐트",
+    "글램핑용품",
+    "겨울캠핑",
+    "정원텐트",
+    "바베큐텐트",
+    "피크닉쉘터",
+    "캠핑버블",
+    "대형텐트",
+    "아웃도어용품",
+    "패밀리캠핑"
+   ],
+   "completed": "2026-12-28",
+   "note": null
+  },
+  {
+   "id": "1228-256",
+   "batch": "12-28",
+   "label": "12-28 · #256",
+   "no": "#256",
+   "name": "스테인리스 저소음 운반카트 접이식 핸드카트 대형 강판 평판 카트 화물운반",
+   "taobao_id": "1060682454674",
+   "path": "daisy-1228/256_1060682454674",
+   "thumbs": [
+    "daisy-1228/256_1060682454674/00_thumbnail.png",
+    "daisy-1228/256_1060682454674/00_thumbnail_2.png",
+    "daisy-1228/256_1060682454674/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1228/256_1060682454674/02_detail_01.png",
+    "daisy-1228/256_1060682454674/02_detail_02.png",
+    "daisy-1228/256_1060682454674/02_detail_03.png",
+    "daisy-1228/256_1060682454674/02_detail_04.png",
+    "daisy-1228/256_1060682454674/02_detail_05.png",
+    "daisy-1228/256_1060682454674/02_detail_06.png",
+    "daisy-1228/256_1060682454674/02_detail_07.png",
+    "daisy-1228/256_1060682454674/02_detail_08.png",
+    "daisy-1228/256_1060682454674/02_detail_09.png",
+    "daisy-1228/256_1060682454674/02_detail_10.png",
+    "daisy-1228/256_1060682454674/02_detail_11.png",
+    "daisy-1228/256_1060682454674/02_detail_12.png",
+    "daisy-1228/256_1060682454674/02_detail_13.png",
+    "daisy-1228/256_1060682454674/02_detail_14.png",
+    "daisy-1228/256_1060682454674/02_detail_15.png",
+    "daisy-1228/256_1060682454674/02_detail_16.png",
+    "daisy-1228/256_1060682454674/02_detail_17.png",
+    "daisy-1228/256_1060682454674/02_detail_18.png",
+    "daisy-1228/256_1060682454674/02_detail_19.png",
+    "daisy-1228/256_1060682454674/02_detail_20.png",
+    "daisy-1228/256_1060682454674/02_options_table_01.png",
+    "daisy-1228/256_1060682454674/02_options_table_02.png"
+   ],
+   "options": 17,
+   "price_ss": [
+    157000,
+    435500
+   ],
+   "price_coupang": [
+    171600,
+    476000
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13982957274",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13982957274",
+   "tags_done": true,
+   "tags": [
+    "짐수레",
+    "짐운반수레",
+    "핸드카트운반",
+    "창고용품",
+    "공장용품",
+    "이삿짐운반",
+    "물류장비",
+    "산업현장카트",
+    "접이식수레",
+    "배달카트"
+   ],
+   "completed": "2026-12-28",
+   "note": "소형 12옵션 제외 · 2026-12-29 배대지 LCL 재계산 반영"
+  },
+  {
+   "id": "1228-205",
+   "batch": "12-28",
+   "label": "12-28 · #205",
+   "no": "#205",
+   "name": "일렉기타 하드케이스 방수 충격완화 기타 휴대용 케이스 베이스 겸용",
+   "taobao_id": "563202710978",
+   "path": "daisy-1228/205_563202710978",
+   "thumbs": [
+    "daisy-1228/205_563202710978/00_thumbnail.png",
+    "daisy-1228/205_563202710978/00_thumbnail_2.png",
+    "daisy-1228/205_563202710978/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1228/205_563202710978/02_detail_01.png",
+    "daisy-1228/205_563202710978/02_detail_02.png",
+    "daisy-1228/205_563202710978/02_detail_03.png",
+    "daisy-1228/205_563202710978/02_detail_04.png",
+    "daisy-1228/205_563202710978/02_detail_05.png",
+    "daisy-1228/205_563202710978/02_detail_06.png",
+    "daisy-1228/205_563202710978/02_detail_07.png",
+    "daisy-1228/205_563202710978/02_detail_08.png",
+    "daisy-1228/205_563202710978/02_detail_09.png",
+    "daisy-1228/205_563202710978/02_detail_10.png",
+    "daisy-1228/205_563202710978/02_detail_11.png",
+    "daisy-1228/205_563202710978/02_detail_12.png",
+    "daisy-1228/205_563202710978/02_detail_13.png",
+    "daisy-1228/205_563202710978/02_detail_14.png",
+    "daisy-1228/205_563202710978/02_detail_15.png",
+    "daisy-1228/205_563202710978/02_detail_16.png",
+    "daisy-1228/205_563202710978/02_detail_17.png",
+    "daisy-1228/205_563202710978/02_detail_18.png",
+    "daisy-1228/205_563202710978/02_detail_19.png",
+    "daisy-1228/205_563202710978/02_detail_20.png",
+    "daisy-1228/205_563202710978/02_detail_21.png",
+    "daisy-1228/205_563202710978/02_detail_22.png",
+    "daisy-1228/205_563202710978/02_detail_23.png",
+    "daisy-1228/205_563202710978/02_detail_24.png",
+    "daisy-1228/205_563202710978/02_detail_25.png",
+    "daisy-1228/205_563202710978/02_detail_26.png",
+    "daisy-1228/205_563202710978/02_detail_27.png",
+    "daisy-1228/205_563202710978/02_detail_28.png",
+    "daisy-1228/205_563202710978/02_detail_29.png",
+    "daisy-1228/205_563202710978/02_detail_30.png",
+    "daisy-1228/205_563202710978/02_detail_31.png",
+    "daisy-1228/205_563202710978/02_detail_32.png",
+    "daisy-1228/205_563202710978/02_detail_33.png",
+    "daisy-1228/205_563202710978/02_detail_34.png",
+    "daisy-1228/205_563202710978/02_detail_35.png",
+    "daisy-1228/205_563202710978/02_detail_36.png",
+    "daisy-1228/205_563202710978/02_options_table.png"
+   ],
+   "options": 8,
+   "price_ss": [
+    158200,
+    193000
+   ],
+   "price_coupang": [
+    173000,
+    211000
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13982957275",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13982957275",
+   "tags_done": true,
+   "tags": [
+    "악기보호",
+    "기타보관",
+    "연습용가방",
+    "밴드용품",
+    "공연준비",
+    "기타악세사리",
+    "전기기타용품",
+    "일렉기타가방",
+    "악기수납",
+    "음악용품"
+   ],
+   "completed": "2026-12-28",
+   "note": null
+  },
+  {
+   "id": "1228-309",
+   "batch": "12-28",
+   "label": "12-28 · #309",
+   "no": "#309",
+   "name": "차량용 양모 시트커버 겨울 방한 자동차 시트쿠션 5인승 전차종 도톰 보온",
+   "taobao_id": "626200000166",
+   "path": "daisy-1228/309_626200000166",
+   "thumbs": [
+    "daisy-1228/309_626200000166/00_thumbnail.png",
+    "daisy-1228/309_626200000166/00_thumbnail_2.png",
+    "daisy-1228/309_626200000166/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1228/309_626200000166/02_detail_01.png",
+    "daisy-1228/309_626200000166/02_detail_02.png",
+    "daisy-1228/309_626200000166/02_detail_03.png",
+    "daisy-1228/309_626200000166/02_detail_04.png",
+    "daisy-1228/309_626200000166/02_detail_05.png",
+    "daisy-1228/309_626200000166/02_detail_06.png",
+    "daisy-1228/309_626200000166/02_detail_07.png",
+    "daisy-1228/309_626200000166/02_detail_08.png",
+    "daisy-1228/309_626200000166/02_detail_09.png",
+    "daisy-1228/309_626200000166/02_detail_10.png",
+    "daisy-1228/309_626200000166/02_detail_11.png",
+    "daisy-1228/309_626200000166/02_detail_12.png",
+    "daisy-1228/309_626200000166/02_detail_13.png",
+    "daisy-1228/309_626200000166/02_detail_14.png",
+    "daisy-1228/309_626200000166/02_detail_15.png",
+    "daisy-1228/309_626200000166/02_detail_16.png",
+    "daisy-1228/309_626200000166/02_detail_17.png",
+    "daisy-1228/309_626200000166/02_detail_18.png",
+    "daisy-1228/309_626200000166/02_detail_19.png",
+    "daisy-1228/309_626200000166/02_detail_20.png",
+    "daisy-1228/309_626200000166/02_detail_21.png",
+    "daisy-1228/309_626200000166/02_detail_22.png",
+    "daisy-1228/309_626200000166/02_detail_23.png",
+    "daisy-1228/309_626200000166/02_detail_24.png",
+    "daisy-1228/309_626200000166/02_detail_25.png",
+    "daisy-1228/309_626200000166/02_detail_26.png",
+    "daisy-1228/309_626200000166/02_detail_27.png",
+    "daisy-1228/309_626200000166/02_detail_28.png",
+    "daisy-1228/309_626200000166/02_detail_29.png",
+    "daisy-1228/309_626200000166/02_detail_30.png",
+    "daisy-1228/309_626200000166/02_detail_31.png",
+    "daisy-1228/309_626200000166/02_detail_32.png",
+    "daisy-1228/309_626200000166/02_detail_33.png",
+    "daisy-1228/309_626200000166/02_detail_34.png",
+    "daisy-1228/309_626200000166/02_detail_35.png",
+    "daisy-1228/309_626200000166/02_detail_36.png",
+    "daisy-1228/309_626200000166/02_options_table_01.png",
+    "daisy-1228/309_626200000166/02_options_table_02.png",
+    "daisy-1228/309_626200000166/02_options_table_03.png"
+   ],
+   "options": 27,
+   "price_ss": [
+    126400,
+    144900
+   ],
+   "price_coupang": [
+    138200,
+    158400
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13982957276",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13982957276",
+   "tags_done": true,
+   "tags": [
+    "겨울시트",
+    "차량인테리어",
+    "자동차꾸미기",
+    "겨울차량꾸밈",
+    "털시트",
+    "보온시트",
+    "방한용품",
+    "겨울운전",
+    "차량방석",
+    "카인테리어"
+   ],
+   "completed": "2026-12-28",
+   "note": "할인 전 ¥ 기준 — 국내 시세 상단"
+  },
+  {
+   "id": "1228-65",
+   "batch": "12-28",
+   "label": "12-28 · #65",
+   "no": "#65",
+   "name": "손잡이 스텝퍼 실내 유산소 유압식 계단오르기 운동기구 홈트 스텝퍼",
+   "taobao_id": "40349548647",
+   "path": "daisy-1228/65_40349548647",
+   "thumbs": [
+    "daisy-1228/65_40349548647/00_thumbnail.png",
+    "daisy-1228/65_40349548647/00_thumbnail_2.png",
+    "daisy-1228/65_40349548647/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1228/65_40349548647/02_detail_01.png",
+    "daisy-1228/65_40349548647/02_detail_02.png",
+    "daisy-1228/65_40349548647/02_detail_03.png",
+    "daisy-1228/65_40349548647/02_detail_04.png",
+    "daisy-1228/65_40349548647/02_detail_05.png",
+    "daisy-1228/65_40349548647/02_detail_06.png",
+    "daisy-1228/65_40349548647/02_detail_07.png",
+    "daisy-1228/65_40349548647/02_detail_08.png",
+    "daisy-1228/65_40349548647/02_detail_09.png",
+    "daisy-1228/65_40349548647/02_detail_10.png",
+    "daisy-1228/65_40349548647/02_detail_11.png",
+    "daisy-1228/65_40349548647/02_detail_12.png",
+    "daisy-1228/65_40349548647/02_detail_13.png",
+    "daisy-1228/65_40349548647/02_detail_14.png",
+    "daisy-1228/65_40349548647/02_detail_15.png",
+    "daisy-1228/65_40349548647/02_detail_16.png",
+    "daisy-1228/65_40349548647/02_detail_17.png",
+    "daisy-1228/65_40349548647/02_detail_18.png",
+    "daisy-1228/65_40349548647/02_detail_19.png",
+    "daisy-1228/65_40349548647/02_detail_20.png",
+    "daisy-1228/65_40349548647/02_options_table.png"
+   ],
+   "options": 5,
+   "price_ss": [
+    108100,
+    135500
+   ],
+   "price_coupang": [
+    118200,
+    148100
+   ],
+   "status": "stopped",
+   "smartstore_no": "13982957277",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13982957277",
+   "tags_done": false,
+   "tags": [],
+   "completed": "2026-12-28",
+   "note": "운동기구 하드컷(2026-12-29 사용자 확정) — 스마트스토어 판매중지 유지 · 태그 미입력"
+  },
+  {
+   "id": "init-37",
+   "batch": "초기",
+   "label": "초기 · #37",
+   "no": "#37",
+   "name": "DC35 레일 절단기 수동 철 강철 알루미늄 덕트 커팅기",
+   "taobao_id": "704669642700",
+   "path": "product-images/704669642700",
+   "thumbs": [
+    "product-images/704669642700/00_thumbnail.png",
+    "product-images/704669642700/00_thumbnail_2.png",
+    "product-images/704669642700/00_thumbnail_3.png"
+   ],
+   "details": [
+    "product-images/704669642700/02_detail_01.png",
+    "product-images/704669642700/02_detail_02.png",
+    "product-images/704669642700/02_detail_03.png",
+    "product-images/704669642700/02_detail_04.png",
+    "product-images/704669642700/02_detail_05.png",
+    "product-images/704669642700/02_detail_06.png",
+    "product-images/704669642700/02_detail_07.png",
+    "product-images/704669642700/02_detail_08.png",
+    "product-images/704669642700/02_detail_09.png",
+    "product-images/704669642700/02_detail_10.png",
+    "product-images/704669642700/02_detail_11.png",
+    "product-images/704669642700/02_detail_12.png",
+    "product-images/704669642700/02_detail_13.png",
+    "product-images/704669642700/02_detail_14.png",
+    "product-images/704669642700/02_options_table_01.png",
+    "product-images/704669642700/02_options_table_02.png"
+   ],
+   "options": 27,
+   "price_ss": [
+    34600,
+    97300
+   ],
+   "price_coupang": [
+    37800,
+    320700
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13979199681",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13979199681",
+   "tags_done": false,
+   "tags": [
+    "레일절단기",
+    "덕트절단기",
+    "DC35",
+    "전선덕트",
+    "커팅기",
+    "수동절단기",
+    "강철레일",
+    "알루미늄레일",
+    "배선정리",
+    "공구"
+   ],
+   "completed": "2026-12-26",
+   "note": "스마트스토어 27옵션(맞춤형 28번 제외) · 쿠팡 28옵션 · 가격은 2026-12-26 재계산본",
+   "tags_note": "태그 원안 10개 준비 — 스마트스토어 입력 확인 안 됨"
+  },
+  {
+   "id": "init-36",
+   "batch": "초기",
+   "label": "초기 · #36",
+   "no": "#36",
+   "name": "볼트 추출기 소켓 세트 손상된 너트 볼트 제거 공구",
+   "taobao_id": "812558272210",
+   "path": "product-images/812558272210",
+   "thumbs": [
+    "product-images/812558272210/00_thumbnail.png",
+    "product-images/812558272210/00_thumbnail_2.png",
+    "product-images/812558272210/00_thumbnail_3.png"
+   ],
+   "details": [
+    "product-images/812558272210/02_detail_01.png",
+    "product-images/812558272210/02_detail_02.png",
+    "product-images/812558272210/02_detail_03.png",
+    "product-images/812558272210/02_detail_04.png",
+    "product-images/812558272210/02_detail_05.png",
+    "product-images/812558272210/02_detail_06.png",
+    "product-images/812558272210/02_detail_07.png",
+    "product-images/812558272210/02_detail_08.png",
+    "product-images/812558272210/02_detail_09.png",
+    "product-images/812558272210/02_options_table_01.png",
+    "product-images/812558272210/02_options_table_02.png"
+   ],
+   "options": 24,
+   "price_ss": [
+    35900,
+    64400
+   ],
+   "price_coupang": [
+    39200,
+    70400
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13979199682",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13979199682",
+   "tags_done": false,
+   "tags": [
+    "볼트추출기",
+    "너트제거기",
+    "손상볼트",
+    "복스세트",
+    "소켓세트",
+    "정비공구",
+    "차량정비",
+    "볼트제거",
+    "래칫소켓",
+    "공구세트"
+   ],
+   "completed": "2026-12-26",
+   "note": null,
+   "tags_note": "태그 원안 10개 준비 — 스마트스토어 입력 확인 안 됨"
+  },
+  {
+   "id": "init-6",
+   "batch": "초기",
+   "label": "초기 · #6",
+   "no": "#6",
+   "name": "9인치 래칫 와이어 펜치 자동잠금 절단 압착 공구",
+   "taobao_id": "1077243311483",
+   "path": "product-images/1077243311483",
+   "thumbs": [
+    "product-images/1077243311483/00_thumbnail.png",
+    "product-images/1077243311483/00_thumbnail_2.png",
+    "product-images/1077243311483/00_thumbnail_3.png"
+   ],
+   "details": [
+    "product-images/1077243311483/02_detail_01.png",
+    "product-images/1077243311483/02_detail_02.png",
+    "product-images/1077243311483/02_detail_03.png",
+    "product-images/1077243311483/02_detail_04.png",
+    "product-images/1077243311483/02_detail_05.png",
+    "product-images/1077243311483/02_detail_06.png",
+    "product-images/1077243311483/02_detail_07.png",
+    "product-images/1077243311483/02_detail_08.png",
+    "product-images/1077243311483/02_detail_09.png",
+    "product-images/1077243311483/02_detail_10.png",
+    "product-images/1077243311483/02_options_table.png"
+   ],
+   "options": 1,
+   "price_ss": [
+    38300,
+    38300
+   ],
+   "price_coupang": [
+    41900,
+    41900
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13979199683",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13979199683",
+   "tags_done": false,
+   "tags": [
+    "래칫펜치",
+    "와이어펜치",
+    "자동잠금펜치",
+    "전선커터",
+    "압착펜치",
+    "전선피복",
+    "9인치펜치",
+    "전기공구",
+    "배선공구",
+    "펜치"
+   ],
+   "completed": "2026-12-26",
+   "note": "단독형 1옵션 · 사진에 LOZLIN 로고 인쇄(제거 불가)",
+   "tags_note": "태그 원안 10개 준비 — 스마트스토어 입력 확인 안 됨"
+  },
+  {
+   "id": "init-38",
+   "batch": "초기",
+   "label": "초기 · #38",
+   "no": "#38",
+   "name": "스테인리스 원형 화분 받침대 이동식 바퀴 달린 대형 화분대",
+   "taobao_id": "1076955951534",
+   "path": "product-images/1076955951534",
+   "thumbs": [
+    "product-images/1076955951534/00_thumbnail.png",
+    "product-images/1076955951534/00_thumbnail_2.png",
+    "product-images/1076955951534/00_thumbnail_3.png"
+   ],
+   "details": [
+    "product-images/1076955951534/02_detail_01.png",
+    "product-images/1076955951534/02_detail_02.png",
+    "product-images/1076955951534/02_detail_03.png",
+    "product-images/1076955951534/02_detail_04.png",
+    "product-images/1076955951534/02_detail_05.png",
+    "product-images/1076955951534/02_detail_06.png",
+    "product-images/1076955951534/02_detail_07.png",
+    "product-images/1076955951534/02_detail_08.png",
+    "product-images/1076955951534/02_detail_09.png",
+    "product-images/1076955951534/02_detail_10.png",
+    "product-images/1076955951534/02_options_table_01.png",
+    "product-images/1076955951534/02_options_table_02.png"
+   ],
+   "options": 17,
+   "price_ss": [
+    33200,
+    72800
+   ],
+   "price_coupang": [
+    36300,
+    79600
+   ],
+   "status": "on_sale",
+   "smartstore_no": "13979199684",
+   "smartstore_url": "https://smartstore.naver.com/daisylgtc5/products/13979199684",
+   "tags_done": false,
+   "tags": [
+    "화분받침대",
+    "화분이동대",
+    "원형화분대",
+    "스테인리스받침",
+    "바퀴화분대",
+    "대형화분",
+    "이동식받침대",
+    "화분바퀴",
+    "정원용품",
+    "베란다화분"
+   ],
+   "completed": "2026-12-26",
+   "note": null,
+   "tags_note": "태그 원안 10개 준비 — 스마트스토어 입력 확인 안 됨"
+  },
+  {
+   "id": "init-basket",
+   "batch": "초기",
+   "label": "초기 · 빨래바구니",
+   "no": "빨래바구니",
+   "name": "패브릭 접이식 빨래바구니 (바퀴형 대용량 분리수납)",
+   "taobao_id": "2612234044485253",
+   "path": "product-images/2612234044485253",
+   "thumbs": [
+    "product-images/2612234044485253/00_thumb_2.png",
+    "product-images/2612234044485253/00_thumb_3.png",
+    "product-images/2612234044485253/00_thumbnail.png"
+   ],
+   "details": [
+    "product-images/2612234044485253/01_detail.png",
+    "product-images/2612234044485253/02_detail.png",
+    "product-images/2612234044485253/03_detail.png",
+    "product-images/2612234044485253/04_detail.png",
+    "product-images/2612234044485253/05_detail.png",
+    "product-images/2612234044485253/06_detail.png",
+    "product-images/2612234044485253/07_detail.png",
+    "product-images/2612234044485253/08_detail.png",
+    "product-images/2612234044485253/09_detail.png",
+    "product-images/2612234044485253/10_detail.png",
+    "product-images/2612234044485253/11_detail.png",
+    "product-images/2612234044485253/12_detail.png"
+   ],
+   "options": 6,
+   "price_ss": [
+    34200,
+    42300
+   ],
+   "price_coupang": [
+    37000,
+    45700
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2026-12-23",
+   "note": "스마트스토어 미등록(제작·마켓 엑셀 완성 상태) · 가격은 2026-12-24 기준"
+  }
+ ]
+}

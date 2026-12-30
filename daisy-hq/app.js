@@ -10,7 +10,8 @@
     custom: { hard: [], allow: [] },
     audit: { files: [], items: [], filter: "all", q: "", mode: "strict" },
     batchResults: null, marketRows: null, tbRows: null,
-    cpSpecDoc: null, cpCat: null, cpCatIndex: null
+    cpSpecDoc: null, cpCat: null, cpCatIndex: null,
+    archive: { doc: null, batch: "all", status: "all", q: "", modal: null }
   };
 
   function toast(msg, isErr) {
@@ -33,9 +34,11 @@
     return Promise.all([
       fetchJson("data/rules.json"), fetchJson("data/forbidden.json"),
       fetchJson("data/freight_default.json"), fetchJson("data/margin_default.json"), fetchJson("data/oliup_template.json"),
-      fetchJson("data/coupang_categories.json")
+      fetchJson("data/coupang_categories.json"),
+      fetchJson("data/completed_products.json").catch(function () { return null; })
     ]).then(function (arr) {
       S.rules = arr[0]; S.forbiddenDoc = arr[1]; S.freightDef = arr[2]; S.marginDef = arr[3]; S.checklistTpl = arr[4]; S.cpSpecDoc = arr[5];
+      S.archive.doc = arr[6] || { products: [], base_url: "" };
       window.__freightDefault = S.freightDef; window.__marginDefault = S.marginDef;
       try { S.freight = JSON.parse(localStorage.getItem(LS_FREIGHT) || "null") || JSON.parse(JSON.stringify(S.freightDef)); } catch (e) { S.freight = JSON.parse(JSON.stringify(S.freightDef)); }
       if (S.freight.schema !== S.freightDef.schema) S.freight = JSON.parse(JSON.stringify(S.freightDef));
@@ -47,6 +50,7 @@
       S.custom.hard = S.custom.hard || []; S.custom.allow = S.custom.allow || [];
       S.comp = HQ.compileRules(S.rules);
       rebuildEntries();
+      renderArchiveTab();
     });
   }
   function mergeDefaults(target, def, nestedKeys) {
@@ -70,6 +74,7 @@
         btn.classList.add("active");
         $("panel-" + btn.dataset.tab).classList.add("active");
         if (btn.dataset.tab === "rules") renderRulesTab();
+        if (btn.dataset.tab === "archive") renderArchiveTab();
       });
     });
   }
@@ -766,6 +771,203 @@
   }
 
   /* ============================================================
+   * TAB 2: 완성 상품 보관함 (data/completed_products.json)
+   * ============================================================ */
+  function arDoc() { return (S.archive && S.archive.doc) || { products: [], base_url: "" }; }
+  function arProducts() { return arDoc().products || []; }
+  function arUrl(rel) { return (arDoc().base_url || "") + rel; }
+  function arWon(n) { return Number(n).toLocaleString("ko-KR") + "원"; }
+  function arRange(r) {
+    if (!r || !r.length) return "-";
+    var a = r[0], b = r.length > 1 ? r[1] : r[0];
+    return a === b ? arWon(a) : arWon(a) + "~" + arWon(b);
+  }
+  function arStatusLabel(st) { return ({ on_sale: "판매중", stopped: "판매중지", ready: "제작완료" })[st] || st || ""; }
+  function arFind(id) {
+    var arr = arProducts();
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+    return null;
+  }
+
+  function renderArchiveTab() {
+    var grid = $("arGrid"); if (!grid) return;
+    var doc = arDoc(), products = arProducts();
+    $("arUpdated").textContent = products.length ? ("기준일 " + (doc.updated_at || "-") + " · " + products.length + "건") : "";
+    if (!products.length) {
+      $("arStats").innerHTML = "";
+      $("arBatchChips").innerHTML = "";
+      $("arStatusChips").innerHTML = "";
+      grid.innerHTML = "";
+      $("arShown").textContent = "";
+      $("arEmpty").classList.remove("hidden");
+      $("arEmpty").textContent = "data/completed_products.json을 불러오지 못했습니다. 🔄 최신 규칙 새로고침을 눌러 주세요.";
+      return;
+    }
+    var c = { total: products.length, on_sale: 0, stopped: 0, ready: 0, tags: 0 };
+    products.forEach(function (p) {
+      if (c[p.status] !== undefined) c[p.status]++;
+      if (p.tags_done) c.tags++;
+    });
+    $("arStats").innerHTML =
+      '<div class="stat total"><div class="n">' + c.total + '</div><div class="l">총 제작 건수</div></div>' +
+      '<div class="stat c"><div class="n">' + c.on_sale + '</div><div class="l">판매중</div></div>' +
+      '<div class="stat dup"><div class="n">' + c.stopped + '</div><div class="l">판매중지 (보류)</div></div>' +
+      '<div class="stat ready"><div class="n">' + c.ready + '</div><div class="l">제작완료 (미등록)</div></div>' +
+      '<div class="stat blue"><div class="n">' + c.tags + '</div><div class="l">태그 10/10 완료</div></div>';
+    renderArchiveChips();
+    renderArchiveList();
+  }
+
+  function renderArchiveChips() {
+    var doc = arDoc(), products = arProducts();
+    var batches = [{ key: "all", label: "전체" }].concat((doc.batches || []).filter(function (b) { return b.key !== "all"; }));
+    var html = batches.map(function (b) {
+      var n = b.key === "all" ? products.length : products.filter(function (p) { return p.batch === b.key; }).length;
+      var on = S.archive.batch === b.key;
+      return '<button type="button" class="ar-chip' + (on ? " active" : "") + '" data-ar-batch="' + HQ.escHtml(b.key) + '" aria-pressed="' + (on ? "true" : "false") + '">' + HQ.escHtml(b.label) + '<span class="n">' + n + '</span></button>';
+    }).join("");
+    $("arBatchChips").innerHTML = html;
+    var sts = [{ key: "all", label: "상태 전체" }, { key: "on_sale", label: "판매중" }, { key: "stopped", label: "판매중지" }, { key: "ready", label: "제작완료" }];
+    $("arStatusChips").innerHTML = sts.map(function (s) {
+      var n = s.key === "all" ? products.length : products.filter(function (p) { return p.status === s.key; }).length;
+      var on = S.archive.status === s.key;
+      return '<button type="button" class="ar-chip' + (on ? " active" : "") + '" data-ar-status="' + s.key + '" aria-pressed="' + (on ? "true" : "false") + '">' + s.label + '<span class="n">' + n + '</span></button>';
+    }).join("");
+  }
+
+  function arFiltered() {
+    var q = (S.archive.q || "").trim().toLowerCase();
+    return arProducts().filter(function (p) {
+      if (S.archive.batch !== "all" && p.batch !== S.archive.batch) return false;
+      if (S.archive.status !== "all" && p.status !== S.archive.status) return false;
+      if (q) {
+        var hay = [p.name, p.label, p.no, p.id, p.taobao_id, p.smartstore_no, p.code].join(" ").toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderArchiveList() {
+    var grid = $("arGrid"); if (!grid) return;
+    var list = arFiltered();
+    $("arShown").textContent = list.length + "건 표시" + (list.length !== arProducts().length ? (" / 전체 " + arProducts().length + "건") : "");
+    $("arEmpty").classList.toggle("hidden", list.length > 0);
+    $("arEmpty").textContent = "조건에 맞는 완성 상품이 없습니다.";
+    grid.innerHTML = list.map(function (p) {
+      var id = HQ.escHtml(p.id);
+      var thumb = arUrl((p.thumbs && p.thumbs[0]) || "");
+      var tagsBadge = "";
+      if (p.tags_done) tagsBadge = '<span class="ar-badge tags">태그 10/10</span>';
+      else if (p.tags && p.tags.length) tagsBadge = '<span class="ar-badge tags-wait" title="' + HQ.escHtml(p.tags_note || "스마트스토어 입력 확인 안 됨") + '">태그 원안 ' + p.tags.length + '</span>';
+      var storeBtn = p.smartstore_url ? '<a class="btn small primary ar-btn" href="' + HQ.escHtml(p.smartstore_url) + '" target="_blank" rel="noopener">스마트스토어 보기</a>' : '';
+      var detailBtn = '<button type="button" class="btn small ar-btn" data-ar-detail="' + id + '">상세페이지 ' + ((p.details || []).length) + '장</button>';
+      var copyBtn = '<button type="button" class="btn small ghost ar-btn" data-ar-copy="' + id + '">타오바오 ID 복사</button>';
+      return '<article class="ar-card" data-ar-id="' + id + '">' +
+        '<div class="ar-thumb-wrap">' +
+          '<img class="ar-thumb" loading="lazy" decoding="async" src="' + HQ.escHtml(thumb) + '" alt="' + HQ.escHtml(p.name || "상품") + ' 썸네일">' +
+          '<div class="ar-badges-top"><span class="ar-badge batch">' + HQ.escHtml(p.label || p.batch || "") + '</span><span class="ar-badge ' + HQ.escHtml(p.status || "") + '">' + HQ.escHtml(arStatusLabel(p.status)) + '</span></div>' +
+        '</div>' +
+        '<div class="ar-body">' +
+          '<h3 class="ar-name">' + HQ.escHtml(p.name || "(상품명 없음)") + '</h3>' +
+          (tagsBadge ? '<div class="ar-badge-row">' + tagsBadge + '</div>' : '') +
+          '<dl class="ar-meta">' +
+            '<div><dt>스마트스토어</dt><dd class="price">' + arRange(p.price_ss) + '</dd></div>' +
+            '<div><dt>쿠팡</dt><dd class="price">' + arRange(p.price_coupang) + '</dd></div>' +
+            '<div><dt>옵션</dt><dd>' + (p.options != null ? p.options + "개" : "-") + '</dd></div>' +
+            '<div><dt>타오바오 ID</dt><dd class="mono">' + HQ.escHtml(p.taobao_id || "-") + '</dd></div>' +
+          '</dl>' +
+          (p.note ? '<p class="ar-note">' + HQ.escHtml(p.note) + '</p>' : '') +
+          '<div class="ar-actions">' + storeBtn + detailBtn + copyBtn + '</div>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  function arModalItems() {
+    var m = S.archive.modal; if (!m) return [];
+    return (m.kind === "thumbs" ? m.p.thumbs : m.p.details) || [];
+  }
+  function arModalShow() {
+    var m = S.archive.modal; if (!m) return;
+    var items = arModalItems();
+    if (!items.length) { toast("표시할 이미지가 없습니다.", true); closeArchiveModal(); return; }
+    if (m.i < 0) m.i = items.length - 1;
+    if (m.i >= items.length) m.i = 0;
+    var src = arUrl(items[m.i]);
+    var img = $("arMImg");
+    img.src = src;
+    img.alt = (m.p.name || "상품") + (m.kind === "thumbs" ? " 썸네일 " : " 상세페이지 ") + (m.i + 1);
+    $("arMOpen").href = src;
+    $("arMCounter").textContent = (m.i + 1) + " / " + items.length;
+    $("arMView").scrollTop = 0;
+    document.querySelectorAll(".ar-mtab").forEach(function (b) { b.classList.toggle("active", b.dataset.arKind === m.kind); });
+  }
+  function openArchiveModal(id) {
+    var p = arFind(id); if (!p) return;
+    S.archive.modal = { p: p, kind: "details", i: 0 };
+    var tagsTxt = p.tags_done ? " · 태그 10/10" : "";
+    $("arModalSub").textContent = (p.label || p.batch || "") + " · " + arStatusLabel(p.status) + tagsTxt + (p.smartstore_no ? (" · 스마트스토어 " + p.smartstore_no) : "");
+    $("arModalTitle").textContent = p.name || "";
+    $("arDetailCount").textContent = "(" + ((p.details || []).length) + "장)";
+    $("arThumbCount").textContent = "(" + ((p.thumbs || []).length) + "장)";
+    $("arModal").classList.remove("hidden");
+    $("arModal").setAttribute("aria-hidden", "false");
+    document.body.classList.add("ar-open");
+    arModalShow();
+  }
+  function closeArchiveModal() {
+    S.archive.modal = null;
+    $("arModal").classList.add("hidden");
+    $("arModal").setAttribute("aria-hidden", "true");
+    document.body.classList.remove("ar-open");
+  }
+  function arModalStep(d) {
+    var m = S.archive.modal; if (!m) return;
+    m.i += d; arModalShow();
+  }
+  function arCopyTaobao(id) {
+    var p = arFind(id); if (!p) return;
+    copyText(String(p.taobao_id || "")).then(function (ok) {
+      toast(ok ? ("📋 타오바오 ID 복사 완료: " + p.taobao_id) : ("복사 실패 — 타오바오 ID: " + p.taobao_id), !ok);
+    });
+  }
+  function bindArchive() {
+    if (!$("arGrid")) return;
+    $("arBatchChips").addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-ar-batch]") : null; if (!b) return;
+      S.archive.batch = b.dataset.arBatch; renderArchiveChips(); renderArchiveList();
+    });
+    $("arStatusChips").addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-ar-status]") : null; if (!b) return;
+      S.archive.status = b.dataset.arStatus; renderArchiveChips(); renderArchiveList();
+    });
+    $("arSearch").addEventListener("input", function (e) { S.archive.q = e.target.value || ""; renderArchiveList(); });
+    $("arGrid").addEventListener("click", function (e) {
+      var d = e.target.closest ? e.target.closest("[data-ar-detail]") : null;
+      if (d) { openArchiveModal(d.dataset.arDetail); return; }
+      var c = e.target.closest ? e.target.closest("[data-ar-copy]") : null;
+      if (c) { arCopyTaobao(c.dataset.arCopy); }
+    });
+    $("arModalClose").addEventListener("click", closeArchiveModal);
+    $("arBackdrop").addEventListener("click", closeArchiveModal);
+    $("arMPrev").addEventListener("click", function () { arModalStep(-1); });
+    $("arMNext").addEventListener("click", function () { arModalStep(1); });
+    document.querySelectorAll(".ar-mtab").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var m = S.archive.modal; if (!m || m.kind === b.dataset.arKind) return;
+        m.kind = b.dataset.arKind; m.i = 0; arModalShow();
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!S.archive.modal) return;
+      if (e.key === "Escape") { closeArchiveModal(); }
+      else if (e.key === "ArrowLeft") { arModalStep(-1); }
+      else if (e.key === "ArrowRight") { arModalStep(1); }
+    });
+  }
+
+  /* ============================================================
    * TAB 4: 규칙/금지어
    * ============================================================ */
   function renderRulesTab() {
@@ -832,9 +1034,9 @@
    * ============================================================ */
   function init() {
     bindTabs();
-    bindAudit(); bindCalc(); bindMarket(); bindRules();
+    bindAudit(); bindCalc(); bindMarket(); bindRules(); bindArchive();
     loadData().then(function () {
-      renderHeader(); renderFreightSummary(); renderMarginGrid(); renderRulesTab(); recalc(); renderCatSelect();
+      renderHeader(); renderFreightSummary(); renderMarginGrid(); renderRulesTab(); recalc(); renderCatSelect(); renderArchiveTab();
     }).catch(function (e) {
       $("verChip").textContent = "⚠️ 데이터 로드 실패";
       toast(e.message, true);
@@ -842,7 +1044,7 @@
     $("btnRefresh").addEventListener("click", function () {
       var oldVer = S.rules ? S.rules.version : "";
       loadData().then(function () {
-        renderHeader(); renderFreightSummary(); renderMarginGrid(); renderRulesTab(); recalc(); renderCatSelect();
+        renderHeader(); renderFreightSummary(); renderMarginGrid(); renderRulesTab(); recalc(); renderCatSelect(); renderArchiveTab();
         var changed = oldVer && S.rules.version !== oldVer;
         toast(changed ? ("🔄 최신 규칙 적용됨: v" + S.rules.version) : ("최신 상태입니다 (v" + S.rules.version + " · " + S.rules.updated_at + ")"));
       }).catch(function (e) { toast(e.message, true); });

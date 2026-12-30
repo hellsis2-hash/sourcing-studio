@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>데이지 AI 회사 본부 — 웹 에디션</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="topbar">
@@ -12,7 +12,7 @@
     <div class="logo">🌼</div>
     <div>
       <h1>데이지 AI 회사 본부 <span class="badge-web">웹 에디션</span></h1>
-      <p class="sub">올리업 검수 · 배대지/마진 계산 · 마켓 엑셀 · 규칙/금지어</p>
+      <p class="sub">올리업 검수 · 완성 상품 보관함 · 배대지/마진 계산 · 마켓 엑셀 · 규칙/금지어</p>
     </div>
   </div>
   <div class="top-right">
@@ -27,6 +27,7 @@
 
 <nav class="tabs" id="tabs">
   <button class="tab active" data-tab="audit">📥 엑셀 검수·통합·분할</button>
+  <button class="tab" data-tab="archive">📦 완성 상품 보관함</button>
   <button class="tab" data-tab="calc">💰 배대지·마진 계산기</button>
   <button class="tab" data-tab="market">📊 마켓 엑셀·태그 도우미</button>
   <button class="tab" data-tab="rules">📋 최신 규칙·금지어</button>
@@ -105,7 +106,29 @@
   </div>
 </section>
 
-<!-- ================= TAB 2: CALC ================= -->
+<!-- ================= TAB 2: ARCHIVE (완성 상품 보관함) ================= -->
+<section class="panel" id="panel-archive">
+  <div class="card archive-hero">
+    <div class="row between wrap">
+      <div>
+        <h2>📦 완성 상품 보관함 <span class="muted">지금까지 만든 상품 전부 · 새 상품은 F5 한 번으로 자동 누적</span></h2>
+        <p class="hint">대표 썸네일 · 판매가 · 옵션 수 · 스마트스토어 공개 링크 · 태그 상태를 한곳에 모았습니다. 데이터는 <code>data/completed_products.json</code> 하나만 갱신하면 됩니다.</p>
+      </div>
+      <div class="muted" id="arUpdated"></div>
+    </div>
+    <div class="stat-cards" id="arStats"></div>
+    <div class="ar-filters">
+      <div class="ar-chip-row" id="arBatchChips" role="group" aria-label="배치 필터"></div>
+      <div class="ar-chip-row" id="arStatusChips" role="group" aria-label="상태 필터"></div>
+      <input type="search" id="arSearch" placeholder="상품명 · 상품코드 · 타오바오 ID 검색…" aria-label="완성 상품 검색">
+    </div>
+    <div class="muted ar-shown" id="arShown"></div>
+  </div>
+  <div class="ar-grid" id="arGrid"></div>
+  <div class="ar-empty hidden" id="arEmpty">조건에 맞는 완성 상품이 없습니다.</div>
+</section>
+
+<!-- ================= TAB 3: CALC ================= -->
 <section class="panel" id="panel-calc">
   <div class="card calc-hero">
     <h2>🧮 배대지·마진 간편 계산기 <span class="muted">실버 등급 무게 기준 · 0.5kg = 5,400원 · 0.5kg당 +800원 · 0.5kg 올림</span></h2>
@@ -312,9 +335,36 @@
 
 <footer class="foot">데이지 AI 회사 본부 웹 에디션 · 모든 처리는 브라우저 로컬 · 규칙은 <code>data/rules.json</code>·<code>data/forbidden.json</code>만 갱신하면 F5로 즉시 최신 반영</footer>
 
+<!-- 완성 상품 보관함: 상세페이지·썸네일 미리보기 모달 -->
+<div class="ar-modal hidden" id="arModal" aria-hidden="true">
+  <div class="ar-backdrop" id="arBackdrop"></div>
+  <div class="ar-box" role="dialog" aria-modal="true" aria-labelledby="arModalTitle">
+    <div class="ar-mhead">
+      <div>
+        <div class="muted" id="arModalSub"></div>
+        <h3 id="arModalTitle"></h3>
+      </div>
+      <button type="button" class="btn small ghost" id="arModalClose">✕ 닫기</button>
+    </div>
+    <div class="ar-mtabs">
+      <button type="button" class="ar-mtab active" data-ar-kind="details">상세페이지 <span id="arDetailCount"></span></button>
+      <button type="button" class="ar-mtab" data-ar-kind="thumbs">썸네일 <span id="arThumbCount"></span></button>
+    </div>
+    <div class="ar-mview" id="arMView">
+      <img id="arMImg" alt="상세페이지 이미지">
+    </div>
+    <div class="ar-mfoot">
+      <button type="button" class="btn small" id="arMPrev">← 이전</button>
+      <span id="arMCounter" class="muted"></span>
+      <button type="button" class="btn small" id="arMNext">다음 →</button>
+      <a class="btn small ghost" id="arMOpen" target="_blank" rel="noopener">새 탭에서 열기</a>
+    </div>
+  </div>
+</div>
+
 <script src="vendor/xlsx.full.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
-<script src="engine.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="engine.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
