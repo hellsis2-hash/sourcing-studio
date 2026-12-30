@@ -279,6 +279,7 @@
         S.margin = res.cfg;
         localStorage.setItem(LS_MARGIN, JSON.stringify(S.margin));
         renderMarginGrid();
+        $("cFx").value = S.margin.fx;
         var msg = "✅ 마진설정표 적용 완료 — " + Object.keys(res.updated).join(", ") + (res.warnings.length ? " / 경고: " + res.warnings.join("; ") : "");
         setMsg("marginMsg", msg, "ok"); recalc();
       }).catch(function (err) { setMsg("marginMsg", "⛔ " + err.message, "err"); });
@@ -286,7 +287,9 @@
     $("btnMarginReset").addEventListener("click", function () {
       localStorage.removeItem(LS_MARGIN);
       S.margin = JSON.parse(JSON.stringify(S.marginDef));
-      renderMarginGrid(); setMsg("marginMsg", "기본 마진 설정으로 복원했습니다.", "ok"); recalc();
+      renderMarginGrid(); setMsg("marginMsg", "기본 마진 설정으로 복원했습니다.", "ok");
+      $("cFx").value = S.margin.fx;
+      recalc();
     });
     $("btnSampleMargin").addEventListener("click", function () {
       HQ.downloadWorkbook(HQ.buildMarginSampleWorkbook(S.margin), "마진설정표_샘플.xlsx");
@@ -434,7 +437,8 @@
     html += '<div class="spec-title">[' + HQ.escHtml(c.code) + '] ' + HQ.escHtml(catLabel(c)) + ' <span class="unit-badge">판매대행수수료 ' + (c.fee != null ? c.fee : "-") + '%</span></div>';
     if (!pos.length && !sos.length) html += '<div class="muted">이 카테고리는 정밀 스펙이 아직 내장되어 있지 않습니다 — 초안에는 코드·이름·현재 입력값만 들어갑니다. 필수 구매옵션·검색옵션 허용값은 채팅으로 요청해 주세요.</div>';
     if (pos.length) {
-      html += '<div style="font-weight:800;margin-top:6px">필수 구매옵션 <span class="muted">(단위형은 반드시 숫자+단위 예: ' + HQ.escHtml(HQ.unitExample(pos.filter(function (p) { return p.unit; })[0] || {})) + ')</span></div>';
+      var upo0 = pos.filter(function (p) { return p.unit; })[0];
+      html += '<div style="font-weight:800;margin-top:6px">필수 구매옵션 <span class="muted">' + (upo0 ? ('(단위형은 반드시 숫자+단위 예: ' + HQ.escHtml(HQ.unitExample(upo0)) + ')') : '(단위형 구매옵션이 있는 카테고리는 숫자+단위로 입력)') + '</span></div>';
       html += '<div class="spec-grid">' + pos.map(function (p, i) {
         var req = p.required === "필수" ? '<span class="warn">필수</span>' : '<span class="muted">선택</span>';
         return '<label class="po-field">' + HQ.escHtml(p.name) + ' ' + req + (p.unit ? '<span class="unit-badge">단위형 · ' + HQ.escHtml(p.unit) + ' → 숫자+단위 필수</span>' : '') +

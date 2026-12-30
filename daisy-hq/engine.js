@@ -664,17 +664,18 @@
   function parseTaobaoMapping(text, commonName) {
     var out = [];
     var lines = String(text || "").split(/\n+/).map(function (l) { return l.trim(); }).filter(Boolean);
-    var perProduct = {};
+    var perProduct = {}, prodNo = {};
     lines.forEach(function (line) {
       var p = line.split("|").map(function (s) { return s.trim(); });
       if (p.length < 2) return;
       var rawId = p[0], tid = extractTaobaoId(rawId) || (/\d{6,}/.exec(rawId) || [""])[0];
       var name = p[1] || "", cn = p[2] || "", sku = p[3] || "", cny = p[4] && isFinite(Number(p[4])) ? Number(p[4]) : "";
+      if (!prodNo[tid]) prodNo[tid] = Object.keys(prodNo).length + 1;
       var no = perProduct[tid] = (perProduct[tid] || 0) + 1;
       out.push({
         no: out.length + 1, tid: tid, url: /^https?:/i.test(rawId) ? rawId : ("https://item.taobao.com/item.htm?id=" + tid),
         name: commonName || "", koOpt: name, cnOpt: cn, sku: sku, cny: cny,
-        code: "DS-" + pad2(no) + "-T" + (tid || "000") + "-" + pad2(no)
+        code: "DS-" + pad2(prodNo[tid]) + "-T" + (tid || "000") + "-" + pad2(no)
       });
     });
     return out;
