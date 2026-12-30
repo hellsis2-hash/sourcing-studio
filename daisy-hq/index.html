@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이지 AI 회사 본부 — 웹 에디션</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">🌼</div>
+    <div>
+      <h1>데이지 AI 회사 본부 <span class="badge-web">웹 에디션</span></h1>
+      <p class="sub">올리업 검수 · 배대지/마진 계산 · 마켓 엑셀 · 규칙/금지어</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <div class="ver-chip" id="verChip">규칙 불러오는 중…</div>
+    <button class="btn ghost" id="btnRefresh" title="data/*.json을 다시 불러옵니다">🔄 최신 규칙 새로고침</button>
+  </div>
+</header>
+<div class="privacy-bar">
+  🔒 모든 파일은 <b>내 브라우저 안에서만</b> 처리됩니다 (서버 업로드 없음). 새로고침(F5)만 하면 항상 최신 규칙이 적용됩니다.
+  <span class="muted">· 무거운 상세페이지 PNG 렌더링 · 64MB 쿠팡 <code>.xlsm</code> 빌드는 채팅으로 상품/엑셀을 보내 주시면 바로 처리해 드려요.</span>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="audit">📥 엑셀 검수·통합·분할</button>
+  <button class="tab" data-tab="calc">💰 배대지·마진 계산기</button>
+  <button class="tab" data-tab="market">📊 마켓 엑셀·태그 도우미</button>
+  <button class="tab" data-tab="rules">📋 최신 규칙·금지어</button>
+</nav>
+
+<main>
+<!-- ================= TAB 1: AUDIT ================= -->
+<section class="panel active" id="panel-audit">
+  <div class="card">
+    <h2>1) 올리업 수집 목록 업로드</h2>
+    <p class="hint">올리업 <code>수집 목록(v0.01)</code> 10열 <b>.xlsx</b> 파일을 여러 개 한 번에 끌어다 놓거나 선택하세요. 자동으로 하드 컷 · 금지어 · 중복 ID를 검사합니다.</p>
+    <div class="dropzone" id="auditDrop">
+      <div class="dz-icon">📂</div>
+      <div><b>여기로 .xlsx 파일을 드래그 앤 드롭</b> 또는 <button class="btn small" id="auditPick">파일 선택</button></div>
+      <input type="file" id="auditFiles" accept=".xlsx,.xlsm,.xls" multiple hidden>
+      <div class="file-list" id="auditFileList"></div>
+    </div>
+    <div class="row gap">
+      <button class="btn primary" id="btnAuditRun" disabled>🔍 검수 시작</button>
+      <span class="muted" id="auditStatus"></span>
+    </div>
+  </div>
+
+  <div class="card hidden" id="auditResultCard">
+    <div class="row between wrap">
+      <h2>2) 검수 결과</h2>
+      <div class="row gap wrap">
+        <button class="btn primary" id="btnDlMerged">⬇️ ① A-1 삭제 완료 통합 .xlsx</button>
+        <button class="btn" id="btnDlSplit">🗂️ ② 올리업 100건 분할본 ZIP</button>
+        <button class="btn" id="btnDlCsv">📄 ③ 검수 상세 .csv</button>
+      </div>
+    </div>
+    <div class="stat-cards" id="auditStats"></div>
+    <div class="filters" id="auditFilters">
+      <label class="chip-filter"><input type="radio" name="gradeFilter" value="all" checked> 전체</label>
+      <label class="chip-filter"><input type="radio" name="gradeFilter" value="A-1"> A-1 삭제</label>
+      <label class="chip-filter"><input type="radio" name="gradeFilter" value="B"> B 보류</label>
+      <label class="chip-filter"><input type="radio" name="gradeFilter" value="C"> C 안전</label>
+      <label class="chip-filter"><input type="radio" name="gradeFilter" value="dup"> 중복</label>
+      <span class="spacer"></span>
+      <input type="search" id="auditSearch" placeholder="상품명·태그 검색…">
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="auditTable">
+        <thead>
+          <tr><th>파일</th><th>#</th><th>상품명</th><th>등급</th><th>위험유형</th><th>사유 / 금지어</th><th>상품ID·연결</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="hint">등급은 오른쪽 드롭다운에서 직접 바꿀 수 있습니다(수동 변경하면 내보내기 결과에 바로 반영). <b>통합본에는 A-1·중복을 뺀 나머지(B 포함)가 들어갑니다.</b></p>
+  </div>
+</section>
+
+<!-- ================= TAB 2: CALC ================= -->
+<section class="panel" id="panel-calc">
+  <div class="grid-2">
+    <div class="card">
+      <h2>📦 배대지 요율표</h2>
+      <p class="hint">무게별 기본요금·초과 단가·부피할증·경동운임표 엑셀(.xlsx) 또는 .csv를 올리면 즉시 적용되어 저장됩니다.</p>
+      <div class="row gap wrap">
+        <label class="btn small filebtn">📤 요율표 업로드<input type="file" id="freightUpload" accept=".xlsx,.xls,.csv" hidden></label>
+        <button class="btn small" id="btnSampleFreight">⬇️ 샘플 요율표 .xlsx</button>
+        <button class="btn small ghost" id="btnFreightReset">기본값 복원</button>
+      </div>
+      <div class="mini-summary" id="freightSummary"></div>
+      <div class="upload-msg" id="freightMsg"></div>
+    </div>
+    <div class="card">
+      <h2>💹 마진·수수료·환율 설정</h2>
+      <p class="hint">마켓 수수료율·목표 마진·카드 수수료·기준 환율을 엑셀(.xlsx) 또는 .csv로 올려 적용하거나 아래에서 직접 수정하세요.</p>
+      <div class="row gap wrap">
+        <label class="btn small filebtn">📤 설정표 업로드<input type="file" id="marginUpload" accept=".xlsx,.xls,.csv" hidden></label>
+        <button class="btn small" id="btnSampleMargin">⬇️ 샘플 마진설정표 .xlsx</button>
+        <button class="btn small ghost" id="btnMarginReset">기본값 복원</button>
+      </div>
+      <div class="upload-msg" id="marginMsg"></div>
+      <div class="settings-grid" id="marginGrid"></div>
+      <div class="row gap"><button class="btn small primary" id="btnMarginSave">💾 여기 값 저장</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🧮 단건 즉시 계산기</h2>
+    <div class="calc-form">
+      <label>상품가(¥)<input type="number" id="cCny" step="0.01" value="59.9"></label>
+      <label>적용 환율(¥→₩)<input type="number" id="cFx" step="0.01"></label>
+      <label>가로(cm)<input type="number" id="cL" step="0.1" value="40"></label>
+      <label>세로(cm)<input type="number" id="cW" step="0.1" value="30"></label>
+      <label>높이(cm)<input type="number" id="cH" step="0.1" value="15"></label>
+      <label>실무게(kg)<input type="number" id="cKg" step="0.1" value="2.5"></label>
+      <label>운송방식
+        <select id="cMode"><option value="auto">자동(0.15CBM↑ LCL)</option><option value="special">해운 특송</option><option value="lcl">LCL 통합통관</option></select>
+      </label>
+      <label>안전 할증(원, 비우면 기본값)<input type="number" id="cBuffer" step="1000" placeholder="기본 5,000"></label>
+      <label>국내 최저가(원, 선택)<input type="number" id="cLowest" step="100" placeholder="역전 경고용"></label>
+    </div>
+    <div class="row gap"><button class="btn primary" id="btnCalc">계산하기</button><span class="muted">입력하면 실시간 계산됩니다.</span></div>
+    <div id="calcOut"></div>
+  </div>
+
+  <div class="card">
+    <h2>📑 상품 목록 일괄 계산 업로드</h2>
+    <p class="hint">상품 여러 개를 엑셀/.csv로 한 번에 올리면 현재 적용된 배대지 요율표 + 마진 설정으로 전 상품 판매가·순마진·역전 경고를 계산해 결과 .xlsx로 내려줍니다.</p>
+    <div class="row gap wrap">
+      <label class="btn small filebtn">📤 상품 목록 업로드<input type="file" id="batchUpload" accept=".xlsx,.xls,.csv" hidden></label>
+      <button class="btn small" id="btnSampleBatch">⬇️ 샘플 상품목록 .xlsx</button>
+    </div>
+    <div class="upload-msg" id="batchMsg"></div>
+    <div class="table-wrap"><table class="data-table" id="batchTable"><thead></thead><tbody></tbody></table></div>
+    <div class="row gap"><button class="btn primary hidden" id="btnBatchDownload">⬇️ 일괄 계산 결과 .xlsx 다운로드</button></div>
+  </div>
+</section>
+
+<!-- ================= TAB 3: MARKET ================= -->
+<section class="panel" id="panel-market">
+  <div class="card">
+    <h2>✂️ 스마트스토어 옵션값 25자 초과 감지 · 공백 압축</h2>
+    <p class="hint">스마트스토어 옵션값은 <b>25자 제한</b>이 있습니다. 옵션값을 한 줄에 하나씩(또는 쉼표로 구분) 붙여 넣으면 초과 항목을 잡아주고 공백을 정리합니다.</p>
+    <textarea id="optRaw" rows="5" placeholder="예)&#10;블랙 L (남성용) 100% 면 울트라 소프트 기모 안감 겨울 방한 등산 바지 특대형&#10;화이트 M"></textarea>
+    <div class="row gap wrap">
+      <button class="btn primary" id="btnOptCheck">검사 · 공백 압축</button>
+      <button class="btn" id="btnOptCopy">📋 결과 복사</button>
+      <span class="muted" id="optSummary"></span>
+    </div>
+    <div class="table-wrap"><table class="data-table" id="optTable"><thead><tr><th>#</th><th>원본</th><th>정리 후</th><th>글자수</th><th>판정</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h2>🛒 쿠팡 · 스마트스토어 태그/검색어 도우미</h2>
+    <label class="check-big"><input type="checkbox" id="mSingle" checked> <b>단일 품목(대표 옵션 1개)으로 구성</b> <span class="muted">— 쿠팡 기본 권장(2026-12-30 사용자 확정). 끄면 옵션 목록 전체로 펼칩니다.</span></label>
+    <div class="market-grid">
+      <label>상품명<input type="text" id="mName" placeholder="마켓에 올릴 상품명"></label>
+      <label>쿠팡 카테고리 코드<input type="text" id="mCpCat" placeholder="예) 81810"></label>
+      <label>스마트스토어 카테고리 코드<input type="text" id="mSsCat" placeholder="예) 50003280"></label>
+      <label>판매가(원)<input type="number" id="mPrice" step="100" placeholder="예) 29900"></label>
+      <label>구매옵션 유형명<input type="text" id="mOptType" value="수량"></label>
+      <label>단위형 기본단위
+        <select id="mUnit">
+          <option>개</option><option>세트</option><option>박스</option><option>팩</option><option>ea</option><option>p</option><option>매</option><option>장</option><option>캔</option><option>병</option><option>ml</option><option>g</option><option>kg</option><option>m</option><option>롤</option><option>쌍</option><option>입</option><option>포</option><option>봉</option><option>조</option>
+        </select>
+      </label>
+      <label>대표 옵션값<input type="text" id="mRepOpt" placeholder="예) 1 (숫자만 쓰면 1개로 자동 보정)"></label>
+    </div>
+    <div class="market-grid two">
+      <label>옵션 목록(한 줄에 하나 · `옵션명` 또는 `옵션명, 추가금`)
+        <textarea id="mOptList" rows="4" placeholder="1&#10;2&#10;3"></textarea>
+      </label>
+      <label>쿠팡 검색어 (20개, `/` 구분 — 줄바꿈도 가능)
+        <textarea id="mKw" rows="4" placeholder="검색어1/검색어2/..."></textarea>
+      </label>
+      <label>스마트스토어 태그 (10개, 쉼표 구분)
+        <textarea id="mSsTag" rows="4" placeholder="태그1, 태그2, ..."></textarea>
+      </label>
+    </div>
+    <div id="marketChecks" class="check-list"></div>
+    <div class="row gap wrap">
+      <button class="btn primary" id="btnMarketBuild">✅ 검사 &amp; 미리보기</button>
+      <button class="btn" id="btnMarketXlsx">⬇️ 쿠팡 업로드 도우미 .xlsx</button>
+      <button class="btn" id="btnMarketCsv">⬇️ 쿠팡 업로드 도우미 .csv</button>
+      <button class="btn" id="btnMarketSsTxt">⬇️ SS 태그 복붙 .txt</button>
+    </div>
+    <div class="table-wrap"><table class="data-table" id="marketPreview"><thead></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h2>🔗 타오바오 발주 매칭표 .xlsx 생성기</h2>
+    <p class="hint">한 줄에 <code>타오바오ID(또는 URL) | 한글 옵션명 | 중국어 원본 옵션명 | SKU ID | ¥</code> 순서로 붙여 넣으세요. 추적코드 <code>DS-{번호}-T{ID}-{2자리}</code>가 자동으로 붙습니다.</p>
+    <label>상품명(선택)<input type="text" id="tbName" placeholder="공통 상품명"></label>
+    <textarea id="tbRows" rows="6" placeholder="754826127470 | 블랙 L | 黑色 L | 1234567890 | 59.90&#10;754826127470 | 화이트 M | 白色 M | 1234567891 | 59.90"></textarea>
+    <div class="row gap wrap">
+      <button class="btn primary" id="btnTbBuild">매칭표 만들기</button>
+      <button class="btn" id="btnTbXlsx">⬇️ 타오바오 매칭표 .xlsx</button>
+    </div>
+    <div class="table-wrap"><table class="data-table" id="tbPreview"><thead></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<!-- ================= TAB 4: RULES ================= -->
+<section class="panel" id="panel-rules">
+  <div class="card">
+    <h2>📌 현재 적용 중인 규칙 버전</h2>
+    <div id="rulesMeta" class="meta-box"></div>
+  </div>
+  <div class="card">
+    <h2>🔎 금지어 실시간 검색 <span class="muted" id="fbCounts"></span></h2>
+    <div class="row gap">
+      <input type="search" id="fbSearch" class="grow" placeholder="금지어 검색 (예: 브랜드, 레고, 살균, 탄도…)">
+      <button class="btn small" id="fbClear">지우기</button>
+    </div>
+    <div class="table-wrap"><table class="data-table" id="fbTable"><thead><tr><th>단어</th><th>등급</th><th>분류</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="card">
+    <h2>➕ 내 금지어 · 허용어 추가 <span class="muted">(이 브라우저에 저장 · 검수/태그 검사에 즉시 반영)</span></h2>
+    <div class="grid-2">
+      <label>추가 금지어 (쉼표 또는 줄바꿈)
+        <textarea id="customHard" rows="2" placeholder="예) 내가 걸러낼 단어"></textarea>
+      </label>
+      <label>허용어 (금지어 기본 목록에서 제외)
+        <textarea id="customAllow" rows="2" placeholder="예) 오탐나는 단어"></textarea>
+      </label>
+    </div>
+    <div class="row gap">
+      <button class="btn primary" id="btnCustomSave">💾 저장하고 적용</button>
+      <button class="btn ghost" id="btnCustomReset">사용자 추가 초기화</button>
+      <span class="muted" id="customMsg"></span>
+    </div>
+  </div>
+  <div class="card">
+    <h2>📋 CHECKLIST.md 최신 규칙 원문</h2>
+    <div id="checklistBody" class="md-body"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">데이지 AI 회사 본부 웹 에디션 · 모든 처리는 브라우저 로컬 · 규칙은 <code>data/rules.json</code>·<code>data/forbidden.json</code>만 갱신하면 F5로 즉시 최신 반영</footer>
+
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="engine.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

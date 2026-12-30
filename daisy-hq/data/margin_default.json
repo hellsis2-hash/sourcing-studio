@@ -1,0 +1,23 @@
+{
+ "updated_at": "2026-12-30",
+ "fx": 200.55,
+ "fx_note": "올리업 live 환율 참고값(2026-12-30 12:30 KST ¥1=200.55원). 환율은 수시로 변하니 계산기에서 직접 바꿔 쓰세요.",
+ "card_pct": 3,
+ "margin_pct": 20,
+ "add_margin": 7000,
+ "buffer": 5000,
+ "ceil_unit": 100,
+ "min_freight": 0,
+ "fees": {
+  "smartstore": 6,
+  "coupang": 14,
+  "eleven": 14,
+  "gmarket": 9
+ },
+ "fee_labels": {
+  "smartstore": "스마트스토어",
+  "coupang": "쿠팡",
+  "eleven": "11번가",
+  "gmarket": "지마켓"
+ }
+}
