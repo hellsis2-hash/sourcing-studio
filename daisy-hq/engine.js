@@ -130,6 +130,7 @@
     var le = rules.led_exception || {};
     comp.led = {
       electric: le.electric_pattern ? new RegExp(le.electric_pattern, "i") : null,
+      led: le.led_pattern ? new RegExp(le.led_pattern, "i") : /LED|무드등|조명|램프/i,
       decor: le.decor_pattern ? new RegExp(le.decor_pattern, "i") : null,
       highRisk: le.high_risk_pattern ? new RegExp(le.high_risk_pattern, "i") : null,
       label: le.label || "개인 자가사용 LED 소품(경고)",
@@ -155,7 +156,8 @@
       if (!m) continue;
       if (r.neg && r.neg.test(text)) continue;
       // 개인 자가사용 1개 소형 LED 장식·소품 예외 → 경고(B)
-      if (comp.led.electric && r.name === "전기·전자·조명·배터리" && comp.led.decor && comp.led.decor.test(text) && comp.led.highRisk && !comp.led.highRisk.test(text)) {
+      // (상품명에 LED·조명·무드등 + 장식·소품·오브제가 함께 있고 고위험 전기 단어가 없을 때만)
+      if (comp.led.electric && r.name === "전기·전자·조명·배터리" && comp.led.led.test(name || "") && comp.led.decor.test(name || "") && comp.led.highRisk && !comp.led.highRisk.test(text)) {
         return { grade: "B", cat: comp.led.label, reason: comp.led.note + " (검출: '" + m[0] + "')" };
       }
       return { grade: "A-1", cat: r.name, reason: "키워드 '" + m[0] + "' — " + r.name + " 하드 컷" };
@@ -207,7 +209,10 @@
     for (var k = headIdx + 1; k < rows.length; k++) {
       var row = rows[k];
       var url = cUrl >= 0 ? String(row[cUrl] || "").trim() : "";
-      if (!url) continue;
+      // 설명 행·예시 URL 행 제외 (실제 상품 URL 은 공백 없이 http로 시작)
+      if (!/^https?:\/\/\S+$/i.test(url)) continue;
+      if (cNo >= 0 && /^설명$/.test(String(row[cNo] || "").trim())) continue;
+      if (/^※/.test(String(row[cName >= 0 ? cName : 0] || "").trim())) continue;
       out.push({
         file: fileName, no: cNo >= 0 ? (String(row[cNo] || "").trim() || String(out.length + 1)) : String(out.length + 1),
         url: url, name: String(cName >= 0 ? row[cName] || "" : "").trim(), tags: String(cTags >= 0 ? row[cTags] || "" : "").trim(),

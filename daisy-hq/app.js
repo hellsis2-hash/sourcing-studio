@@ -58,7 +58,8 @@
 
   /* -------------------- 헤더 / 탭 -------------------- */
   function renderHeader() {
-    $("verChip").textContent = "규칙 기준: " + S.rules.updated_at + " 최신 (v" + S.rules.version + ") · 금지어 " + (S.forbiddenDoc.counts ? S.forbiddenDoc.counts.total : S.entries.length) + "개";
+    var fc = S.forbiddenDoc.counts || {};
+    $("verChip").textContent = "규칙 기준: " + S.rules.updated_at + " 최신 (v" + S.rules.version + ") · 금지어 " + (fc.raw_total || fc.total || S.entries.length) + "개(정규화 " + (fc.total || S.entries.length) + "개)";
   }
   function bindTabs() {
     document.querySelectorAll(".tab").forEach(function (btn) {
@@ -604,17 +605,18 @@
   function renderRulesTab() {
     if (!S.rules) return;
     var m = S.rules.market || {};
+    var fcc = S.forbiddenDoc.counts || {};
     $("rulesMeta").innerHTML =
       "<div><b>버전:</b> v" + HQ.escHtml(S.rules.version) + " &nbsp;·&nbsp; <b>기준일:</b> " + HQ.escHtml(S.rules.updated_at) + "</div>" +
       "<div><b>출처:</b> " + HQ.escHtml(S.rules.source) + "</div>" +
       "<div><b>가격 공식:</b> " + HQ.escHtml(S.rules.pricing_formula) + "</div>" +
       "<div><b>수수료:</b> " + HQ.escHtml(S.rules.fee_note) + "</div>" +
-      "<div><b>하드 컷 규칙 " + (S.rules.hard_cut || []).length + "종 · 보류 규칙 " + (S.rules.hold || []).length + "종 · 금지어 " + (S.forbiddenDoc.counts ? S.forbiddenDoc.counts.total : 0) + "개</b></div>" +
+      "<div><b>하드 컷 규칙 " + (S.rules.hard_cut || []).length + "종 · 보류 규칙 " + (S.rules.hold || []).length + "종 · 금지어 " + (fcc.raw_total || 0) + "개(정규화 " + (fcc.total || 0) + "개)</b></div>" +
       "<div><b>쿠팡:</b> 기본 " + (m.coupang_single_item_default ? "단일 품목(대표 옵션 1개)" : "다중 옵션") + " · " + HQ.escHtml(m.coupang_unit_rule || "") + "</div>" +
       "<div><b>태그:</b> 스마트스토어 " + (m.ss_tag_count || 10) + "개 · 쿠팡 검색어 " + (m.coupang_keyword_count || 20) + "개 · 옵션값 " + (m.ss_option_value_max || 25) + "자 제한</div>" +
       "<div><b>썸네일:</b> " + HQ.escHtml((m.thumbnail_rules || []).join(" / ")) + "</div>" +
       "<div><b>상세:</b> " + HQ.escHtml((m.detail_rules || []).join(" / ")) + "</div>";
-    $("fbCounts").textContent = "(총 " + (S.forbiddenDoc.counts ? S.forbiddenDoc.counts.total : 0) + "개 · HARD " + (S.forbiddenDoc.counts ? S.forbiddenDoc.counts.HARD_BLOCK : 0) + " / CONTEXT " + (S.forbiddenDoc.counts ? S.forbiddenDoc.counts.CONTEXT_CHECK : 0) + ")";
+    $("fbCounts").textContent = "(원본 " + (fcc.raw_total || 0) + "개 · 정규화 " + (fcc.total || 0) + "개 · HARD " + (fcc.HARD_BLOCK || 0) + " / CONTEXT " + (fcc.CONTEXT_CHECK || 0) + ")";
     $("checklistBody").innerHTML = HQ.mdToHtml(S.rules.checklist_md || "");
     $("customHard").value = (S.custom.hard || []).join(", ");
     $("customAllow").value = (S.custom.allow || []).join(", ");
