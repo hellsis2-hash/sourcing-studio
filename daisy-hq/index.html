@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>데이지 AI 회사 본부 — 웹 에디션</title>
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="topbar">
@@ -155,6 +155,21 @@
     <div class="table-wrap"><table class="data-table" id="optTable"><thead><tr><th>#</th><th>원본</th><th>정리 후</th><th>글자수</th><th>판정</th></tr></thead><tbody></tbody></table></div>
   </div>
 
+  <div class="card" id="cpSpecCard">
+    <h2>📦 쿠팡 카테고리 스펙 · 초안 엑셀 <span class="muted">자주 쓰는 21종 전체 스펙 + 전체 16,418종 이름 검색</span></h2>
+    <p class="hint">카테고리를 고르면 <b>필수 구매옵션 · 단위형(숫자+단위 예: 1개) · 검색옵션 허용값</b>이 자동으로 뜨고, 현재 입력값으로 <b>초안 .xlsx(스펙·업로드 초안·검색옵션 허용값 복붙 시트)</b>가 바로 내려받아집니다. 실제 매크로 포함 최종 <code>.xlsm</code>은 채팅으로 요청해 주세요.</p>
+    <div class="row gap wrap">
+      <select id="cpCatSelect" style="min-width:300px;flex:1"><option value="">— 자주 쓰는 카테고리 선택 (21종) —</option></select>
+      <input type="search" id="cpCatSearch" class="grow" placeholder="전체 카테고리 이름·코드 검색 (예: 빨래바구니, 81810)">
+    </div>
+    <div id="cpCatResults" class="file-list" style="justify-content:flex-start"></div>
+    <div id="cpSpecView"></div>
+    <div class="row gap wrap" style="margin-top:8px">
+      <button class="btn primary" id="btnCatDraft">⬇️ 카테고리 스펙 + 초안 .xlsx</button>
+      <span class="muted" id="cpSpecMsg"></span>
+    </div>
+  </div>
+
   <div class="card">
     <h2>🛒 쿠팡 · 스마트스토어 태그/검색어 도우미</h2>
     <label class="check-big"><input type="checkbox" id="mSingle" checked> <b>단일 품목(대표 옵션 1개)으로 구성</b> <span class="muted">— 쿠팡 기본 권장(2026-12-30 사용자 확정). 끄면 옵션 목록 전체로 펼칩니다.</span></label>
@@ -246,7 +261,7 @@
 
 <script src="vendor/xlsx.full.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
-<script src="engine.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="engine.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

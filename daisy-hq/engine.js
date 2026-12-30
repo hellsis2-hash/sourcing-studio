@@ -716,6 +716,89 @@
     return html.join("\n");
   }
 
+  /* ============================================================
+   * 9. 쿠팡 카테고리 스펙 + 초안 .xlsx
+   * ============================================================ */
+  function unitExample(po) {
+    if (!po.unit) return "(자유 입력)";
+    if (/^(ml|g|kg|m|l)$/i.test(po.unit)) return "500" + po.unit;
+    return "1" + po.unit;
+  }
+  function buildCategoryDraftWorkbook(cat, opt) {
+    opt = opt || {};
+    var wb = XLSX.utils.book_new();
+    var code = cat.code || opt.cpCat || "";
+    // 1) 카테고리 스펙
+    var s1 = [["항목", "값"],
+      ["카테고리 코드", code], ["카테고리", cat.category || ""], ["판매대행수수료(%)", cat.fee != null ? cat.fee : ""]];
+    s1.push(["", ""]);
+    s1.push(["구매옵션 유형", "필수구분", "단위형(기본단위)", "입력 예시", "원문 안내"]);
+    (cat.purchase_options || []).forEach(function (po) {
+      s1.push([po.name, po.required || "", po.unit ? ("단위형 · " + po.unit) : "일반", po.unit ? unitExample(po) : "", String(po.raw || "").replace(/\n/g, " / ")]);
+    });
+    s1.push(["", ""]);
+    s1.push(["검색옵션 유형", "필수구분", "허용값 개수", "허용값 예시", "원문 안내"]);
+    (cat.search_options || []).forEach(function (so) {
+      s1.push([so.name, so.required || "", so.allowed_count || (so.allowed ? so.allowed.length : 0), (so.allowed || []).slice(0, 8).join(" / "), String(so.raw || "").replace(/\n/g, " / ")]);
+    });
+    if (cat.notices && cat.notices.length) {
+      s1.push(["", ""]);
+      s1.push(["상품정보제공고시(고시정보) 항목", "", "", "", ""]);
+      cat.notices.forEach(function (n) { s1.push([n.category || "", (n.items || []).join(" / "), "", "", ""]); });
+    }
+    var ws1 = XLSX.utils.aoa_to_sheet(s1);
+    ws1["!cols"] = [{ wch: 26 }, { wch: 16 }, { wch: 18 }, { wch: 26 }, { wch: 70 }];
+    XLSX.utils.book_append_sheet(wb, ws1, "카테고리_스펙");
+
+    // 2) 쿠팡 업로드 초안 (현재 입력값 + 구매옵션 값)
+    var poVals = opt.poValues || [];
+    var pos = (cat.purchase_options || []);
+    var head = ["노출상품코드(참고)", "카테고리코드", "카테고리", "상품명", "판매가(원)"];
+    var nPo = Math.max(pos.length, 2);
+    for (var i = 0; i < nPo; i++) { head.push("구매옵션" + (i + 1) + " 유형"); head.push("구매옵션" + (i + 1) + " 값"); }
+    head = head.concat(["쿠팡 검색어(20개, '/' 구분)", "스마트스토어 태그(10개)", "수수료율(%)", "비고"]);
+    var notes = [];
+    var row = [opt.code || ("DS-" + todayStamp().replace(/[^0-9]/g, "").slice(0, 4) + "-01"), code, cat.category || "", opt.name || "", opt.price ? num(opt.price) : ""];
+    for (var k = 0; k < nPo; k++) {
+      var po = pos[k];
+      var raw = poVals[k] != null ? String(poVals[k]).trim() : "";
+      if (!po) { row.push("", ""); continue; }
+      var val = raw;
+      if (po.unit) {
+        if (!val) val = unitExample(po);
+        else if (/^\d+(\.\d+)?$/.test(val)) val = val + po.unit;
+        if (!new RegExp("^\\d+(\\.\\d+)?" + po.unit.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$", "i").test(val)) notes.push(po.name + " 단위형은 숫자+" + po.unit + " 형식(예: " + unitExample(po) + ")으로 입력하세요");
+      }
+      if (!val && po.required === "필수") notes.push("필수 구매옵션 '" + po.name + "' 값이 비어 있습니다");
+      row.push(po.name, val);
+    }
+    row = row.concat([(opt.keywords || []).join("/"), (opt.tags || []).join(", "), cat.fee != null ? cat.fee : "", notes.join(" / ")]);
+    var ws2 = XLSX.utils.aoa_to_sheet([head, row]);
+    ws2["!cols"] = head.map(function (h, i) { return { wch: (i === 3 ? 44 : (i === head.length - 4 ? 56 : (i === head.length - 3 ? 40 : (i === head.length - 1 ? 40 : 14)))) }; });
+    XLSX.utils.book_append_sheet(wb, ws2, "쿠팡_업로드_초안");
+
+    // 3) 검색옵션 허용값 (복붙용)
+    var s3 = [["#", "검색옵션 유형", "필수구분", "단위형", "허용값 개수", "허용값 전체( / 구분 )"]];
+    (cat.search_options || []).forEach(function (so, i) {
+      s3.push([i + 1, so.name, so.required || "", so.unit ? ("단위형 · " + so.unit) : "", so.allowed_count || (so.allowed ? so.allowed.length : 0), (so.allowed || []).join(" / ")]);
+    });
+    var ws3 = XLSX.utils.aoa_to_sheet(s3);
+    ws3["!cols"] = [{ wch: 5 }, { wch: 22 }, { wch: 8 }, { wch: 14 }, { wch: 9 }, { wch: 110 }];
+    XLSX.utils.book_append_sheet(wb, ws3, "검색옵션_허용값");
+
+    // 4) 안내
+    var s4 = [["안내"], [""],
+      ["· 이 파일은 필수 구매옵션·단위형·검색옵션 안내와 입력 초안입니다. 실제 Wing 업로드용 .xlsm(117열·매크로·data/hidden/env/DV 포함)은 64MB 카테고리 마스터 DB로 빌드해야 하므로 채팅으로 요청해 주세요."],
+      ["· 구매옵션 단위형 값은 반드시 숫자+단위 붙여쓰기(예: 1개, 500ml) — 숫자만 넣으면 쿠팡에서 '유효하지 않은 구매 옵션 값 혹은 단위가 존재합니다' 오류로 100% 실패합니다."],
+      ["· 쿠팡 일괄등록은 기본 '단일 품목(대표 옵션 1개)' 권장(2026-12-30 사용자 확정)."],
+      ["· Wing 템플릿은 다운로드할 때 선택한 카테고리 전용입니다(구매옵션·검색옵션 목록이 카테고리마다 다름). 다른 카테고리 양식에 코드만 바꿔 넣지 마세요."],
+      ["· 검색옵션은 허용목록 값이 있으면 그 값 그대로, 검색옵션 단위형은 숫자만으로 통과됩니다(구매옵션 단위형만 숫자+단위 필수)."]];
+    var ws4 = XLSX.utils.aoa_to_sheet(s4);
+    ws4["!cols"] = [{ wch: 130 }];
+    XLSX.utils.book_append_sheet(wb, ws4, "안내");
+    return wb;
+  }
+
   global.HQ = {
     normText: normText, escHtml: escHtml, num: num, won: won, ceilUnit: ceilUnit, pad2: pad2, todayStamp: todayStamp,
     downloadBlob: downloadBlob, downloadText: downloadText, downloadWorkbook: downloadWorkbook,
@@ -728,6 +811,7 @@
     fileToSheets: fileToSheets, parseBatchRows: parseBatchRows, calcBatchResult: calcBatchResult, buildBatchResultWorkbook: buildBatchResultWorkbook,
     splitList: splitList, analyzeOptions: analyzeOptions, fixUnitValue: fixUnitValue, validateTagSet: validateTagSet,
     buildCoupangRows: buildCoupangRows, buildCoupangWorkbook: buildCoupangWorkbook, buildCoupangCsv: buildCoupangCsv,
-    parseTaobaoMapping: parseTaobaoMapping, buildTaobaoWorkbook: buildTaobaoWorkbook, mdToHtml: mdToHtml
+    parseTaobaoMapping: parseTaobaoMapping, buildTaobaoWorkbook: buildTaobaoWorkbook, mdToHtml: mdToHtml,
+    buildCategoryDraftWorkbook: buildCategoryDraftWorkbook, unitExample: unitExample
   };
 })(window);

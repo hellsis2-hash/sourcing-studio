@@ -9,7 +9,8 @@
     freightDef: null, marginDef: null, freight: null, margin: null,
     custom: { hard: [], allow: [] },
     audit: { files: [], items: [], filter: "all", q: "" },
-    batchResults: null, marketRows: null, tbRows: null
+    batchResults: null, marketRows: null, tbRows: null,
+    cpSpecDoc: null, cpCat: null, cpCatIndex: null
   };
 
   function toast(msg, isErr) {
@@ -31,9 +32,10 @@
   function loadData() {
     return Promise.all([
       fetchJson("data/rules.json"), fetchJson("data/forbidden.json"),
-      fetchJson("data/freight_default.json"), fetchJson("data/margin_default.json"), fetchJson("data/oliup_template.json")
+      fetchJson("data/freight_default.json"), fetchJson("data/margin_default.json"), fetchJson("data/oliup_template.json"),
+      fetchJson("data/coupang_categories.json")
     ]).then(function (arr) {
-      S.rules = arr[0]; S.forbiddenDoc = arr[1]; S.freightDef = arr[2]; S.marginDef = arr[3]; S.checklistTpl = arr[4];
+      S.rules = arr[0]; S.forbiddenDoc = arr[1]; S.freightDef = arr[2]; S.marginDef = arr[3]; S.checklistTpl = arr[4]; S.cpSpecDoc = arr[5];
       window.__freightDefault = S.freightDef; window.__marginDefault = S.marginDef;
       try { S.freight = JSON.parse(localStorage.getItem(LS_FREIGHT) || "null") || JSON.parse(JSON.stringify(S.freightDef)); } catch (e) { S.freight = JSON.parse(JSON.stringify(S.freightDef)); }
       try { S.margin = JSON.parse(localStorage.getItem(LS_MARGIN) || "null") || JSON.parse(JSON.stringify(S.marginDef)); } catch (e) { S.margin = JSON.parse(JSON.stringify(S.marginDef)); }
@@ -399,7 +401,114 @@
   /* ============================================================
    * TAB 3: 마켓 도구
    * ============================================================ */
+  function catLabel(c) { return String(c.category || "").replace(/^\[\d+\]\s*/, ""); }
+  function renderCatSelect() {
+    var sel = $("cpCatSelect");
+    var cats = Object.keys((S.cpSpecDoc && S.cpSpecDoc.categories) || {}).map(function (k) { return S.cpSpecDoc.categories[k]; });
+    sel.innerHTML = '<option value="">— 자주 쓰는 카테고리 선택 (' + cats.length + '종) —</option>' + cats.map(function (c) {
+      return '<option value="' + c.code + '">[' + c.code + '] ' + HQ.escHtml(catLabel(c)) + ' · 수수료 ' + c.fee + '%</option>';
+    }).join("");
+  }
+  function selectCuratedCat(code) {
+    var cats = (S.cpSpecDoc && S.cpSpecDoc.categories) || {};
+    if (!cats[code]) return false;
+    S.cpCat = cats[code];
+    $("cpCatSelect").value = code;
+    $("mCpCat").value = code;
+    var pos = S.cpCat.purchase_options || [];
+    var upo = pos.filter(function (p) { return p.unit; })[0];
+    if (upo) {
+      $("mOptType").value = upo.name;
+      var unitSel = $("mUnit");
+      for (var i = 0; i < unitSel.options.length; i++) if (unitSel.options[i].value === upo.unit) { unitSel.value = upo.unit; break; }
+    }
+    renderCpSpec();
+    return true;
+  }
+  function renderCpSpec() {
+    var c = S.cpCat, box = $("cpSpecView");
+    if (!c) { box.innerHTML = ""; return; }
+    var pos = c.purchase_options || [], sos = c.search_options || [];
+    var html = '<div class="spec-box">';
+    html += '<div class="spec-title">[' + HQ.escHtml(c.code) + '] ' + HQ.escHtml(catLabel(c)) + ' <span class="unit-badge">판매대행수수료 ' + (c.fee != null ? c.fee : "-") + '%</span></div>';
+    if (!pos.length && !sos.length) html += '<div class="muted">이 카테고리는 정밀 스펙이 아직 내장되어 있지 않습니다 — 초안에는 코드·이름·현재 입력값만 들어갑니다. 필수 구매옵션·검색옵션 허용값은 채팅으로 요청해 주세요.</div>';
+    if (pos.length) {
+      html += '<div style="font-weight:800;margin-top:6px">필수 구매옵션 <span class="muted">(단위형은 반드시 숫자+단위 예: ' + HQ.escHtml(HQ.unitExample(pos.filter(function (p) { return p.unit; })[0] || {})) + ')</span></div>';
+      html += '<div class="spec-grid">' + pos.map(function (p, i) {
+        var req = p.required === "필수" ? '<span class="warn">필수</span>' : '<span class="muted">선택</span>';
+        return '<label class="po-field">' + HQ.escHtml(p.name) + ' ' + req + (p.unit ? '<span class="unit-badge">단위형 · ' + HQ.escHtml(p.unit) + ' → 숫자+단위 필수</span>' : '') +
+          '<input type="text" id="cpPoVal_' + i + '" placeholder="' + HQ.escHtml(p.unit ? ("예) " + HQ.unitExample(p)) : "예) 블랙 / L / 2개 세트") + '"></label>';
+      }).join("") + '</div>';
+    }
+    if (sos.length) {
+      html += '<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:800">검색옵션 ' + sos.length + '개 · 허용값 보기</summary>' +
+        '<div class="table-wrap" style="max-height:300px"><table class="market-table"><thead><tr><th>검색옵션 유형</th><th>필수</th><th>허용값 수</th><th>허용값 (일부)</th></tr></thead><tbody>' +
+        sos.map(function (s) {
+          return '<tr><td>' + HQ.escHtml(s.name) + (s.unit ? ' <span class="unit-badge">단위형·' + HQ.escHtml(s.unit) + '</span>' : '') + '</td><td>' + HQ.escHtml(s.required || "") + '</td><td>' + (s.allowed_count || 0) + '</td><td style="text-align:left">' + HQ.escHtml((s.allowed || []).slice(0, 14).join(" / ")) + ((s.allowed || []).length > 14 ? " …" : "") + '</td></tr>';
+        }).join("") + '</tbody></table></div></details>';
+    }
+    if (c.notices && c.notices.length) {
+      html += '<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:800">상품정보제공고시(고시정보) 항목 ' + c.notices.length + '개</summary>' +
+        c.notices.map(function (n) { return '<div style="margin-top:6px"><b>' + HQ.escHtml(n.category || "") + '</b><div class="muted">' + HQ.escHtml((n.items || []).join(" / ")) + '</div></div>'; }).join("") + '</details>';
+    }
+    html += '</div>';
+    box.innerHTML = html;
+  }
+  function ensureCatIndex() {
+    if (S.cpCatIndex) return Promise.resolve(S.cpCatIndex);
+    return fetchJson("data/coupang_category_index.json").then(function (d) { S.cpCatIndex = d; return d; });
+  }
+  function bindCatSearch() {
+    var timer = null;
+    $("cpCatSearch").addEventListener("input", function (e) {
+      var q = e.target.value.trim().toLowerCase();
+      clearTimeout(timer);
+      if (!q) { $("cpCatResults").innerHTML = ""; return; }
+      timer = setTimeout(function () {
+        ensureCatIndex().then(function (idx) {
+          var out = [];
+          Object.keys(idx).forEach(function (code) {
+            if (out.length >= 40) return;
+            var name = idx[code][0];
+            if (code.indexOf(q) >= 0 || name.toLowerCase().indexOf(q) >= 0) out.push([code, name]);
+          });
+          $("cpCatResults").innerHTML = out.length ? out.map(function (p) {
+            return '<button class="fb-chip" data-code="' + p[0] + '">[' + p[0] + '] ' + HQ.escHtml(p[1]) + '</button>';
+          }).join("") : '<span class="muted">검색 결과가 없습니다.</span>';
+          document.querySelectorAll("#cpCatResults .fb-chip").forEach(function (b) {
+            b.addEventListener("click", function () {
+              var code = b.dataset.code;
+              if (!selectCuratedCat(code)) {
+                var nm = (S.cpCatIndex[code] || [""])[0];
+                S.cpCat = { code: code, category: "[" + code + "] " + nm, fee: (S.cpCatIndex[code] || [])[1], purchase_options: [], search_options: [], notices: [] };
+                $("mCpCat").value = code;
+                $("cpCatSelect").value = "";
+                renderCpSpec();
+              }
+              $("cpCatResults").innerHTML = "";
+              $("cpCatSearch").value = "";
+            });
+          });
+        }).catch(function (err) { toast(err.message, true); });
+      }, 180);
+    });
+    $("cpCatSelect").addEventListener("change", function () { if ($("cpCatSelect").value) selectCuratedCat($("cpCatSelect").value); });
+    $("btnCatDraft").addEventListener("click", function () {
+      if (!S.cpCat) { toast("먼저 카테고리를 선택하세요.", true); return; }
+      var pos = S.cpCat.purchase_options || [];
+      var poVals = pos.map(function (p, i) { var el = $("cpPoVal_" + i); return el ? el.value : ""; });
+      var kw = HQ.splitList($("mKw").value, /[\/\n]+/);
+      var tags = HQ.splitList($("mSsTag").value, /[,\n]+/);
+      var wb = HQ.buildCategoryDraftWorkbook(S.cpCat, {
+        cpCat: S.cpCat.code, name: $("mName").value.trim(), price: $("mPrice").value, keywords: kw, tags: tags, poValues: poVals,
+        code: $("mName").value.trim() ? ("DS-" + S.cpCat.code + "-" + HQ.todayStamp()) : ""
+      });
+      HQ.downloadWorkbook(wb, "쿠팡_카테고리초안_" + S.cpCat.code + "_" + HQ.todayStamp() + ".xlsx");
+      $("cpSpecMsg").textContent = "✅ 초안 .xlsx 생성 — 시트 4개(카테고리_스펙 · 쿠팡_업로드_초안 · 검색옵션_허용값 · 안내)";
+    });
+  }
   function bindMarket() {
+    bindCatSearch();
     $("btnOptCheck").addEventListener("click", function () {
       var rows = HQ.analyzeOptions($("optRaw").value, 25);
       if (!rows.length) { $("optSummary").textContent = "옵션값을 입력하세요."; return; }
@@ -462,6 +571,14 @@
     items.push(checkItem(val.hard.length === 0, val.hard.length ? "금지어 HARD " + val.hard.length + "건: " + val.hard.slice(0, 6).map(function (h) { return h.term + "(" + h.field + ")"; }).join(", ") + " — 수정 필요" : "금지어 HARD 0건 ✓"));
     if (val.ctx.length) items.push(checkItem(false, "금지어 CONTEXT_CHECK " + val.ctx.length + "건(호환·부품 문맥 확인): " + val.ctx.slice(0, 6).map(function (h) { return h.term + "(" + h.field + ")"; }).join(", ")));
     items.push(checkItem(true, "쿠팡 모드: " + (single ? "단일 품목(대표 옵션 1개) ✓" : "옵션 " + rows.length + "개 전개") + " · 구매옵션 값: " + rows.map(function (r) { return r.optVal; }).join(", ")));
+    if (S.cpCat && S.cpCat.code === $("mCpCat").value.trim()) {
+      var spos = S.cpCat.purchase_options || [];
+      if (spos.length) {
+        var upo = spos.filter(function (p) { return p.unit; })[0];
+        var unitOk = !upo || rows.every(function (r) { return new RegExp("^\\d+(\\.\\d+)?" + upo.unit.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$", "i").test(r.optVal); });
+        items.push(checkItem(unitOk, "카테고리 [" + S.cpCat.code + "] 스펙 적용 — 구매옵션 " + spos.length + "개 (" + spos.map(function (p) { return p.name + "[" + p.required + (p.unit ? "·단위형 " + p.unit : "") + "]"; }).join(", ") + ")" + (unitOk ? "" : " · 단위형 값은 숫자+단위로!") + " — 유형별 값은 위 초안 .xlsx에서 채워주세요"));
+      }
+    }
     $("marketChecks").innerHTML = items.map(function (h) { return '<div class="check-item ' + (h.ok ? "good" : "bad") + '">' + (h.ok ? "✅ " : "⚠️ ") + HQ.escHtml(h.text) + "</div>"; }).join("");
     // 미리보기
     var thead = $("marketPreview").querySelector("thead"), tbody = $("marketPreview").querySelector("tbody");
@@ -547,7 +664,7 @@
     bindTabs();
     bindAudit(); bindCalc(); bindMarket(); bindRules();
     loadData().then(function () {
-      renderHeader(); renderFreightSummary(); renderMarginGrid(); renderRulesTab(); recalc();
+      renderHeader(); renderFreightSummary(); renderMarginGrid(); renderRulesTab(); recalc(); renderCatSelect();
     }).catch(function (e) {
       $("verChip").textContent = "⚠️ 데이터 로드 실패";
       toast(e.message, true);
@@ -555,7 +672,7 @@
     $("btnRefresh").addEventListener("click", function () {
       var oldVer = S.rules ? S.rules.version : "";
       loadData().then(function () {
-        renderHeader(); renderFreightSummary(); renderMarginGrid(); renderRulesTab(); recalc();
+        renderHeader(); renderFreightSummary(); renderMarginGrid(); renderRulesTab(); recalc(); renderCatSelect();
         var changed = oldVer && S.rules.version !== oldVer;
         toast(changed ? ("🔄 최신 규칙 적용됨: v" + S.rules.version) : ("최신 상태입니다 (v" + S.rules.version + " · " + S.rules.updated_at + ")"));
       }).catch(function (e) { toast(e.message, true); });
