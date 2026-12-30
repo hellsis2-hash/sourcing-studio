@@ -608,7 +608,7 @@
   function buildCoupangRows(opt) {
     // opt: {name, cpCat, price, optType, unit, single, repOpt, options:[{name, add}], keywords, tags, code}
     var rows = [];
-    var baseCode = opt.code || ("DS-" + todayStamp().replace(/[^0-9]/g, "").slice(0, 4));
+    var baseCode = opt.code || ("DS-" + todayStamp().replace(/[^0-9]/g, "").slice(0, 8));
     var opts = (opt.options || []).slice();
     if (!opts.length && opt.repOpt) opts = [{ name: opt.repOpt, add: 0 }];
     if (opt.single) {
@@ -764,7 +764,7 @@
     for (var i = 0; i < nPo; i++) { head.push("구매옵션" + (i + 1) + " 유형"); head.push("구매옵션" + (i + 1) + " 값"); }
     head = head.concat(["쿠팡 검색어(20개, '/' 구분)", "스마트스토어 태그(10개)", "수수료율(%)", "비고"]);
     var notes = [];
-    var row = [opt.code || ("DS-" + todayStamp().replace(/[^0-9]/g, "").slice(0, 4) + "-01"), code, cat.category || "", opt.name || "", opt.price ? num(opt.price) : ""];
+    var row = [opt.code || ("DS-" + todayStamp().replace(/[^0-9]/g, "").slice(0, 8) + "-01"), code, cat.category || "", opt.name || "", opt.price ? num(opt.price) : ""];
     for (var k = 0; k < nPo; k++) {
       var po = pos[k];
       var raw = poVals[k] != null ? String(poVals[k]).trim() : "";
