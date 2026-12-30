@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>데이지 AI 회사 본부 — 웹 에디션</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="topbar">
@@ -44,6 +44,13 @@
       <input type="file" id="auditFiles" accept=".xlsx,.xlsm,.xls" multiple hidden>
       <div class="file-list" id="auditFileList"></div>
     </div>
+    <div class="mode-box">
+      <div class="seg-toggle" id="auditModeToggle" role="group" aria-label="검수 강도">
+        <button type="button" class="seg-btn active" data-mode="strict">🔒 무관용 기준</button>
+        <button type="button" class="seg-btn" data-mode="relaxed">🔓 완화 기준</button>
+      </div>
+      <span class="muted" id="auditModeDesc">무관용: 하드 컷 13종 전부 A-1 삭제 (기본)</span>
+    </div>
     <div class="row gap">
       <button class="btn primary" id="btnAuditRun" disabled>🔍 검수 시작</button>
       <span class="muted" id="auditStatus"></span>
@@ -60,6 +67,23 @@
       </div>
     </div>
     <div class="stat-cards" id="auditStats"></div>
+    <div class="request-box" id="requestBox">
+      <div class="row between wrap">
+        <div>
+          <div class="request-title">🎨 상세페이지로 넘기기</div>
+          <div class="muted">체크한 상품(<b id="reqCount">0</b>건)을 채팅 요청 문구로 복사합니다. 기본은 <b>C 안전</b>만 체크되어 있습니다.</div>
+        </div>
+        <div class="row gap wrap">
+          <button class="btn small" id="btnSelC">C 전체 선택</button>
+          <button class="btn small ghost" id="btnSelNone">전체 해제</button>
+          <button class="btn primary big" id="btnRequestDetail">🎨 선택한 상품 상세페이지 제작 요청 (채팅용 복사)</button>
+        </div>
+      </div>
+      <div id="requestPreview" class="request-preview hidden">
+        <div class="row between wrap"><b>📋 복사된 요청 문구 미리보기</b><span class="muted">채팅창에 붙여넣기(Ctrl+V)만 하시면 바로 제작 들어갑니다!</span></div>
+        <pre id="requestPreviewText"></pre>
+      </div>
+    </div>
     <div class="filters" id="auditFilters">
       <label class="chip-filter"><input type="radio" name="gradeFilter" value="all" checked> 전체</label>
       <label class="chip-filter"><input type="radio" name="gradeFilter" value="A-1"> A-1 삭제</label>
@@ -72,7 +96,7 @@
     <div class="table-wrap">
       <table class="data-table" id="auditTable">
         <thead>
-          <tr><th>파일</th><th>#</th><th>상품명</th><th>등급</th><th>위험유형</th><th>사유 / 금지어</th><th>상품ID·연결</th></tr>
+          <tr><th>선택</th><th>파일</th><th>#</th><th>상품명</th><th>등급</th><th>위험유형</th><th>사유 / 금지어</th><th>상품ID·연결</th></tr>
         </thead>
         <tbody></tbody>
       </table>
@@ -83,101 +107,99 @@
 
 <!-- ================= TAB 2: CALC ================= -->
 <section class="panel" id="panel-calc">
-  <div class="grid-2">
-    <div class="card">
-      <h2>📦 배대지 요율표</h2>
-      <p class="hint">무게별 기본요금·초과 단가·부피할증·경동운임표 엑셀(.xlsx) 또는 .csv를 올리면 즉시 적용되어 저장됩니다.</p>
-      <div class="row gap wrap">
-        <label class="btn small filebtn">📤 요율표 업로드<input type="file" id="freightUpload" accept=".xlsx,.xls,.csv" hidden></label>
-        <button class="btn small" id="btnSampleFreight">⬇️ 샘플 요율표 .xlsx</button>
-        <button class="btn small ghost" id="btnFreightReset">기본값 복원</button>
-      </div>
-      <div class="mini-summary" id="freightSummary"></div>
-      <div class="upload-msg" id="freightMsg"></div>
-    </div>
-    <div class="card">
-      <h2>💹 마진·수수료·환율 설정</h2>
-      <p class="hint">마켓 수수료율·목표 마진·카드 수수료·기준 환율을 엑셀(.xlsx) 또는 .csv로 올려 적용하거나 아래에서 직접 수정하세요.</p>
-      <div class="row gap wrap">
-        <label class="btn small filebtn">📤 설정표 업로드<input type="file" id="marginUpload" accept=".xlsx,.xls,.csv" hidden></label>
-        <button class="btn small" id="btnSampleMargin">⬇️ 샘플 마진설정표 .xlsx</button>
-        <button class="btn small ghost" id="btnMarginReset">기본값 복원</button>
-      </div>
-      <div class="upload-msg" id="marginMsg"></div>
-      <div class="settings-grid" id="marginGrid"></div>
-      <div class="row gap"><button class="btn small primary" id="btnMarginSave">💾 여기 값 저장</button></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>🧮 단건 즉시 계산기</h2>
-    <div class="calc-form">
+  <div class="card calc-hero">
+    <h2>🧮 배대지·마진 간편 계산기 <span class="muted">실버 등급 무게 기준 · 0.5kg = 5,400원 · 0.5kg당 +800원 · 0.5kg 올림</span></h2>
+    <div class="calc-simple">
       <label>상품가(¥)<input type="number" id="cCny" step="0.01" value="59.9"></label>
-      <label>적용 환율(¥→₩)<input type="number" id="cFx" step="0.01"></label>
-      <label>가로(cm)<input type="number" id="cL" step="0.1" value="40"></label>
-      <label>세로(cm)<input type="number" id="cW" step="0.1" value="30"></label>
-      <label>높이(cm)<input type="number" id="cH" step="0.1" value="15"></label>
-      <label>실무게(kg)<input type="number" id="cKg" step="0.1" value="2.5"></label>
-      <label>운송방식
-        <select id="cMode"><option value="auto">자동(0.15CBM↑ LCL)</option><option value="special">해운 특송</option><option value="lcl">LCL 통합통관</option></select>
-      </label>
-      <label>안전 할증(원, 비우면 기본값)<input type="number" id="cBuffer" step="1000" placeholder="기본 5,000"></label>
-      <label>국내 최저가(원, 선택)<input type="number" id="cLowest" step="100" placeholder="역전 경고용"></label>
+      <label>무게(kg)<input type="number" id="cKg" step="0.1" value="2.5" min="0"></label>
+      <label>국내 최저가(원, 선택)<input type="number" id="cLowest" step="100" placeholder="역전 경고용 (선택)"></label>
     </div>
-    <div class="row gap"><button class="btn primary" id="btnCalc">계산하기</button><span class="muted">입력하면 실시간 계산됩니다.</span></div>
+    <div class="quick-weights">
+      <span class="muted" style="align-self:center">빠른 무게:</span>
+      <button type="button" class="quick-weight" data-kg="1">1kg · 6,200원</button>
+      <button type="button" class="quick-weight" data-kg="10">10kg · 20,600원</button>
+      <button type="button" class="quick-weight" data-kg="20">20kg · 36,600원</button>
+    </div>
     <div id="calcOut"></div>
   </div>
 
   <div class="card">
-    <h2>📑 상품 목록 일괄 계산 업로드</h2>
-    <p class="hint">상품 여러 개를 엑셀/.csv로 한 번에 올리면 현재 적용된 배대지 요율표 + 마진 설정으로 전 상품 판매가·순마진·역전 경고를 계산해 결과 .xlsx로 내려줍니다.</p>
+    <h2>📑 상품 목록 일괄 계산</h2>
+    <p class="hint">상품 여러 개를 엑셀/.csv로 한 번에 올리면 지금 배대지 요율 + 마진 설정으로 전 상품 판매가·순마진·역전 경고를 계산해 결과 .xlsx로 내려줍니다.</p>
     <div class="row gap wrap">
       <label class="btn small filebtn">📤 상품 목록 업로드<input type="file" id="batchUpload" accept=".xlsx,.xls,.csv" hidden></label>
       <button class="btn small" id="btnSampleBatch">⬇️ 샘플 상품목록 .xlsx</button>
+      <button class="btn primary hidden" id="btnBatchDownload">⬇️ 일괄 계산 결과 .xlsx 다운로드</button>
     </div>
     <div class="upload-msg" id="batchMsg"></div>
     <div class="table-wrap"><table class="data-table" id="batchTable"><thead></thead><tbody></tbody></table></div>
-    <div class="row gap"><button class="btn primary hidden" id="btnBatchDownload">⬇️ 일괄 계산 결과 .xlsx 다운로드</button></div>
+  </div>
+
+  <div class="card">
+    <details class="adv" id="calcAdv">
+      <summary>⚙️ 고급 설정 — 요율표·마진·환율 업로드 / 부피·할증 설정</summary>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>📦 배대지 요율표</h3>
+          <p class="hint">기본값은 <b>실버 등급 무게 기준</b>(0.5kg 5,400원 + 0.5kg당 800원, 0.5~30.5kg 확인 완료). 직접 만든 요율표 .xlsx/.csv를 올리면 그 표로 바로 바뀝니다.</p>
+          <div class="row gap wrap">
+            <label class="btn small filebtn">📤 요율표 업로드<input type="file" id="freightUpload" accept=".xlsx,.xls,.csv" hidden></label>
+            <button class="btn small" id="btnSampleFreight">⬇️ 샘플 요율표 .xlsx</button>
+            <button class="btn small ghost" id="btnFreightReset">기본값 복원</button>
+          </div>
+          <div class="mini-summary" id="freightSummary"></div>
+          <div class="upload-msg" id="freightMsg"></div>
+        </div>
+        <div class="subcard">
+          <h3>💹 마진·수수료·환율 설정</h3>
+          <p class="hint">마켓 수수료율·목표 마진·카드 수수료·기준 환율을 엑셀/.csv로 올리거나 아래에서 직접 수정하세요.</p>
+          <div class="row gap wrap">
+            <label class="btn small filebtn">📤 설정표 업로드<input type="file" id="marginUpload" accept=".xlsx,.xls,.csv" hidden></label>
+            <button class="btn small" id="btnSampleMargin">⬇️ 샘플 마진설정표 .xlsx</button>
+            <button class="btn small ghost" id="btnMarginReset">기본값 복원</button>
+          </div>
+          <div class="upload-msg" id="marginMsg"></div>
+          <div class="settings-grid" id="marginGrid"></div>
+          <div class="row gap"><button class="btn small primary" id="btnMarginSave">💾 여기 값 저장</button></div>
+        </div>
+      </div>
+      <div class="subcard">
+        <h3>📐 부피 · 할증 · 환율 (선택)</h3>
+        <p class="hint">기본 모드(<b>실버 무게 기준</b>)에서는 부피무게·부피할증·경동·LCL·안전할증을 적용하지 않습니다. 직접 올린 해운 특송 요율표를 쓰려면 계산 모드를 <b>해운 특송·부피/LCL</b>로 바꾸고, 안전할증을 직접 입력하면 그 금액만 더해집니다.</p>
+        <div class="calc-form">
+          <label>계산 모드
+            <select id="freightMode">
+              <option value="weight_only">실버 무게 기준 (기본)</option>
+              <option value="sea">해운 특송 · 부피/LCL 포함</option>
+            </select>
+          </label>
+          <label>적용 환율(¥→₩)<input type="number" id="cFx" step="0.01"></label>
+          <label>가로(cm, 선택)<input type="number" id="cL" step="0.1" value="40"></label>
+          <label>세로(cm, 선택)<input type="number" id="cW" step="0.1" value="30"></label>
+          <label>높이(cm, 선택)<input type="number" id="cH" step="0.1" value="15"></label>
+          <label>운송방식(해운 특송 모드)
+            <select id="cMode"><option value="auto">자동(0.15CBM↑ LCL)</option><option value="special">해운 특송</option><option value="lcl">LCL 통합통관</option></select>
+          </label>
+          <label>안전 할증(원, 비우면 0원)<input type="number" id="cBuffer" step="1000" placeholder="기본 0 (미적용)"></label>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
 
 <!-- ================= TAB 3: MARKET ================= -->
 <section class="panel" id="panel-market">
   <div class="card">
-    <h2>✂️ 스마트스토어 옵션값 25자 초과 감지 · 공백 압축</h2>
-    <p class="hint">스마트스토어 옵션값은 <b>25자 제한</b>이 있습니다. 옵션값을 한 줄에 하나씩(또는 쉼표로 구분) 붙여 넣으면 초과 항목을 잡아주고 공백을 정리합니다.</p>
-    <textarea id="optRaw" rows="5" placeholder="예)&#10;블랙 L (남성용) 100% 면 울트라 소프트 기모 안감 겨울 방한 등산 바지 특대형&#10;화이트 M"></textarea>
-    <div class="row gap wrap">
-      <button class="btn primary" id="btnOptCheck">검사 · 공백 압축</button>
-      <button class="btn" id="btnOptCopy">📋 결과 복사</button>
-      <span class="muted" id="optSummary"></span>
-    </div>
-    <div class="table-wrap"><table class="data-table" id="optTable"><thead><tr><th>#</th><th>원본</th><th>정리 후</th><th>글자수</th><th>판정</th></tr></thead><tbody></tbody></table></div>
-  </div>
-
-  <div class="card" id="cpSpecCard">
-    <h2>📦 쿠팡 카테고리 스펙 · 초안 엑셀 <span class="muted">자주 쓰는 21종 전체 스펙 + 전체 16,418종 이름 검색</span></h2>
-    <p class="hint">카테고리를 고르면 <b>필수 구매옵션 · 단위형(숫자+단위 예: 1개) · 검색옵션 허용값</b>이 자동으로 뜨고, 현재 입력값으로 <b>초안 .xlsx(스펙·업로드 초안·검색옵션 허용값 복붙 시트)</b>가 바로 내려받아집니다. 실제 매크로 포함 최종 <code>.xlsm</code>은 채팅으로 요청해 주세요.</p>
-    <div class="row gap wrap">
-      <select id="cpCatSelect" style="min-width:300px;flex:1"><option value="">— 자주 쓰는 카테고리 선택 (21종) —</option></select>
-      <input type="search" id="cpCatSearch" class="grow" placeholder="전체 카테고리 이름·코드 검색 (예: 빨래바구니, 81810)">
-    </div>
-    <div id="cpCatResults" class="file-list" style="justify-content:flex-start"></div>
-    <div id="cpSpecView"></div>
-    <div class="row gap wrap" style="margin-top:8px">
-      <button class="btn primary" id="btnCatDraft">⬇️ 카테고리 스펙 + 초안 .xlsx</button>
-      <span class="muted" id="cpSpecMsg"></span>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>🛒 쿠팡 · 스마트스토어 태그/검색어 도우미</h2>
+    <h2>🛒 쿠팡 · 스마트스토어 등록 도우미 <span class="muted">단일 품목 · 단위 자동 보정 · 태그 검사</span></h2>
+    <p class="hint">상품명·옵션·태그를 넣으면 <b>단일 품목(대표 옵션 1개)</b>·<b>단위형 값 `1개` 자동 보정</b>·<b>쿠팡 검색어 20/20 · 스마트스토어 태그 10/10</b>·<b>금지어</b>를 한 번에 검사합니다.</p>
     <label class="check-big"><input type="checkbox" id="mSingle" checked> <b>단일 품목(대표 옵션 1개)으로 구성</b> <span class="muted">— 쿠팡 기본 권장(2026-12-30 사용자 확정). 끄면 옵션 목록 전체로 펼칩니다.</span></label>
     <div class="market-grid">
       <label>상품명<input type="text" id="mName" placeholder="마켓에 올릴 상품명"></label>
+      <label>판매가(원)<input type="number" id="mPrice" step="100" placeholder="예) 29900"></label>
       <label>쿠팡 카테고리 코드<input type="text" id="mCpCat" placeholder="예) 81810"></label>
       <label>스마트스토어 카테고리 코드<input type="text" id="mSsCat" placeholder="예) 50003280"></label>
-      <label>판매가(원)<input type="number" id="mPrice" step="100" placeholder="예) 29900"></label>
+    </div>
+    <div class="market-grid">
       <label>구매옵션 유형명<input type="text" id="mOptType" value="수량"></label>
       <label>단위형 기본단위
         <select id="mUnit">
@@ -208,16 +230,47 @@
   </div>
 
   <div class="card">
-    <h2>🔗 타오바오 발주 매칭표 .xlsx 생성기</h2>
-    <p class="hint">한 줄에 <code>타오바오ID(또는 URL) | 한글 옵션명 | 중국어 원본 옵션명 | SKU ID | ¥</code> 순서로 붙여 넣으세요. 추적코드 <code>DS-{번호}-T{ID}-{2자리}</code>가 자동으로 붙습니다.</p>
-    <label>상품명(선택)<input type="text" id="tbName" placeholder="공통 상품명"></label>
-    <textarea id="tbRows" rows="6" placeholder="754826127470 | 블랙 L | 黑色 L | 1234567890 | 59.90&#10;754826127470 | 화이트 M | 白色 M | 1234567891 | 59.90"></textarea>
+    <h2>✂️ 옵션값 25자 초과 감지 · 공백 압축</h2>
+    <p class="hint">스마트스토어 옵션값은 <b>25자 제한</b>이 있습니다. 옵션값을 한 줄에 하나씩(또는 쉼표로 구분) 붙여 넣으면 초과 항목을 잡아주고 공백을 정리합니다.</p>
+    <textarea id="optRaw" rows="5" placeholder="예)&#10;블랙 L (남성용) 100% 면 울트라 소프트 기모 안감 겨울 방한 등산 바지 특대형&#10;화이트 M"></textarea>
     <div class="row gap wrap">
-      <button class="btn primary" id="btnTbBuild">매칭표 만들기</button>
-      <button class="btn" id="btnTbXlsx">⬇️ 타오바오 매칭표 .xlsx</button>
+      <button class="btn primary" id="btnOptCheck">검사 · 공백 압축</button>
+      <button class="btn" id="btnOptCopy">📋 결과 복사</button>
+      <span class="muted" id="optSummary"></span>
     </div>
-    <div class="table-wrap"><table class="data-table" id="tbPreview"><thead></thead><tbody></tbody></table></div>
+    <div class="table-wrap"><table class="data-table" id="optTable"><thead><tr><th>#</th><th>원본</th><th>정리 후</th><th>글자수</th><th>판정</th></tr></thead><tbody></tbody></table></div>
   </div>
+
+  <details class="fold">
+    <summary>📦 쿠팡 카테고리 스펙 · 초안 엑셀 (자주 쓰는 21종 + 전체 16,418종 이름 검색)</summary>
+    <div id="cpSpecCard" style="padding-top:6px">
+      <p class="hint">카테고리를 고르면 <b>필수 구매옵션 · 단위형(숫자+단위 예: 1개) · 검색옵션 허용값</b>이 자동으로 뜨고, 현재 입력값으로 <b>초안 .xlsx(스펙·업로드 초안·검색옵션 허용값 복붙 시트)</b>가 바로 내려받아집니다. 실제 매크로 포함 최종 <code>.xlsm</code>은 채팅으로 요청해 주세요.</p>
+      <div class="row gap wrap">
+        <select id="cpCatSelect" style="min-width:300px;flex:1"><option value="">— 자주 쓰는 카테고리 선택 (21종) —</option></select>
+        <input type="search" id="cpCatSearch" class="grow" placeholder="전체 카테고리 이름·코드 검색 (예: 빨래바구니, 81810)">
+      </div>
+      <div id="cpCatResults" class="file-list" style="justify-content:flex-start"></div>
+      <div id="cpSpecView"></div>
+      <div class="row gap wrap" style="margin-top:8px">
+        <button class="btn primary" id="btnCatDraft">⬇️ 카테고리 스펙 + 초안 .xlsx</button>
+        <span class="muted" id="cpSpecMsg"></span>
+      </div>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>🔗 타오바오 발주 매칭표 .xlsx 생성기</summary>
+    <div style="padding-top:6px">
+      <p class="hint">한 줄에 <code>타오바오ID(또는 URL) | 한글 옵션명 | 중국어 원본 옵션명 | SKU ID | ¥</code> 순서로 붙여 넣으세요. 추적코드 <code>DS-{번호}-T{ID}-{2자리}</code>가 자동으로 붙습니다.</p>
+      <label>상품명(선택)<input type="text" id="tbName" placeholder="공통 상품명"></label>
+      <textarea id="tbRows" rows="6" placeholder="754826127470 | 블랙 L | 黑色 L | 1234567890 | 59.90&#10;754826127470 | 화이트 M | 白色 M | 1234567891 | 59.90"></textarea>
+      <div class="row gap wrap">
+        <button class="btn primary" id="btnTbBuild">매칭표 만들기</button>
+        <button class="btn" id="btnTbXlsx">⬇️ 타오바오 매칭표 .xlsx</button>
+      </div>
+      <div class="table-wrap"><table class="data-table" id="tbPreview"><thead></thead><tbody></tbody></table></div>
+    </div>
+  </details>
 </section>
 
 <!-- ================= TAB 4: RULES ================= -->
@@ -261,7 +314,7 @@
 
 <script src="vendor/xlsx.full.min.js"></script>
 <script src="vendor/jszip.min.js"></script>
-<script src="engine.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="engine.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

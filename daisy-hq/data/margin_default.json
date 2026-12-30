@@ -5,7 +5,7 @@
  "card_pct": 3,
  "margin_pct": 20,
  "add_margin": 7000,
- "buffer": 5000,
+ "buffer": 0,
  "ceil_unit": 100,
  "min_freight": 0,
  "fees": {
@@ -19,5 +19,6 @@
   "coupang": "쿠팡",
   "eleven": "11번가",
   "gmarket": "지마켓"
- }
+ },
+ "buffer_note": "배대지 실버 무게 기준(부피·안전할증 미적용)에 맞춰 기본 안전할증 0원 (2026-12-30)"
 }

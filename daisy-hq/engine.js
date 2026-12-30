@@ -140,14 +140,18 @@
     (rules.forbidden_risky_categories || []).forEach(function (c) { comp.riskyCats[c] = true; });
     return comp;
   }
-  function classifyItem(name, tags, hits, comp) {
+  // 완화 기준(2026-12-30 사용자 확정): 명백한 글로벌 브랜드·캐릭터 IP·의료/화장품/생활화학·화기(용접 포함)·방탄/위법(레이저)만 A-1 삭제
+  var RELAXED_A1_CUT = { "캐릭터 IP": 1, "화장품·의료·생활화학": 1, "화기·연소·난방": 1, "레이저": 1, "방어장비·위험": 1, "지재권(차종)": 1 };
+  var RELAXED_KEEP_FORBIDDEN = { brand_character_ip: 1, brand_luxury_fashion: 1, brand_other: 1, medical_efficacy: 1, chemical_hazard: 1, illegal_device: 1, weapon: 1, gambling_tobacco: 1, adult: 1 };
+  function classifyItem(name, tags, hits, comp, mode) {
+    var relaxed = (mode === "relaxed");
     var text = (name || "") + " " + (tags || "");
     if (hits && hits.length) {
-      var risky = hits.filter(function (h) { return h.tier === "HARD_BLOCK" && comp.riskyCats[h.category]; });
+      var risky = hits.filter(function (h) { return h.tier === "HARD_BLOCK" && comp.riskyCats[h.category] && (!relaxed || RELAXED_KEEP_FORBIDDEN[h.category]); });
       if (risky.length) {
         var terms = [];
         risky.forEach(function (h) { if (terms.indexOf(h.term) < 0) terms.push(h.term); });
-        return { grade: "A-1", cat: "금지어 HARD(브랜드·위험)", reason: "금지어 HARD 검출: " + terms.slice(0, 4).join(", ") + " — 무관용 하드 컷" };
+        return { grade: "A-1", cat: "금지어 HARD(브랜드·위험)", reason: "금지어 HARD 검출: " + terms.slice(0, 4).join(", ") + (relaxed ? " — 완화 기준에서도 삭제" : " — 무관용 하드 컷") };
       }
     }
     for (var i = 0; i < comp.hard.length; i++) {
@@ -159,6 +163,11 @@
       // (상품명에 LED·조명·무드등 + 장식·소품·오브제가 함께 있고 고위험 전기 단어가 없을 때만)
       if (comp.led.electric && r.name === "전기·전자·조명·배터리" && comp.led.led.test(name || "") && comp.led.decor.test(name || "") && comp.led.highRisk && !comp.led.highRisk.test(text)) {
         return { grade: "B", cat: comp.led.label, reason: comp.led.note + " (검출: '" + m[0] + "')" };
+      }
+      if (relaxed) {
+        var keepA1 = !!RELAXED_A1_CUT[r.name] || ((r.name === "산업안전 보호구" || r.name === "전동공구·전동기계") && /용접|토치|히팅건|열풍기|버너/.test(m[0]));
+        if (keepA1) return { grade: "A-1", cat: r.name, reason: "키워드 '" + m[0] + "' — " + r.name + " (완화 기준에서도 삭제)" };
+        return { grade: "B", cat: r.name + " (완화 보류)", reason: "완화 기준: 키워드 '" + m[0] + "' — " + r.name + " → 바로 삭제하지 않고 B 보류(직접 살릴지 결정)" };
       }
       return { grade: "A-1", cat: r.name, reason: "키워드 '" + m[0] + "' — " + r.name + " 하드 컷" };
     }
@@ -265,6 +274,10 @@
    * 4. 배대지 · 마진 계산 엔진
    * ============================================================ */
   var FREIGHT_LABEL_MAP = [
+    [/기본\s*0\.5\s*kg|0\.5\s*kg\s*기본|weight_base/i, "weight_base_0_5kg"],
+    [/0\.5\s*kg\s*당|weight_per/i, "weight_per_0_5kg"],
+    [/최소\s*(과금\s*)?무게|weight_min/i, "weight_min_kg"],
+    [/확인\s*상한|weight_max/i, "weight_max_kg"],
     [/기본요금|1kg\s*까지|sea_base/i, "sea_base_1kg"],
     [/초과\s*단가|1kg당|추가\s*단가|per_kg/i, "sea_per_kg_over_1"],
     [/나눔|부피무게|vol_divisor|6000/i, "vol_divisor"],
@@ -296,14 +309,55 @@
     for (var i = 0; i < parts.length - 1; i++) { if (typeof cur[parts[i]] !== "object" || cur[parts[i]] == null) cur[parts[i]] = {}; cur = cur[parts[i]]; }
     cur[parts[parts.length - 1]] = val;
   }
+  function buildWeightTableFromBasic(b) {
+    var step = num(b && b.weight_step_kg, 0.5) || 0.5;
+    var base = num(b && b.weight_base_0_5kg, 5400);
+    var per = num(b && b.weight_per_0_5kg, 800);
+    var maxKg = num(b && b.weight_max_kg, 30.5) || 30.5;
+    var out = [];
+    for (var i = 0; i < 400; i++) {
+      var kg = Math.round(step * (i + 1) * 1000) / 1000;
+      if (kg > maxKg + 1e-9) break;
+      out.push([kg, base + i * per]);
+    }
+    return out;
+  }
+  function weightOnlyFee(billKg, b, freightCfg) {
+    var step = num(b && b.weight_step_kg, 0.5) || 0.5;
+    var base = num(b && b.weight_base_0_5kg, 5400);
+    var per = num(b && b.weight_per_0_5kg, 800);
+    var tbl = (freightCfg && freightCfg.weight_table) || [];
+    if (tbl.length) {
+      for (var i = 0; i < tbl.length; i++) {
+        if (tbl[i][0] >= billKg - 1e-9) return tbl[i][1];
+      }
+      var last = tbl[tbl.length - 1];
+      var prev = tbl.length >= 2 ? tbl[tbl.length - 2] : null;
+      var delta = prev ? (last[1] - prev[1]) : per;
+      var stepsOver = Math.max(1, Math.ceil((billKg - last[0]) / step - 1e-9));
+      return last[1] + stepsOver * delta;
+    }
+    return base + Math.max(0, Math.round((billKg - 0.5) / step)) * per;
+  }
   function parseFreightRows(sheets) {
     // sheets: [{name, rows:[[...]]}]
     var cfg = JSON.parse(JSON.stringify(global.__freightDefault || {}));
     var updated = {}, warnings = [];
+    var weightBasicUpdated = false, weightTableUpdated = false, legacyUpdated = false;
     var basic = cfg.basic || (cfg.basic = {});
     sheets.forEach(function (sh) {
       var nm = String(sh.name || "");
       var rows = sh.rows || [];
+      if (/무게별|weight[\s_]*table|kg별/i.test(nm)) {
+        var wt = [];
+        for (var wi = 0; wi < rows.length; wi++) {
+          var wr = rows[wi] || [];
+          var wkg = num(wr[0], NaN), wfee = num(wr[1], NaN);
+          if (isFinite(wkg) && isFinite(wfee) && wkg > 0) wt.push([wkg, wfee]);
+        }
+        if (wt.length) { wt.sort(function (x, y) { return x[0] - y[0]; }); cfg.weight_table = wt; weightTableUpdated = true; updated.weight_table = wt.length; }
+        return;
+      }
       if (/부피\s*할증|surcharge/i.test(nm)) {
         var out = [], hi = -1;
         for (var i = 0; i < rows.length; i++) {
@@ -339,15 +393,21 @@
         if (!isFinite(val)) continue;
         var key = null;
         if (basic[label] !== undefined) key = label;
-        else if (/^\s*(sea_base_1kg|sea_per_kg_over_1|vol_divisor|weight_step_kg|kd_max_dim_cm|kd_max_dimsum_cm|kd_max_weight_kg|lcl_per_0_1cbm|default_safety_buffer|min_freight|round_up)\s*$/i.test(label)) key = label.trim();
+        else if (/^\s*(weight_base_0_5kg|weight_per_0_5kg|weight_min_kg|weight_max_kg|sea_base_1kg|sea_per_kg_over_1|vol_divisor|weight_step_kg|kd_max_dim_cm|kd_max_dimsum_cm|kd_max_weight_kg|lcl_per_0_1cbm|default_safety_buffer|min_freight|round_up)\s*$/i.test(label)) key = label.trim();
         else { for (var p = 0; p < FREIGHT_LABEL_MAP.length; p++) { if (FREIGHT_LABEL_MAP[p][0].test(label)) { key = FREIGHT_LABEL_MAP[p][1]; break; } } }
         if (!key) { if (m > 0 && !/항목|구분|이름/.test(label)) warnings.push("알 수 없는 항목: " + label); continue; }
         if (key === "default_safety_buffer" && val < 0) { warnings.push("안전 할증이 음수라 무시: " + label); continue; }
         if ((key === "vol_divisor" || key === "weight_step_kg") && val <= 0) { warnings.push("0 이하 값 무시: " + label); continue; }
+        if ((key === "weight_base_0_5kg" || key === "weight_per_0_5kg" || key === "weight_min_kg" || key === "weight_max_kg") && val < 0) { warnings.push("음수 값 무시: " + label); continue; }
+        if (key === "weight_base_0_5kg" || key === "weight_per_0_5kg" || key === "weight_min_kg" || key === "weight_max_kg") weightBasicUpdated = true;
+        if (key === "sea_base_1kg" || key === "sea_per_kg_over_1" || key === "lcl_per_0_1cbm" || key === "kd_max_dim_cm" || key === "kd_max_dimsum_cm" || key === "kd_max_weight_kg") legacyUpdated = true;
         basic[key] = val; updated[key] = val;
       }
     });
     if (!Object.keys(updated).length) throw new Error("요율표에서 읽을 수 있는 항목이 없습니다. 샘플 요율표 .xlsx의 시트 이름과 열 구성을 확인하세요.");
+    if (weightBasicUpdated && !weightTableUpdated) cfg.weight_table = buildWeightTableFromBasic(basic);
+    if (weightBasicUpdated || weightTableUpdated) cfg.mode = "weight_only";
+    else if (legacyUpdated) cfg.mode = "sea";
     cfg.updated_at = new Date().toISOString().slice(0, 10);
     return { cfg: cfg, updated: updated, warnings: warnings };
   }
@@ -390,9 +450,29 @@
     var cbm = vol / 1e6;
     var volKg = vol / (b.vol_divisor || 6000);
     var step = b.weight_step_kg || 0.5;
+    var dimMax = Math.max(L, W, H), dimSum = L + W + H;
+    var buffer = (sh.buffer === "" || sh.buffer == null || !isFinite(Number(sh.buffer))) ? (b.default_safety_buffer != null ? b.default_safety_buffer : ((marginCfg && marginCfg.buffer) != null ? marginCfg.buffer : 0)) : num(sh.buffer);
+    var unit = b.round_up || 100;
+    if (freightCfg.mode === "weight_only") {
+      // 실버 등급 무게 기준 전용 (2026-12-30 확정): 0.5kg 단위 올림 · 기본 0.5kg 5,400원 + 0.5kg당 800원 · 부피/부피할증/경동/LCL 미적용
+      var minKg = b.weight_min_kg || step;
+      var billKgW = Math.max(minKg, Math.ceil(kg / step - 1e-9) * step);
+      billKgW = Math.round(billKgW * 1000) / 1000;
+      var feeW = weightOnlyFee(billKgW, b, freightCfg);
+      var tblW = freightCfg.weight_table || [];
+      var baseFee = tblW.length ? tblW[0][1] : (b.weight_base_0_5kg != null ? b.weight_base_0_5kg : 5400);
+      var extraSteps = Math.max(0, Math.round((billKgW - 0.5) / step));
+      var perStep = extraSteps > 0 ? Math.round((feeW - baseFee) / extraSteps) : (b.weight_per_0_5kg != null ? b.weight_per_0_5kg : 800);
+      var rawW = feeW + buffer;
+      var freightW = Math.max(b.min_freight || 0, ceilUnit(rawW, unit));
+      return {
+        vol: vol, cbm: cbm, volKg: volKg, billKg: billKgW, weightKg: kg, dimMax: dimMax, dimSum: dimSum, kd: false, kdFee: 0,
+        mode: "weight_only", lclUnits: 0, transport: feeW, surcharge: 0, buffer: buffer, raw: rawW, freight: freightW,
+        baseFee: baseFee, extraSteps: extraSteps, perStep: perStep, stepKg: step, minKg: minKg
+      };
+    }
     var rawW = Math.max(kg, volKg);
     var billKg = Math.ceil(rawW / step - 1e-9) * step;
-    var dimMax = Math.max(L, W, H), dimSum = L + W + H;
     var kd = (dimMax > (b.kd_max_dim_cm || 100)) || (dimSum > (b.kd_max_dimsum_cm || 160)) || (kg >= (b.kd_max_weight_kg || 20));
     var kdFee = 0;
     if (kd) {
@@ -412,12 +492,10 @@
       var vs = freightCfg.volume_surcharge || [];
       for (var j = 0; j < vs.length; j++) { if (dimSum >= vs[j].from && dimSum < vs[j].to) { surcharge = vs[j].fee; break; } }
     }
-    var buffer = (sh.buffer === "" || sh.buffer == null || !isFinite(Number(sh.buffer))) ? (b.default_safety_buffer != null ? b.default_safety_buffer : ((marginCfg && marginCfg.buffer) != null ? marginCfg.buffer : 5000)) : num(sh.buffer);
     var raw = transport + kdFee + surcharge + buffer;
-    var unit = b.round_up || 100;
     var freight = Math.max(b.min_freight || 0, ceilUnit(raw, unit));
     return {
-      vol: vol, cbm: cbm, volKg: volKg, billKg: billKg, dimMax: dimMax, dimSum: dimSum, kd: kd, kdFee: kdFee,
+      vol: vol, cbm: cbm, volKg: volKg, billKg: billKg, weightKg: kg, dimMax: dimMax, dimSum: dimSum, kd: kd, kdFee: kdFee,
       mode: mode, lclUnits: lclUnits, transport: transport, surcharge: surcharge, buffer: buffer, raw: raw, freight: freight
     };
   }
@@ -451,6 +529,23 @@
     var b = cfg.basic || {};
     var wb = XLSX.utils.book_new();
     var lab = labels || {};
+    if (cfg.mode === "weight_only") {
+      var aoaW = [["항목", "값", "설명"],
+        [lab.weight_base_0_5kg || "기본 0.5kg 요금(원)", b.weight_base_0_5kg, "실버 등급 기본 0.5kg = 5,400원"],
+        [lab.weight_per_0_5kg || "0.5kg당 추가 단가(원)", b.weight_per_0_5kg, "0.5kg 추가마다 +800원 (1kg당 +1,600원)"],
+        [lab.weight_step_kg || "무게 절상 단위(kg)", b.weight_step_kg, "0.5kg 단위 올림"],
+        [lab.weight_min_kg || "최소 과금 무게(kg)", b.weight_min_kg, "0.3kg도 0.5kg로 과금"],
+        [lab.weight_max_kg || "요율표 확인 상한(kg)", b.weight_max_kg, "0.5~30.5kg 사진 대조 완료(초과분은 0.5kg당 같은 단가로 연장)"],
+        [lab.default_safety_buffer || "기본 안전 할증(원)", b.default_safety_buffer, "기본 0원(미적용) — 값을 넣으면 그만큼 더합니다"],
+        [lab.min_freight || "최소 배대지비(원)", b.min_freight, "보통 0"],
+        [lab.round_up || "배대지비 올림 단위(원)", b.round_up, "100원 올림"]
+      ];
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoaW), "기본요율");
+      var a2W = [["무게(kg)", "배대지비(원)"]];
+      (cfg.weight_table || []).forEach(function (r) { a2W.push([r[0], r[1]]); });
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(a2W), "무게별요율");
+      return wb;
+    }
     var aoa = [["항목", "값", "설명"]];
     var keys = ["sea_base_1kg", "sea_per_kg_over_1", "vol_divisor", "weight_step_kg", "kd_max_dim_cm", "kd_max_dimsum_cm", "kd_max_weight_kg", "lcl_per_0_1cbm", "default_safety_buffer", "min_freight", "round_up"];
     keys.forEach(function (k) { aoa.push([lab[k] || k, b[k], "숫자만 바꿔 다시 업로드하세요"]); });
@@ -543,18 +638,28 @@
   }
   function buildBatchResultWorkbook(results, marginCfg) {
     var labels = marginCfg.fee_labels || {};
-    var head = ["상품명", "상품가(¥)", "포장(cm)", "부피무게(kg)", "과금무게(kg)", "운송방식", "배대지비(원)", "총구매(원)", "기준가(원)",
-      (labels.smartstore || "스마트스토어") + " 판매가", "SS 순마진", (labels.coupang || "쿠팡") + " 판매가", "쿠팡 순마진",
-      (labels.eleven || "11번가") + " 판매가", (labels.gmarket || "지마켓") + " 판매가", "국내 최저가", "역전 경고"];
+    var wOnly = !!(results.length && results[0].fg && results[0].fg.mode === "weight_only");
+    var head = wOnly
+      ? ["상품명", "상품가(¥)", "실무게(kg)", "과금무게(kg)", "운송방식", "배대지비(원)", "총구매(원)", "기준가(원)",
+        (labels.smartstore || "스마트스토어") + " 판매가", "SS 순마진", (labels.coupang || "쿠팡") + " 판매가", "쿠팡 순마진",
+        (labels.eleven || "11번가") + " 판매가", (labels.gmarket || "지마켓") + " 판매가", "국내 최저가", "역전 경고"]
+      : ["상품명", "상품가(¥)", "포장(cm)", "부피무게(kg)", "과금무게(kg)", "운송방식", "배대지비(원)", "총구매(원)", "기준가(원)",
+        (labels.smartstore || "스마트스토어") + " 판매가", "SS 순마진", (labels.coupang || "쿠팡") + " 판매가", "쿠팡 순마진",
+        (labels.eleven || "11번가") + " 판매가", (labels.gmarket || "지마켓") + " 판매가", "국내 최저가", "역전 경고"];
     var aoa = [head];
     results.forEach(function (r) {
       var m = r.pr.markets;
-      aoa.push([r.item.name, r.item.cny, r.item.L + "×" + r.item.W + "×" + r.item.H, Math.round(r.fg.volKg * 10) / 10, r.fg.billKg,
-        r.fg.mode === "lcl" ? "LCL" : "특송", r.fg.freight, r.pr.total, r.pr.base, m.smartstore.price, m.smartstore.margin,
-        m.coupang.price, m.coupang.margin, m.eleven.price, m.gmarket.price, r.item.lowest || "", r.warn ? r.warn.text : ""]);
+      if (wOnly) {
+        aoa.push([r.item.name, r.item.cny, r.item.kg, r.fg.billKg, "무게 기준(실버)", r.fg.freight, r.pr.total, r.pr.base, m.smartstore.price, m.smartstore.margin,
+          m.coupang.price, m.coupang.margin, m.eleven.price, m.gmarket.price, r.item.lowest || "", r.warn ? r.warn.text : ""]);
+      } else {
+        aoa.push([r.item.name, r.item.cny, r.item.L + "×" + r.item.W + "×" + r.item.H, Math.round(r.fg.volKg * 10) / 10, r.fg.billKg,
+          r.fg.mode === "lcl" ? "LCL" : "특송", r.fg.freight, r.pr.total, r.pr.base, m.smartstore.price, m.smartstore.margin,
+          m.coupang.price, m.coupang.margin, m.eleven.price, m.gmarket.price, r.item.lowest || "", r.warn ? r.warn.text : ""]);
+      }
     });
     var ws = XLSX.utils.aoa_to_sheet(aoa);
-    ws["!cols"] = head.map(function (_, i) { return { wch: i === 0 ? 28 : (i === 16 ? 34 : 12) }; });
+    ws["!cols"] = head.map(function (_, i) { return { wch: i === 0 ? 28 : (i === head.length - 1 ? 34 : 12) }; });
     var wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "일괄계산결과");
     return wb;

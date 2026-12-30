@@ -8,7 +8,7 @@
     rules: null, checklistTpl: null, forbiddenDoc: null, entries: [], comp: null,
     freightDef: null, marginDef: null, freight: null, margin: null,
     custom: { hard: [], allow: [] },
-    audit: { files: [], items: [], filter: "all", q: "" },
+    audit: { files: [], items: [], filter: "all", q: "", mode: "strict" },
     batchResults: null, marketRows: null, tbRows: null,
     cpSpecDoc: null, cpCat: null, cpCatIndex: null
   };
@@ -38,6 +38,7 @@
       S.rules = arr[0]; S.forbiddenDoc = arr[1]; S.freightDef = arr[2]; S.marginDef = arr[3]; S.checklistTpl = arr[4]; S.cpSpecDoc = arr[5];
       window.__freightDefault = S.freightDef; window.__marginDefault = S.marginDef;
       try { S.freight = JSON.parse(localStorage.getItem(LS_FREIGHT) || "null") || JSON.parse(JSON.stringify(S.freightDef)); } catch (e) { S.freight = JSON.parse(JSON.stringify(S.freightDef)); }
+      if (S.freight.schema !== S.freightDef.schema) S.freight = JSON.parse(JSON.stringify(S.freightDef));
       try { S.margin = JSON.parse(localStorage.getItem(LS_MARGIN) || "null") || JSON.parse(JSON.stringify(S.marginDef)); } catch (e) { S.margin = JSON.parse(JSON.stringify(S.marginDef)); }
       // 신규 기본값 키가 추가됐으면 병합
       mergeDefaults(S.freight, S.freightDef, ["basic"]);
@@ -95,6 +96,93 @@
       r.addEventListener("change", function () { S.audit.filter = r.value; renderAuditTable(); });
     });
     $("auditSearch").addEventListener("input", function (e) { S.audit.q = e.target.value.trim().toLowerCase(); renderAuditTable(); });
+    document.querySelectorAll("#auditModeToggle .seg-btn").forEach(function (b) {
+      b.addEventListener("click", function () { setAuditMode(b.dataset.mode); });
+    });
+    $("btnSelC").addEventListener("click", function () { setAllChecked(function (o) { return !o.dupOf && o.grade === "C"; }); });
+    $("btnSelNone").addEventListener("click", function () { setAllChecked(function () { return false; }); });
+    $("btnRequestDetail").addEventListener("click", copyDetailRequest);
+    $("auditModeDesc").textContent = auditModeDesc(S.audit.mode);
+  }
+  function auditModeDesc(mode) {
+    return mode === "relaxed"
+      ? "완화: 글로벌 브랜드·캐릭터 IP·의료/화장품/생활화학·화기/용접·방탄/위법만 A-1 삭제 · 전기/LED·운동기구·식기/유아·애매한 KC·CONTEXT_CHECK는 B 보류"
+      : "무관용: 하드 컷 13종 전부 A-1 삭제 (기본)";
+  }
+  function setAuditMode(mode) {
+    S.audit.mode = (mode === "relaxed") ? "relaxed" : "strict";
+    document.querySelectorAll("#auditModeToggle .seg-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.mode === S.audit.mode); });
+    $("auditModeDesc").textContent = auditModeDesc(S.audit.mode);
+    if (!S.audit.items.length) { toast(S.audit.mode === "relaxed" ? "🔓 완화 기준으로 검수합니다" : "🔒 무관용 기준으로 검수합니다"); return; }
+    reclassifyAudit();
+    toast(S.audit.mode === "relaxed" ? "🔓 완화 기준으로 재분류했습니다" : "🔒 무관용 기준으로 재분류했습니다");
+  }
+  function reclassifyAudit() {
+    S.audit.items.forEach(function (o) {
+      if (o.manualOverride) return;
+      var cls = HQ.classifyItem(o.name, o.tags, o.hits, S.comp, S.audit.mode);
+      o.grade = cls.grade; o.cat = cls.cat; o.reason = cls.reason;
+      o.origGrade = cls.grade; o.origCat = cls.cat; o.origReason = cls.reason;
+      o.checked = (cls.grade === "C" && !o.dupOf);
+    });
+    refreshMergedNumbers(); renderAuditStats(); renderAuditTable();
+  }
+  function setAllChecked(fn) {
+    S.audit.items.forEach(function (o) { o.checked = !!fn(o); });
+    renderAuditTable(); updateReqCount();
+  }
+  function selectedAuditItems() { return S.audit.items.filter(function (o) { return o.checked && !o.dupOf; }); }
+  function updateReqCount() { var el = $("reqCount"); if (el) el.textContent = String(selectedAuditItems().length); }
+  function buildDetailRequestText() {
+    var sel = selectedAuditItems();
+    var modeTxt = S.audit.mode === "relaxed" ? "🔓 완화 기준" : "🔒 무관용 기준";
+    var lines = [];
+    lines.push("[데이지마켓 상세페이지 제작 요청]");
+    lines.push("아래 " + sel.length + "개 상품을 체크리스트 기준으로 상세페이지·썸네일·마켓 등록물까지 제작해 주세요.");
+    lines.push("");
+    lines.push("[공통 조건]");
+    lines.push("· 검수 모드: " + modeTxt);
+    lines.push("· 배대지: 실버 등급 무게 기준(0.5kg 5,400원 + 0.5kg당 800원, 0.5kg 올림 · 부피/안전할증 0원)");
+    lines.push("· 쿠팡: 단일 품목(대표 옵션 1개) · 단위형 구매옵션은 숫자+단위(예: 1개)");
+    lines.push("· 썸네일: 자연 배경 유지(강제 흰 누끼 금지) 3장 — 3번째는 타오바오 이미지 검색용");
+    lines.push("· 체크리스트 QA 7항목 전수 확인");
+    lines.push("· SS 태그 10/10 · 쿠팡 검색어 20/20 자동 완비 및 스마트스토어 등록 후 직접 입력·KC 처리 기본");
+    lines.push("");
+    lines.push("[선택 상품 " + sel.length + "건]");
+    sel.forEach(function (o, i) {
+      lines.push((i + 1) + ". [" + o.file + " #" + o.no + "] " + (o.name || "(상품명 없음)"));
+      lines.push("   - 타오바오 ID: " + (o.tid || "-"));
+      lines.push("   - URL: " + o.url);
+      lines.push("   - 예상 원가: " + (o.cost || "파일에 상품가 없음 — 타오바오 실시간 가격 기준 자동 산정"));
+      if (o.base) lines.push("   - 배대지 비용(파일 입력값): " + o.base);
+      if (o.css) lines.push("   - 스마트스토어 카테고리: " + o.css);
+      if (o.cap) lines.push("   - 쿠팡 카테고리: " + o.cap);
+    });
+    return lines.join("\n");
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand("copy"); ta.remove(); return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function copyDetailRequest() {
+    var sel = selectedAuditItems();
+    if (!sel.length) { toast("선택된 상품이 없습니다. 체크박스로 상품을 선택하거나 'C 전체 선택'을 눌러주세요.", true); return; }
+    var text = buildDetailRequestText();
+    $("requestPreviewText").textContent = text;
+    $("requestPreview").classList.remove("hidden");
+    copyText(text).then(function (ok) {
+      toast(ok ? ("✅ " + sel.length + "건 요청 문구 복사 완료 — 채팅창에 Ctrl+V로 붙여넣으세요!") : "복사 실패 — 미리보기 문구를 직접 복사해 주세요.", !ok);
+    });
   }
   function addAuditFiles(files) {
     files = files.filter(function (f) { return /\.(xlsx|xlsm|xls)$/i.test(f.name); });
@@ -131,13 +219,14 @@
         catch (e) { errors.push(e.message); return; }
         rows.forEach(function (r) {
           var hits = HQ.checkForbidden((r.name || "") + " " + (r.tags || ""), S.entries);
-          var cls = HQ.classifyItem(r.name, r.tags, hits, S.comp);
+          var cls = HQ.classifyItem(r.name, r.tags, hits, S.comp, S.audit.mode);
           var tid = HQ.extractTaobaoId(r.url);
           var dupOf = "";
           if (tid && seen[tid]) dupOf = seen[tid]; else if (tid) seen[tid] = r.file + "-" + r.no;
           items.push(Object.assign({}, r, {
             tid: tid, hits: hits, grade: cls.grade, cat: cls.cat, reason: cls.reason, dupOf: dupOf,
             origGrade: cls.grade, origCat: cls.cat, origReason: cls.reason, mergedNo: "",
+            checked: (cls.grade === "C" && !dupOf), manualOverride: false,
             key: ld.file + "::" + r.no + "::" + items.length
           }));
         });
@@ -147,8 +236,9 @@
       status.textContent = "검수 완료: " + items.length + "건" + (errors.length ? (" (오류 " + errors.length + "건: " + errors[0] + ")") : "");
       $("auditResultCard").classList.remove("hidden");
       refreshMergedNumbers();
+      $("requestPreview").classList.add("hidden");
       renderAuditStats(); renderAuditTable();
-      toast("검수 완료 — " + items.length + "건");
+      toast("검수 완료 — " + items.length + "건 (" + auditModeDesc(S.audit.mode).split(":")[0] + ")");
     }).catch(function (e) { status.textContent = ""; toast(e.message, true); });
   }
   function refreshMergedNumbers() {
@@ -174,6 +264,7 @@
       '<div class="stat c"><div class="n">' + c.C + '</div><div class="l">C 안전</div></div>' +
       '<div class="stat dup"><div class="n">' + c.dup + '</div><div class="l">중복 ID 제거</div></div>' +
       '<div class="stat total"><div class="n">' + c.keep + '</div><div class="l">통합본 포함</div></div>';
+    updateReqCount();
   }
   function renderAuditTable() {
     var tb = $("auditTable").querySelector("tbody");
@@ -195,6 +286,7 @@
       var sel = '<select class="small-select grade-sel" data-key="' + HQ.escHtml(o.key) + '">' + ["A-1", "B", "C"].map(function (g) { return '<option value="' + g + '"' + (g === o.grade ? ' selected' : '') + '>' + g + '</option>'; }).join("") + '</select>';
       var idCell = HQ.escHtml(o.tid || "-") + (o.dupOf ? '<div class="muted">↔ ' + HQ.escHtml(o.dupOf) + '</div>' : (o.mergedNo ? '<div class="muted">통합 #' + o.mergedNo + '</div>' : ''));
       return '<tr>' +
+        '<td class="cell-check"><input type="checkbox" class="row-check" data-key="' + HQ.escHtml(o.key) + '"' + (o.checked ? " checked" : "") + (o.dupOf ? ' disabled title="중복 ID는 제외"' : '') + '></td>' +
         '<td>' + HQ.escHtml(o.file.length > 14 ? o.file.slice(0, 14) + "…" : o.file) + '<div class="muted">#' + HQ.escHtml(o.no) + '</div></td>' +
         '<td>' + HQ.escHtml(o.no) + '</td>' +
         '<td class="cell-name">' + HQ.escHtml(o.name) + (o.tags ? '<div class="muted">🏷 ' + HQ.escHtml(o.tags) + '</div>' : '') + '</td>' +
@@ -202,13 +294,23 @@
         '<td>' + HQ.escHtml(o.cat) + '</td>' +
         '<td class="cell-reason">' + HQ.escHtml(o.reason) + hitStr + '</td>' +
         '<td>' + idCell + '</td></tr>';
-    }).join("") || '<tr><td colspan="7" style="text-align:center;padding:18px;color:#64748b">조건에 맞는 항목이 없습니다.</td></tr>';
+    }).join("") || '<tr><td colspan="8" style="text-align:center;padding:18px;color:#64748b">조건에 맞는 항목이 없습니다.</td></tr>';
+    tb.querySelectorAll(".row-check").forEach(function (c) {
+      c.addEventListener("change", function () {
+        var item = S.audit.items.filter(function (x) { return x.key === c.dataset.key; })[0];
+        if (!item) return;
+        item.checked = c.checked;
+        updateReqCount();
+      });
+    });
     tb.querySelectorAll(".grade-sel").forEach(function (s) {
       s.addEventListener("change", function () {
         var key = s.dataset.key;
         var item = S.audit.items.filter(function (x) { return x.key === key; })[0];
         if (!item) return;
         item.grade = s.value;
+        item.manualOverride = true;
+        item.checked = (s.value === "C" && !item.dupOf);
         if (s.value !== item.origGrade) { item.cat = "수동 변경"; item.reason = "사용자가 " + item.origGrade + " → " + s.value + " 로 변경"; }
         else { item.cat = item.origCat; item.reason = item.origReason; }
         refreshMergedNumbers(); renderAuditStats(); renderAuditTable();
@@ -259,7 +361,7 @@
         S.freight = res.cfg;
         localStorage.setItem(LS_FREIGHT, JSON.stringify(S.freight));
         renderFreightSummary();
-        var msg = "✅ 요율표 적용 완료 — " + Object.keys(res.updated).join(", ") + (res.warnings.length ? " / 경고: " + res.warnings.join("; ") : "");
+        var msg = "✅ 요율표 적용 완료 — " + Object.keys(res.updated).join(", ") + " · 모드: " + (res.cfg.mode === "weight_only" ? "실버 무게 기준" : "해운 특송·부피/LCL") + (res.warnings.length ? " / 경고: " + res.warnings.join("; ") : "");
         setMsg("freightMsg", msg, "ok"); recalc();
       }).catch(function (err) { setMsg("freightMsg", "⛔ " + err.message, "err"); });
     });
@@ -302,7 +404,7 @@
       S.margin.card_pct = HQ.num($("mgCard").value, 3);
       S.margin.margin_pct = HQ.num($("mgMargin").value, 20);
       S.margin.add_margin = HQ.num($("mgAdd").value, 7000);
-      S.margin.buffer = HQ.num($("mgBuffer").value, 5000);
+      S.margin.buffer = HQ.num($("mgBuffer").value, 0);
       S.margin.ceil_unit = HQ.num($("mgCeil").value, 100);
       S.margin.min_freight = HQ.num($("mgMinFreight").value, 0);
       ["smartstore", "coupang", "eleven", "gmarket"].forEach(function (mk) { S.margin.fees[mk] = HQ.num($("mgFee_" + mk).value, 0); });
@@ -313,6 +415,15 @@
     });
     ["cCny", "cFx", "cL", "cW", "cH", "cKg", "cMode", "cBuffer", "cLowest"].forEach(function (id) {
       $(id).addEventListener("input", recalc); $(id).addEventListener("change", recalc);
+    });
+    if ($("freightMode")) $("freightMode").addEventListener("change", function () {
+      S.freight.mode = $("freightMode").value;
+      localStorage.setItem(LS_FREIGHT, JSON.stringify(S.freight));
+      renderFreightSummary(); recalc();
+      toast(S.freight.mode === "weight_only" ? "실버 무게 기준 모드로 계산합니다" : "해운 특송·부피/LCL 포함 모드로 계산합니다");
+    });
+    document.querySelectorAll(".quick-weight").forEach(function (b) {
+      b.addEventListener("click", function () { $("cKg").value = b.dataset.kg; recalc(); });
     });
     $("batchUpload").addEventListener("change", function (e) {
       var f = e.target.files[0]; if (!f) return; e.target.value = "";
@@ -333,18 +444,34 @@
   }
   function setMsg(id, text, cls) { var el = $(id); el.textContent = text; el.className = "upload-msg " + (cls || ""); }
   function renderFreightSummary() {
-    var b = S.freight.basic, lab = S.freight.labels || {};
-    var lines = [
-      "버전/기준일: " + (S.freight.updated_at || "-") + " · " + (S.freight.source || ""),
-      "• " + (lab.sea_base_1kg || "해운 특송 기본요금(1kg까지)") + ": " + HQ.won(b.sea_base_1kg),
-      "• " + (lab.sea_per_kg_over_1 || "초과 단가(1kg당)") + ": " + HQ.won(b.sea_per_kg_over_1),
-      "• " + (lab.vol_divisor || "부피무게 나눔값") + ": " + b.vol_divisor + "  ·  무게 절상: " + b.weight_step_kg + "kg",
-      "• 경동 이관: 한 변 " + b.kd_max_dim_cm + "cm 초과 / 세 변 합 " + b.kd_max_dimsum_cm + "cm 초과 / " + b.kd_max_weight_kg + "kg 이상",
-      "• LCL: " + HQ.won(b.lcl_per_0_1cbm) + " / 0.1CBM  ·  기본 안전 할증: " + HQ.won(b.default_safety_buffer),
-      "• 부피할증 구간: " + (S.freight.volume_surcharge || []).map(function (r) { return r.from + "~" + r.to + "cm " + HQ.won(r.fee); }).join(" / "),
-      "• 경동 운임표: " + (S.freight.kd_table || []).length + "구간"
-    ];
+    var b = S.freight.basic || {}, lab = S.freight.labels || {};
+    var lines;
+    if (S.freight.mode === "weight_only") {
+      var tbl = S.freight.weight_table || [];
+      var per = b.weight_per_0_5kg != null ? b.weight_per_0_5kg : 800, base = b.weight_base_0_5kg != null ? b.weight_base_0_5kg : 5400;
+      lines = [
+        "버전/기준일: " + (S.freight.updated_at || "-") + " · " + (S.freight.source || ""),
+        "• 계산 모드: 실버 등급 무게 기준 전용 (2026-12-30 사용자 요율표 사진 확정)",
+        "• 기본 0.5kg: " + HQ.won(base) + " · 추가 0.5kg당 +" + HQ.won(per) + " (1kg당 +1,600원) · " + b.weight_step_kg + "kg 단위 올림",
+        "• 예시: 0.3kg→0.5kg " + HQ.won(base) + " / 1.2kg→1.5kg " + HQ.won(base + 2 * per) + " / 5.5kg " + HQ.won(base + 10 * per) + " / 30.5kg " + HQ.won(base + 60 * per),
+        "• 부피무게·부피할증·경동 이관·LCL: 미적용(0원) · 기본 안전 할증: " + HQ.won(b.default_safety_buffer) + (b.default_safety_buffer ? "" : " (미적용)"),
+        "• 요율표 확인 구간: " + (tbl.length ? (tbl[0][0] + "kg " + HQ.won(tbl[0][1]) + " ~ " + tbl[tbl.length - 1][0] + "kg " + HQ.won(tbl[tbl.length - 1][1]) + " — " + tbl.length + "개 구간 전 구간 일치 확인") : "-")
+      ];
+    } else {
+      lines = [
+        "버전/기준일: " + (S.freight.updated_at || "-") + " · " + (S.freight.source || ""),
+        "• 계산 모드: 해운 특송 · 부피/LCL 포함 (직접 올린 요율표용)",
+        "• " + (lab.sea_base_1kg || "해운 특송 기본요금(1kg까지)") + ": " + HQ.won(b.sea_base_1kg),
+        "• " + (lab.sea_per_kg_over_1 || "초과 단가(1kg당)") + ": " + HQ.won(b.sea_per_kg_over_1),
+        "• " + (lab.vol_divisor || "부피무게 나눔값") + ": " + b.vol_divisor + "  ·  무게 절상: " + b.weight_step_kg + "kg",
+        "• 경동 이관: 한 변 " + b.kd_max_dim_cm + "cm 초과 / 세 변 합 " + b.kd_max_dimsum_cm + "cm 초과 / " + b.kd_max_weight_kg + "kg 이상",
+        "• LCL: " + HQ.won(b.lcl_per_0_1cbm) + " / 0.1CBM  ·  기본 안전 할증: " + HQ.won(b.default_safety_buffer),
+        "• 부피할증 구간: " + ((S.freight.volume_surcharge || []).length ? (S.freight.volume_surcharge || []).map(function (r) { return r.from + "~" + r.to + "cm " + HQ.won(r.fee); }).join(" / ") : "없음(0원)"),
+        "• 경동 운임표: " + (S.freight.kd_table || []).length + "구간"
+      ];
+    }
     $("freightSummary").textContent = lines.join("\n");
+    if ($("freightMode")) $("freightMode").value = S.freight.mode || "weight_only";
   }
   function renderMarginGrid() {
     var m = S.margin, f = m.fees || {};
@@ -366,39 +493,71 @@
     if (!$("calcOut")) return;
     var cny = HQ.num($("cCny").value, 0);
     var fx = HQ.num($("cFx").value, S.margin.fx);
-    var sh = { L: HQ.num($("cL").value, 0), W: HQ.num($("cW").value, 0), H: HQ.num($("cH").value, 0), kg: HQ.num($("cKg").value, 0), mode: $("cMode").value, buffer: $("cBuffer").value };
-    var fg = HQ.calcFreight(sh, S.freight, S.margin);
+    var mode = $("freightMode") ? $("freightMode").value : (S.freight.mode || "weight_only");
+    var fcfg = Object.assign({}, S.freight, { mode: mode });
+    var kgNow = HQ.num($("cKg").value, 0);
+    var sh = { L: HQ.num($("cL").value, 0), W: HQ.num($("cW").value, 0), H: HQ.num($("cH").value, 0), kg: kgNow, mode: $("cMode").value, buffer: $("cBuffer").value };
+    var fg = HQ.calcFreight(sh, fcfg, S.margin);
     var mcfg = Object.assign({}, S.margin, { fx: fx });
     var pr = HQ.calcPricing(cny, fg.freight, mcfg);
     var lowest = HQ.num($("cLowest").value, 0);
-    var marketRows = ["smartstore", "coupang", "eleven", "gmarket"].map(function (mk) {
+    var mkIcons = { smartstore: "🛒", coupang: "🟠", eleven: "🔴", gmarket: "🟢" };
+    var marketCards = ["smartstore", "coupang", "eleven", "gmarket"].map(function (mk) {
       var m = pr.markets[mk];
       var w = HQ.reverseWarning(m.price, lowest);
-      return "<tr><td>" + HQ.escHtml(m.label) + "</td><td>" + m.fee + "%</td><td><b>" + HQ.won(m.price) + "</b></td><td>" + HQ.won(m.margin) + "</td><td>" + m.marginPct.toFixed(1) + "%</td><td>" +
-        (w ? '<span class="' + (w.level === "danger" ? "warn" : "okv") + '">' + HQ.escHtml(w.text) + "</span>" : '<span class="muted">-</span>') + "</td></tr>";
+      return '<div class="mcard' + (w && w.level === "danger" ? " danger" : "") + '">' +
+        '<div class="l">' + (mkIcons[mk] || "") + ' ' + HQ.escHtml(m.label) + ' · 수수료 ' + m.fee + '%</div>' +
+        '<div class="v">' + HQ.won(m.price) + '</div>' +
+        '<div class="s">순마진 ' + HQ.won(m.margin) + ' · ' + m.marginPct.toFixed(1) + '%</div>' +
+        (w ? '<div class="w ' + (w.level === "danger" ? "warn" : "okv") + '">' + HQ.escHtml(w.text) + '</div>' : '') +
+        '</div>';
     }).join("");
-    var modeTxt = fg.mode === "lcl" ? ("LCL " + fg.lclUnits + " × 0.1CBM = " + HQ.won(fg.transport)) : ("해운 특송: " + HQ.won(fg.transport) + " (" + fg.billKg + "kg 과금)");
+    var detail, freightSub;
+    if (fg.mode === "weight_only") {
+      freightSub = "실버 무게 기준 · " + kgNow + "kg → " + fg.billKg + "kg 과금 (0.5kg 올림)";
+      detail = "배대지 내역 — 실버 등급 무게 기준: 무게 <b>" + kgNow + "kg</b> → 0.5kg 올림 <b>" + fg.billKg + "kg</b> · " +
+        (fg.extraSteps > 0 ? ("기본 0.5kg " + HQ.won(fg.baseFee) + " + " + fg.extraSteps + "구간 × " + HQ.won(fg.perStep)) : ("기본 0.5kg " + HQ.won(fg.baseFee))) +
+        " = " + HQ.won(fg.transport) + " + 안전할증 " + HQ.won(fg.buffer) + (fg.buffer ? "" : "(미적용)") +
+        " → <b>" + HQ.won(fg.freight) + "</b>" + (fg.raw !== fg.freight ? " · 100원 올림 전 " + Math.round(fg.raw).toLocaleString() + "원" : "") +
+        (fg.volKg > 0 ? " · 입력한 부피무게 " + fg.volKg.toFixed(2) + "kg은 무게 기준 모드라 미적용" : "");
+    } else {
+      freightSub = fg.mode === "lcl" ? ("LCL " + fg.lclUnits + " × 0.1CBM = " + HQ.won(fg.transport)) : ("해운 특송: " + HQ.won(fg.transport) + " (" + fg.billKg + "kg 과금 · 부피무게 " + fg.volKg.toFixed(1) + "kg)");
+      detail = "배대지 내역 — " + freightSub + (fg.surcharge ? " + 부피할증 " + HQ.won(fg.surcharge) : "") + (fg.kd ? " + 경동 이관 " + HQ.won(fg.kdFee) : "") +
+        " + 안전할증 " + HQ.won(fg.buffer) + " → <b>" + HQ.won(fg.freight) + "</b> (세 변 합 " + fg.dimSum + "cm, 최대변 " + fg.dimMax + "cm, CBM " + fg.cbm.toFixed(3) + ")" +
+        (fg.raw !== fg.freight ? " · 100원 올림 전 " + Math.round(fg.raw).toLocaleString() + "원" : "");
+    }
     $("calcOut").innerHTML =
       '<div class="calc-cards">' +
+      '<div class="calc-card hl"><div class="l">📦 배대지비</div><div class="v" id="calcFreightVal">' + HQ.won(fg.freight) + '</div><div class="s">' + HQ.escHtml(freightSub) + '</div></div>' +
       card("원가", HQ.won(pr.cost), "¥" + cny + " × " + pr.fx) +
       card("카드 수수료", HQ.won(pr.card), S.margin.card_pct + "%") +
-      card("배대지비", HQ.won(fg.freight), "부피무게 " + fg.volKg.toFixed(1) + "kg · 과금 " + fg.billKg + "kg") +
       card("총구매", HQ.won(pr.total), "원가+카드+배대지") +
       card("기준가", HQ.won(pr.base), "마진 " + S.margin.margin_pct + "% + " + HQ.won(S.margin.add_margin)) +
       '</div>' +
-      '<div class="mini-summary" style="margin-top:10px">배대지 내역 — ' + modeTxt + (fg.surcharge ? " + 부피할증 " + HQ.won(fg.surcharge) : "") + (fg.kd ? " + 경동 이관 " + HQ.won(fg.kdFee) : "") + " + 안전할증 " + HQ.won(fg.buffer) + " → <b>" + HQ.won(fg.freight) + "</b> (세 변 합 " + fg.dimSum + "cm, 최대변 " + fg.dimMax + "cm, CBM " + fg.cbm.toFixed(3) + ")" + (fg.raw !== fg.freight ? " · 100원 올림 전 " + Math.round(fg.raw).toLocaleString() + "원" : "") + '</div>' +
-      '<div class="table-wrap"><table class="market-table"><thead><tr><th>마켓</th><th>수수료</th><th>판매가</th><th>순마진</th><th>마진율</th><th>국내 최저가 대비</th></tr></thead><tbody>' + marketRows + '</tbody></table></div>';
+      '<div class="mini-summary" style="margin-top:10px">' + detail + '</div>' +
+      '<div class="market-cards">' + marketCards + '</div>';
+    document.querySelectorAll(".quick-weight").forEach(function (x) { x.classList.toggle("on", String(kgNow) === String(x.dataset.kg)); });
   }
   function card(l, v, s) { return '<div class="calc-card"><div class="l">' + l + '</div><div class="v">' + v + '</div><div class="s">' + HQ.escHtml(s) + '</div></div>'; }
   function renderBatchTable() {
     if (!S.batchResults) return;
     var labels = S.margin.fee_labels || {};
+    var wOnly = !!(S.batchResults.length && S.batchResults[0].fg.mode === "weight_only");
     var thead = $("batchTable").querySelector("thead"), tbody = $("batchTable").querySelector("tbody");
-    thead.innerHTML = "<tr><th>상품명</th><th>상품가(¥)</th><th>포장(cm)</th><th>부피무게</th><th>과금무게</th><th>배대지비</th><th>총구매</th><th>기준가</th><th>" +
-      (labels.smartstore || "스마트스토어") + "가</th><th>SS 순마진</th><th>" + (labels.coupang || "쿠팡") + "가</th><th>쿠팡 순마진</th><th>국내 최저가</th><th>역전 경고</th></tr>";
+    var tailHead = "</th><th>" + (labels.smartstore || "스마트스토어") + "가</th><th>SS 순마진</th><th>" + (labels.coupang || "쿠팡") + "가</th><th>쿠팡 순마진</th><th>국내 최저가</th><th>역전 경고</th></tr>";
+    var tailRow = function (r, m) {
+      return "</td><td>" + HQ.won(m.smartstore.price) + "</td><td>" + HQ.won(m.smartstore.margin) + "</td><td>" + HQ.won(m.coupang.price) + "</td><td>" + HQ.won(m.coupang.margin) + "</td><td>" + (r.item.lowest ? HQ.won(r.item.lowest) : "-") + "</td><td>" + (r.warn ? '<span class="' + (r.warn.level === "danger" ? "warn" : "okv") + '">' + HQ.escHtml(r.warn.text) + "</span>" : "-") + "</td></tr>";
+    };
+    if (wOnly) {
+      thead.innerHTML = "<tr><th>상품명</th><th>상품가(¥)</th><th>무게</th><th>과금무게</th><th>배대지비</th><th>총구매</th><th>기준가" + tailHead;
+      tbody.innerHTML = S.batchResults.map(function (r) {
+        return "<tr><td>" + HQ.escHtml(r.item.name) + "</td><td>" + r.item.cny + "</td><td>" + r.item.kg + "kg</td><td>" + r.fg.billKg + "kg</td><td>" + HQ.won(r.fg.freight) + "</td><td>" + HQ.won(r.pr.total) + "</td><td>" + HQ.won(r.pr.base) + tailRow(r, r.pr.markets);
+      }).join("");
+      return;
+    }
+    thead.innerHTML = "<tr><th>상품명</th><th>상품가(¥)</th><th>포장(cm)</th><th>부피무게</th><th>과금무게</th><th>배대지비</th><th>총구매</th><th>기준가" + tailHead;
     tbody.innerHTML = S.batchResults.map(function (r) {
-      var m = r.pr.markets;
-      return "<tr><td>" + HQ.escHtml(r.item.name) + "</td><td>" + r.item.cny + "</td><td>" + r.item.L + "×" + r.item.W + "×" + r.item.H + "</td><td>" + r.fg.volKg.toFixed(1) + "</td><td>" + r.fg.billKg + "</td><td>" + HQ.won(r.fg.freight) + "</td><td>" + HQ.won(r.pr.total) + "</td><td>" + HQ.won(r.pr.base) + "</td><td>" + HQ.won(m.smartstore.price) + "</td><td>" + HQ.won(m.smartstore.margin) + "</td><td>" + HQ.won(m.coupang.price) + "</td><td>" + HQ.won(m.coupang.margin) + "</td><td>" + (r.item.lowest ? HQ.won(r.item.lowest) : "-") + "</td><td>" + (r.warn ? '<span class="' + (r.warn.level === "danger" ? "warn" : "okv") + '">' + HQ.escHtml(r.warn.text) + "</span>" : "-") + "</td></tr>";
+      return "<tr><td>" + HQ.escHtml(r.item.name) + "</td><td>" + r.item.cny + "</td><td>" + r.item.L + "×" + r.item.W + "×" + r.item.H + "</td><td>" + r.fg.volKg.toFixed(1) + "</td><td>" + r.fg.billKg + "</td><td>" + HQ.won(r.fg.freight) + "</td><td>" + HQ.won(r.pr.total) + "</td><td>" + HQ.won(r.pr.base) + tailRow(r, r.pr.markets);
     }).join("");
   }
 
@@ -615,6 +774,8 @@
       "<div><b>출처:</b> " + HQ.escHtml(S.rules.source) + "</div>" +
       "<div><b>가격 공식:</b> " + HQ.escHtml(S.rules.pricing_formula) + "</div>" +
       "<div><b>수수료:</b> " + HQ.escHtml(S.rules.fee_note) + "</div>" +
+      (S.rules.freight_formula ? "<div><b>배대지 공식:</b> " + HQ.escHtml(S.rules.freight_formula) + "</div>" : "") +
+      (S.rules.audit_modes ? "<div><b>검수 강도:</b> " + HQ.escHtml(S.rules.audit_modes) + "</div>" : "") +
       "<div><b>하드 컷 규칙 " + (S.rules.hard_cut || []).length + "종 · 보류 규칙 " + (S.rules.hold || []).length + "종 · 금지어 " + (fcc.raw_total || 0) + "개(정규화 " + (fcc.total || 0) + "개)</b></div>" +
       "<div><b>쿠팡:</b> 기본 " + (m.coupang_single_item_default ? "단일 품목(대표 옵션 1개)" : "다중 옵션") + " · " + HQ.escHtml(m.coupang_unit_rule || "") + "</div>" +
       "<div><b>태그:</b> 스마트스토어 " + (m.ss_tag_count || 10) + "개 · 쿠팡 검색어 " + (m.coupang_keyword_count || 20) + "개 · 옵션값 " + (m.ss_option_value_max || 25) + "자 제한</div>" +
