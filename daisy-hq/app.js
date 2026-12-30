@@ -132,7 +132,10 @@
     renderAuditTable(); updateReqCount();
   }
   function selectedAuditItems() { return S.audit.items.filter(function (o) { return o.checked && !o.dupOf; }); }
-  function updateReqCount() { var el = $("reqCount"); if (el) el.textContent = String(selectedAuditItems().length); }
+  function updateReqCount() {
+    var el = $("reqCount"); if (el) el.textContent = String(selectedAuditItems().length);
+    var pv = $("requestPreview"); if (pv && !pv.classList.contains("hidden")) pv.classList.add("hidden");
+  }
   function buildDetailRequestText() {
     var sel = selectedAuditItems();
     var modeTxt = S.audit.mode === "relaxed" ? "🔓 완화 기준" : "🔒 무관용 기준";
