@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30",
+ "updated_at": "2026-12-31",
  "title": "데이지마켓 완성 상품 보관함",
  "base_url": "https://hellsis2-hash.github.io/sourcing-studio/",
  "store_url": "https://smartstore.naver.com/daisylgtc5",
@@ -8,6 +8,10 @@
   {
    "key": "all",
    "label": "전체"
+  },
+  {
+   "key": "12-31",
+   "label": "12-31"
   },
   {
    "key": "12-30",
@@ -1468,6 +1472,259 @@
    "tags": [],
    "completed": "2026-12-23",
    "note": "스마트스토어 미등록(제작·마켓 엑셀 완성 상태) · 가격은 2026-12-24 기준"
+  },
+  {
+   "id": "1231-49",
+   "batch": "12-31",
+   "label": "12-31 · #49",
+   "no": "#49",
+   "name": "체인 리무버 / 체인 절단기",
+   "taobao_id": "705751493904",
+   "path": "daisy-1231go6/49_705751493904",
+   "thumbs": [
+    "daisy-1231go6/49_705751493904/00_thumbnail.png",
+    "daisy-1231go6/49_705751493904/00_thumbnail_2.png",
+    "daisy-1231go6/49_705751493904/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1231go6/49_705751493904/02_detail_01.png",
+    "daisy-1231go6/49_705751493904/02_detail_02.png",
+    "daisy-1231go6/49_705751493904/02_detail_03.png",
+    "daisy-1231go6/49_705751493904/02_detail_04.png",
+    "daisy-1231go6/49_705751493904/02_detail_05.png",
+    "daisy-1231go6/49_705751493904/02_detail_06.png",
+    "daisy-1231go6/49_705751493904/02_detail_07.png",
+    "daisy-1231go6/49_705751493904/02_detail_08.png",
+    "daisy-1231go6/49_705751493904/02_detail_09.png",
+    "daisy-1231go6/49_705751493904/02_detail_10.png",
+    "daisy-1231go6/49_705751493904/02_detail_11.png",
+    "daisy-1231go6/49_705751493904/02_options_table.png"
+   ],
+   "options": 3,
+   "price_ss": [
+    22500,
+    62700
+   ],
+   "price_coupang": [
+    24600,
+    68500
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2026-12-31",
+   "note": "제작완료/미등록 · 쿠팡 대표옵션 60-100 (6푼~1인치) (쿠팡 단일 품목) · 상세 11장+옵션표 1장"
+  },
+  {
+   "id": "1231-15",
+   "batch": "12-31",
+   "label": "12-31 · #15",
+   "no": "#15",
+   "name": "서랍형 나사정리함 부품함",
+   "taobao_id": "575829007470",
+   "path": "daisy-1231go6/15_575829007470",
+   "thumbs": [
+    "daisy-1231go6/15_575829007470/00_thumbnail.png",
+    "daisy-1231go6/15_575829007470/00_thumbnail_2.png",
+    "daisy-1231go6/15_575829007470/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1231go6/15_575829007470/02_detail_01.png",
+    "daisy-1231go6/15_575829007470/02_detail_02.png",
+    "daisy-1231go6/15_575829007470/02_detail_03.png",
+    "daisy-1231go6/15_575829007470/02_detail_04.png",
+    "daisy-1231go6/15_575829007470/02_detail_05.png",
+    "daisy-1231go6/15_575829007470/02_detail_06.png",
+    "daisy-1231go6/15_575829007470/02_detail_07.png",
+    "daisy-1231go6/15_575829007470/02_detail_08.png",
+    "daisy-1231go6/15_575829007470/02_detail_09.png",
+    "daisy-1231go6/15_575829007470/02_detail_10.png",
+    "daisy-1231go6/15_575829007470/02_detail_11.png",
+    "daisy-1231go6/15_575829007470/02_detail_12.png",
+    "daisy-1231go6/15_575829007470/02_detail_13.png",
+    "daisy-1231go6/15_575829007470/02_detail_14.png",
+    "daisy-1231go6/15_575829007470/02_detail_15.png",
+    "daisy-1231go6/15_575829007470/02_detail_16.png",
+    "daisy-1231go6/15_575829007470/02_detail_17.png",
+    "daisy-1231go6/15_575829007470/02_detail_18.png",
+    "daisy-1231go6/15_575829007470/02_options_table_01.png",
+    "daisy-1231go6/15_575829007470/02_options_table_02.png"
+   ],
+   "options": 24,
+   "price_ss": [
+    34300,
+    53600
+   ],
+   "price_coupang": [
+    37500,
+    58500
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2026-12-31",
+   "note": "제작완료/미등록 · 쿠팡 대표옵션 60칸 조합형 · 블랙 (쿠팡 단일 품목) · 상세 18장+옵션표 2장"
+  },
+  {
+   "id": "1231-97",
+   "batch": "12-31",
+   "label": "12-31 · #97",
+   "no": "#97",
+   "name": "원목 반려동물 안전 울타리",
+   "taobao_id": "1106015350090",
+   "path": "daisy-1231go6/97_1106015350090",
+   "thumbs": [
+    "daisy-1231go6/97_1106015350090/00_thumbnail.png",
+    "daisy-1231go6/97_1106015350090/00_thumbnail_2.png",
+    "daisy-1231go6/97_1106015350090/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1231go6/97_1106015350090/02_detail_01.png",
+    "daisy-1231go6/97_1106015350090/02_detail_02.png",
+    "daisy-1231go6/97_1106015350090/02_detail_03.png",
+    "daisy-1231go6/97_1106015350090/02_detail_04.png",
+    "daisy-1231go6/97_1106015350090/02_options_table.png"
+   ],
+   "options": 12,
+   "price_ss": [
+    45500,
+    127700
+   ],
+   "price_coupang": [
+    49700,
+    139600
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2026-12-31",
+   "note": "제작완료/미등록 · 쿠팡 대표옵션 70cm 원목 (쿠팡 단일 품목) · 상세 4장+옵션표 1장"
+  },
+  {
+   "id": "1231-80",
+   "batch": "12-31",
+   "label": "12-31 · #80",
+   "no": "#80",
+   "name": "PU 가죽 접이식 다이스타워",
+   "taobao_id": "985792106151",
+   "path": "daisy-1231go6/80_985792106151",
+   "thumbs": [
+    "daisy-1231go6/80_985792106151/00_thumbnail.png",
+    "daisy-1231go6/80_985792106151/00_thumbnail_2.png",
+    "daisy-1231go6/80_985792106151/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1231go6/80_985792106151/02_detail_01.png",
+    "daisy-1231go6/80_985792106151/02_detail_02.png",
+    "daisy-1231go6/80_985792106151/02_detail_03.png",
+    "daisy-1231go6/80_985792106151/02_detail_04.png",
+    "daisy-1231go6/80_985792106151/02_detail_05.png",
+    "daisy-1231go6/80_985792106151/02_options_table_01.png",
+    "daisy-1231go6/80_985792106151/02_options_table_02.png"
+   ],
+   "options": 21,
+   "price_ss": [
+    26900,
+    42300
+   ],
+   "price_coupang": [
+    29400,
+    46200
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2026-12-31",
+   "note": "제작완료/미등록 · 쿠팡 대표옵션 격자형 · 블랙블루 (쿠팡 단일 품목) · 상세 5장+옵션표 2장"
+  },
+  {
+   "id": "1231-41",
+   "batch": "12-31",
+   "label": "12-31 · #41",
+   "no": "#41",
+   "name": "닥트가위 WT-1",
+   "taobao_id": "1097636556089",
+   "path": "daisy-1231go6/41_1097636556089",
+   "thumbs": [
+    "daisy-1231go6/41_1097636556089/00_thumbnail.png",
+    "daisy-1231go6/41_1097636556089/00_thumbnail_2.png",
+    "daisy-1231go6/41_1097636556089/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1231go6/41_1097636556089/02_detail_01.png",
+    "daisy-1231go6/41_1097636556089/02_detail_02.png",
+    "daisy-1231go6/41_1097636556089/02_detail_03.png",
+    "daisy-1231go6/41_1097636556089/02_detail_04.png",
+    "daisy-1231go6/41_1097636556089/02_detail_05.png",
+    "daisy-1231go6/41_1097636556089/02_detail_06.png",
+    "daisy-1231go6/41_1097636556089/02_detail_07.png",
+    "daisy-1231go6/41_1097636556089/02_detail_08.png",
+    "daisy-1231go6/41_1097636556089/02_detail_09.png",
+    "daisy-1231go6/41_1097636556089/02_detail_10.png",
+    "daisy-1231go6/41_1097636556089/02_detail_11.png",
+    "daisy-1231go6/41_1097636556089/02_options_table.png"
+   ],
+   "options": 2,
+   "price_ss": [
+    27500,
+    30700
+   ],
+   "price_coupang": [
+    30000,
+    33500
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2026-12-31",
+   "note": "제작완료/미등록 · 쿠팡 대표옵션 WT-1 (8인치) (쿠팡 단일 품목) · 상세 11장+옵션표 1장"
+  },
+  {
+   "id": "1231-72",
+   "batch": "12-31",
+   "label": "12-31 · #72",
+   "no": "#72",
+   "name": "높이조절 운전 허리받침 쿠션",
+   "taobao_id": "794659224292",
+   "path": "daisy-1231go6/72_794659224292",
+   "thumbs": [
+    "daisy-1231go6/72_794659224292/00_thumbnail.png",
+    "daisy-1231go6/72_794659224292/00_thumbnail_2.png",
+    "daisy-1231go6/72_794659224292/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-1231go6/72_794659224292/02_detail_01.png",
+    "daisy-1231go6/72_794659224292/02_detail_02.png",
+    "daisy-1231go6/72_794659224292/02_detail_03.png",
+    "daisy-1231go6/72_794659224292/02_detail_04.png",
+    "daisy-1231go6/72_794659224292/02_options_table.png"
+   ],
+   "options": 4,
+   "price_ss": [
+    26900,
+    26900
+   ],
+   "price_coupang": [
+    29400,
+    29400
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2026-12-31",
+   "note": "제작완료/미등록 · 쿠팡 대표옵션 블랙 (쿠팡 단일 품목) · 상세 4장+옵션표 1장"
   }
  ]
 }
