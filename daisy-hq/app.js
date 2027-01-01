@@ -141,10 +141,19 @@
     var el = $("reqCount"); if (el) el.textContent = String(selectedAuditItems().length);
     var pv = $("requestPreview"); if (pv && !pv.classList.contains("hidden")) pv.classList.add("hidden");
   }
+  var REQUIRED_RULES = [
+    "[필수 제작 규칙 — 위반 시 납품 금지]",
+    "1. 패션(의류·신발·가방·모자 등 패션잡화 전반) 제외",
+    "2. 원본 상세 이미지 5장 이상 필수 (0~4장 제외)",
+    "3. 자체 카드·요약·스펙 템플릿 제작 금지 → 타오바오 원본 상세 이미지의 중국어만 Pretendard 한글로 번역",
+    "4. 새로 제작해 넣는 상세 이미지는 옵션표(02_options_table)만",
+    "5. 실제 완성 이미지 육안 검수 필수 (글씨 잘림·겹침·잔여 중국어·깨진 글자 0건) + 쿠팡 양식은 마스터 DB(raw/*.xlsx) 전체 검색",
+    "6. 썸네일은 배경 제거(누끼) 지양 → 타오바오 원본 연출컷 유지(중국어만 한글 번역) + 대표 1장(00_thumbnail)만 직접 제작"
+  ];
   function buildDetailRequestText() {
     var sel = selectedAuditItems();
     var modeTxt = S.audit.mode === "relaxed" ? "🔓 완화 기준" : "🔒 무관용 기준";
-    var lines = [];
+    var lines = REQUIRED_RULES.concat([""]);
     lines.push("[데이지마켓 상세페이지 제작 요청]");
     lines.push("아래 " + sel.length + "개 상품을 체크리스트 기준으로 상세페이지·썸네일·마켓 등록물까지 제작해 주세요.");
     lines.push("");
