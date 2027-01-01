@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31",
+ "updated_at": "2027-01-02",
  "title": "데이지마켓 완성 상품 보관함",
  "base_url": "https://hellsis2-hash.github.io/sourcing-studio/",
  "store_url": "https://smartstore.naver.com/daisylgtc5",
@@ -8,6 +8,10 @@
   {
    "key": "all",
    "label": "전체"
+  },
+  {
+   "key": "01-02",
+   "label": "01-02"
   },
   {
    "key": "12-31",
@@ -1725,6 +1729,388 @@
    "tags": [],
    "completed": "2026-12-31",
    "note": "제작완료/미등록 · 쿠팡 대표옵션 블랙 (쿠팡 단일 품목) · 상세 4장+옵션표 1장"
+  },
+  {
+   "id": "0102-69",
+   "batch": "01-02",
+   "label": "01-02 · #69",
+   "no": "#69",
+   "name": "여성 PU 가죽 블루종 블랙 숏 라이더 자켓",
+   "taobao_id": "684980018177",
+   "path": "daisy-0102-10/69_684980018177",
+   "thumbs": [
+    "daisy-0102-10/69_684980018177/00_thumbnail.png",
+    "daisy-0102-10/69_684980018177/00_thumbnail_2.png",
+    "daisy-0102-10/69_684980018177/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-0102-10/69_684980018177/02_detail_01.png",
+    "daisy-0102-10/69_684980018177/02_detail_02.png",
+    "daisy-0102-10/69_684980018177/02_detail_03.png",
+    "daisy-0102-10/69_684980018177/02_detail_04.png",
+    "daisy-0102-10/69_684980018177/02_detail_05.png",
+    "daisy-0102-10/69_684980018177/02_options_table.png"
+   ],
+   "options": 6,
+   "price_ss": [
+    43300,
+    48700
+   ],
+   "price_coupang": [
+    47400,
+    53200
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2027-01-02",
+   "note": "제작완료/미등록 · 쿠팡 대표옵션 기모 없음 · M (쿠팡 단일 품목) · 상세 5장+옵션표 1장"
+  },
+  {
+   "id": "0102-31",
+   "batch": "01-02",
+   "label": "01-02 · #31",
+   "no": "#31",
+   "name": "손뜨개 강아지 가죽 키링 가방고리 25컬러",
+   "taobao_id": "1055076806572",
+   "path": "daisy-0102-10/31_1055076806572",
+   "thumbs": [
+    "daisy-0102-10/31_1055076806572/00_thumbnail.png",
+    "daisy-0102-10/31_1055076806572/00_thumbnail_2.png",
+    "daisy-0102-10/31_1055076806572/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-0102-10/31_1055076806572/02_detail_01.png",
+    "daisy-0102-10/31_1055076806572/02_detail_02.png",
+    "daisy-0102-10/31_1055076806572/02_detail_03.png",
+    "daisy-0102-10/31_1055076806572/02_detail_04.png",
+    "daisy-0102-10/31_1055076806572/02_detail_05.png",
+    "daisy-0102-10/31_1055076806572/02_options_table_01.png",
+    "daisy-0102-10/31_1055076806572/02_options_table_02.png"
+   ],
+   "options": 25,
+   "price_ss": [
+    32100,
+    32100
+   ],
+   "price_coupang": [
+    35000,
+    35000
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2027-01-02",
+   "note": "제작완료/미등록 · 쿠팡 대표옵션 블랙 (쿠팡 단일 품목) · 상세 5장+옵션표 2장"
+  },
+  {
+   "id": "0102-13",
+   "batch": "01-02",
+   "label": "01-02 · #13",
+   "no": "#13",
+   "name": "카본큐 당구 큐대 145cm 1/2 분할 10mm·13mm",
+   "taobao_id": "19028251715",
+   "path": "daisy-0102-10/13_19028251715",
+   "thumbs": [
+    "daisy-0102-10/13_19028251715/00_thumbnail.png",
+    "daisy-0102-10/13_19028251715/00_thumbnail_2.png",
+    "daisy-0102-10/13_19028251715/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-0102-10/13_19028251715/02_detail_01.png",
+    "daisy-0102-10/13_19028251715/02_detail_02.png",
+    "daisy-0102-10/13_19028251715/02_detail_03.png",
+    "daisy-0102-10/13_19028251715/02_detail_04.png",
+    "daisy-0102-10/13_19028251715/02_detail_05.png",
+    "daisy-0102-10/13_19028251715/02_options_table_01.png",
+    "daisy-0102-10/13_19028251715/02_options_table_02.png"
+   ],
+   "options": 24,
+   "price_ss": [
+    47700,
+    59300
+   ],
+   "price_coupang": [
+    52100,
+    64800
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2027-01-02",
+   "note": "제작완료/미등록 · 쿠팡 대표옵션 10mm 블랙 · 단품 (쿠팡 단일 품목) · 상세 5장+옵션표 2장"
+  },
+  {
+   "id": "0102-24",
+   "batch": "01-02",
+   "label": "01-02 · #24",
+   "no": "#24",
+   "name": "배드민턴 탁구 테니스 유니폼 여성 남성 상의",
+   "taobao_id": "1045657139587",
+   "path": "daisy-0102-10/24_1045657139587",
+   "thumbs": [
+    "daisy-0102-10/24_1045657139587/00_thumbnail.png",
+    "daisy-0102-10/24_1045657139587/00_thumbnail_2.png",
+    "daisy-0102-10/24_1045657139587/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-0102-10/24_1045657139587/02_detail_01.png",
+    "daisy-0102-10/24_1045657139587/02_detail_02.png",
+    "daisy-0102-10/24_1045657139587/02_detail_03.png",
+    "daisy-0102-10/24_1045657139587/02_detail_04.png",
+    "daisy-0102-10/24_1045657139587/02_detail_05.png",
+    "daisy-0102-10/24_1045657139587/02_options_table_01.png",
+    "daisy-0102-10/24_1045657139587/02_options_table_02.png"
+   ],
+   "options": 32,
+   "price_ss": [
+    26200,
+    31500
+   ],
+   "price_coupang": [
+    28700,
+    34500
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2027-01-02",
+   "note": "제작완료/미등록 · 쿠팡 대표옵션 여성 8390 · M (쿠팡 단일 품목) · 상세 5장+옵션표 2장"
+  },
+  {
+   "id": "0102-25",
+   "batch": "01-02",
+   "label": "01-02 · #25",
+   "no": "#25",
+   "name": "스테인리스 이동식 바퀴 트레이 원형 사각 회전판 200kg",
+   "taobao_id": "1005625443903",
+   "path": "daisy-0102-10/25_1005625443903",
+   "thumbs": [
+    "daisy-0102-10/25_1005625443903/00_thumbnail.png",
+    "daisy-0102-10/25_1005625443903/00_thumbnail_2.png",
+    "daisy-0102-10/25_1005625443903/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-0102-10/25_1005625443903/02_detail_01.png",
+    "daisy-0102-10/25_1005625443903/02_detail_02.png",
+    "daisy-0102-10/25_1005625443903/02_detail_03.png",
+    "daisy-0102-10/25_1005625443903/02_detail_04.png",
+    "daisy-0102-10/25_1005625443903/02_options_table.png"
+   ],
+   "options": 9,
+   "price_ss": [
+    36000,
+    64600
+   ],
+   "price_coupang": [
+    39400,
+    70600
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2027-01-02",
+   "note": "제작완료/미등록 · 쿠팡 대표옵션 원형 300mm · 201 · 5륜 (쿠팡 단일 품목) · 상세 4장+옵션표 1장"
+  },
+  {
+   "id": "0102-30",
+   "batch": "01-02",
+   "label": "01-02 · #30",
+   "no": "#30",
+   "name": "회전 CD 수납장 4면 진열대 DVD 정리장 2~5단 화이트·블랙",
+   "taobao_id": "1102200297550",
+   "path": "daisy-0102-10/30_1102200297550",
+   "thumbs": [
+    "daisy-0102-10/30_1102200297550/00_thumbnail.png",
+    "daisy-0102-10/30_1102200297550/00_thumbnail_2.png",
+    "daisy-0102-10/30_1102200297550/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-0102-10/30_1102200297550/02_detail_01.png",
+    "daisy-0102-10/30_1102200297550/02_detail_02.png",
+    "daisy-0102-10/30_1102200297550/02_detail_03.png",
+    "daisy-0102-10/30_1102200297550/02_detail_04.png",
+    "daisy-0102-10/30_1102200297550/02_detail_05.png",
+    "daisy-0102-10/30_1102200297550/02_options_table.png"
+   ],
+   "options": 8,
+   "price_ss": [
+    70500,
+    92500
+   ],
+   "price_coupang": [
+    77000,
+    101100
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2027-01-02",
+   "note": "제작완료/미등록 · 쿠팡 대표옵션 회전 CD랙 2단 · 화이트 (쿠팡 단일 품목) · 상세 5장+옵션표 1장"
+  },
+  {
+   "id": "0102-7",
+   "batch": "01-02",
+   "label": "01-02 · #7",
+   "no": "#7",
+   "name": "게이밍 데스크 2인 컴퓨터 책상 120~280cm 화이트·블랙",
+   "taobao_id": "945320864911",
+   "path": "daisy-0102-10/7_945320864911",
+   "thumbs": [
+    "daisy-0102-10/7_945320864911/00_thumbnail.png",
+    "daisy-0102-10/7_945320864911/00_thumbnail_2.png",
+    "daisy-0102-10/7_945320864911/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-0102-10/7_945320864911/02_detail_01.png",
+    "daisy-0102-10/7_945320864911/02_detail_02.png",
+    "daisy-0102-10/7_945320864911/02_detail_03.png",
+    "daisy-0102-10/7_945320864911/02_detail_04.png",
+    "daisy-0102-10/7_945320864911/02_options_table.png"
+   ],
+   "options": 17,
+   "price_ss": [
+    157900,
+    237900
+   ],
+   "price_coupang": [
+    172600,
+    260000
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2027-01-02",
+   "note": "제작완료/미등록 · 쿠팡 대표옵션 120cm 기본형 화이트 (본체 거치대 증정) (쿠팡 단일 품목) · 상세 4장+옵션표 1장"
+  },
+  {
+   "id": "0102-32",
+   "batch": "01-02",
+   "label": "01-02 · #32",
+   "no": "#32",
+   "name": "남성 더비슈즈 키높이 소가죽 구두 블랙",
+   "taobao_id": "849938686823",
+   "path": "daisy-0102-10/32_849938686823",
+   "thumbs": [
+    "daisy-0102-10/32_849938686823/00_thumbnail.png",
+    "daisy-0102-10/32_849938686823/00_thumbnail_2.png",
+    "daisy-0102-10/32_849938686823/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-0102-10/32_849938686823/02_detail_01.png",
+    "daisy-0102-10/32_849938686823/02_detail_02.png",
+    "daisy-0102-10/32_849938686823/02_detail_03.png",
+    "daisy-0102-10/32_849938686823/02_detail_04.png",
+    "daisy-0102-10/32_849938686823/02_detail_05.png",
+    "daisy-0102-10/32_849938686823/02_options_table.png"
+   ],
+   "options": 9,
+   "price_ss": [
+    57800,
+    57800
+   ],
+   "price_coupang": [
+    63200,
+    63200
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2027-01-02",
+   "note": "제작완료/미등록 · 쿠팡 대표옵션 41 (쿠팡 단일 품목) · 상세 5장+옵션표 1장"
+  },
+  {
+   "id": "0102-62",
+   "batch": "01-02",
+   "label": "01-02 · #62",
+   "no": "#62",
+   "name": "슬림 라이딩 스키 스노우보드 백팩 20L 방수 경량 블랙",
+   "taobao_id": "567796681525",
+   "path": "daisy-0102-10/62_567796681525",
+   "thumbs": [
+    "daisy-0102-10/62_567796681525/00_thumbnail.png",
+    "daisy-0102-10/62_567796681525/00_thumbnail_2.png",
+    "daisy-0102-10/62_567796681525/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-0102-10/62_567796681525/02_detail_01.png",
+    "daisy-0102-10/62_567796681525/02_detail_02.png",
+    "daisy-0102-10/62_567796681525/02_detail_03.png",
+    "daisy-0102-10/62_567796681525/02_detail_04.png",
+    "daisy-0102-10/62_567796681525/02_detail_05.png",
+    "daisy-0102-10/62_567796681525/02_options_table.png"
+   ],
+   "options": 1,
+   "price_ss": [
+    37900,
+    37900
+   ],
+   "price_coupang": [
+    41400,
+    41400
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2027-01-02",
+   "note": "제작완료/미등록 · 쿠팡 대표옵션 블랙 (무로고) (쿠팡 단일 품목) · 상세 5장+옵션표 1장"
+  },
+  {
+   "id": "0102-70",
+   "batch": "01-02",
+   "label": "01-02 · #70",
+   "no": "#70",
+   "name": "남성 EVA 통기성 미끄럼방지 실내화 슬리퍼 블랙·베이지·카키",
+   "taobao_id": "947919923731",
+   "path": "daisy-0102-10/70_947919923731",
+   "thumbs": [
+    "daisy-0102-10/70_947919923731/00_thumbnail.png",
+    "daisy-0102-10/70_947919923731/00_thumbnail_2.png",
+    "daisy-0102-10/70_947919923731/00_thumbnail_3.png"
+   ],
+   "details": [
+    "daisy-0102-10/70_947919923731/02_detail_01.png",
+    "daisy-0102-10/70_947919923731/02_detail_02.png",
+    "daisy-0102-10/70_947919923731/02_detail_03.png",
+    "daisy-0102-10/70_947919923731/02_detail_04.png",
+    "daisy-0102-10/70_947919923731/02_detail_05.png",
+    "daisy-0102-10/70_947919923731/02_options_table_01.png",
+    "daisy-0102-10/70_947919923731/02_options_table_02.png"
+   ],
+   "options": 24,
+   "price_ss": [
+    22900,
+    27800
+   ],
+   "price_coupang": [
+    25000,
+    30400
+   ],
+   "status": "ready",
+   "smartstore_no": null,
+   "smartstore_url": null,
+   "tags_done": false,
+   "tags": [],
+   "completed": "2027-01-02",
+   "note": "제작완료/미등록 · 쿠팡 대표옵션 블랙(기본형) · 42-43 (쿠팡 단일 품목) · 상세 5장+옵션표 2장"
   }
  ]
 }
